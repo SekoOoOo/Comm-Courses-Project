@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: Magnetic Forces, Inductance &amp; Magnetic Circuits — EM Ch. 8</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<nav class="topbar no-print">
+  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 6 of 7</div>
+  <div class="topbar-nav">
+    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
+    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
+    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
+    <a href="0003-poisson-laplace.html">L3</a>
+    <a href="0004-biot-savart.html">L4</a>
+    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
+    <a href="0006-magnetic-forces-inductance-circuits.html" class="active">L6</a>
+    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
+    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
+    <a href="0009-exam-final-61.html">Final 61</a>
+    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Chapter 8 &middot; Lectures 13–16 &middot; Sheet 8 &amp; Final 61 Q5(c), Q6</p>
+    <h1>Magnetic Forces, Inductance &amp; Magnetic Circuits</h1>
+    <p class="subtitle">100% written-exam drills (zero MCQs): Lorentz force, wire force &amp; torque, solenoid/toroid/coax inductance, magnetic circuits with air-gap fringing &amp; B–H tables, Final 61 Q5(c) &amp; Q6(c)(d), and all 8 Sheet 8 problems.</p>
+    <div class="meta-row">
+      <span class="badge p1">Sheet 8: P1–P8 (P2 Highlighted!)</span>
+      <span class="badge p2">Final 61: Q5(c) &amp; Q6(c)(d)</span>
+      <span class="badge ok">All Lecture 15–16 Examples</span>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: CORE DERIVATIONS ==================== -->
+  <section id="derivations">
+    <h2>1. Core Formulas &amp; Closed-Book Derivations</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Toroid Inductance Derivation (Final 61 Q6)</h3>
+        <div class="eq-block">
+          <span class="math">L = <span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>
+        </div>
+        <div class="steps-container" data-steps>
+          <div class="steps-controls">
+            <button type="button" class="btn sm step-next">Show Next Step</button>
+            <button type="button" class="btn sm secondary step-all">Reveal All</button>
+            <button type="button" class="btn sm secondary step-reset">Reset</button>
+          </div>
+          <div class="step-item"><span class="step-label">1. Field (Ampere):</span> <span class="math">H<sub>&phi;</sub>(2&pi;r) = NI</span> &rarr; <span class="math">B<sub>&phi;</sub> = <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span></span> (<span class="math">a &lt; r &lt; b</span>).</div>
+          <div class="step-item"><span class="step-label">2. Core Flux:</span> <span class="math">&Phi; = &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span> dr dz = <span class="frac"><span class="num">&mu;NIh</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
+          <div class="step-item"><span class="step-label">3. Inductance:</span> <span class="math">L = <span class="frac"><span class="num">N&Phi;</span><span class="den">I</span></span> = <strong><span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</strong></span>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Coaxial Cable Inductance (<span class="math">L<sub>int</sub> + L<sub>ext</sub></span>)</h3>
+        <div class="eq-block">
+          <span class="math"><span class="frac"><span class="num">L<sub>self</sub></span><span class="den">l</span></span> = <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">8&pi;</span></span> + <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>
+        </div>
+        <div class="steps-container" data-steps>
+          <div class="steps-controls">
+            <button type="button" class="btn sm step-next">Show Next Step</button>
+            <button type="button" class="btn sm secondary step-all">Reveal All</button>
+            <button type="button" class="btn sm secondary step-reset">Reset</button>
+          </div>
+          <div class="step-item"><span class="step-label">External (<span class="math">a&lt;r&lt;b</span>):</span> <span class="math">B = &mu;<sub>0</sub>I/(2&pi;r)</span> &rarr; <span class="math">L<sub>ext</sub>/l = <strong><span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(b/a)</strong></span>.</div>
+          <div class="step-item"><span class="step-label">Internal (<span class="math">0&lt;r&lt;a</span>):</span> <span class="math">B = &mu;<sub>0</sub>Ir/(2&pi;a<sup>2</sup>)</span>, links fraction <span class="math">r<sup>2</sup>/a<sup>2</sup></span> &rarr; <span class="math">&lambda;<sub>int</sub> = &int;<sub>0</sub><sup>a</sup> (r<sup>2</sup>/a<sup>2</sup>)B l dr = &mu;<sub>0</sub>Il/(8&pi;)</span> &rarr; <span class="math">L<sub>int</sub>/l = <strong>&mu;<sub>0</sub>/(8&pi;) = 0.5&times;10<sup>&minus;7</sup> H/m</strong></span> (independent of <span class="math">a</span>!).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Magnetic Circuit Analogy (Lecture 13–16)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Quantity</th><th>Magnetic Circuit</th><th>Electric Circuit Analogue</th></tr></thead>
+          <tbody>
+            <tr><td>Driving force</td><td>MMF <span class="math">F = NI</span> (A&middot;t)</td><td>EMF <span class="math">E</span> (V)</td></tr>
+            <tr><td>Flow</td><td>Flux <span class="math">&Phi; = F / &#8475;</span> (Wb)</td><td>Current <span class="math">i = E / R</span> (A)</td></tr>
+            <tr><td>Opposition</td><td>Reluctance <span class="math">&#8475; = l / (&mu;A)</span> (A/Wb)</td><td>Resistance <span class="math">R = l / (&sigma;A)</span> (&Omega;)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: FINAL 61 & LECTURE DRILLS ==================== -->
+  <section id="exam-drills">
+    <h2>2. Final 61 &amp; Lecture 15–16 Written Drills</h2>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p2">Final 61 &middot; Q6(d) &amp; Q5(c)</span>
+        <span class="badge">High-Frequency Exam Calculations</span>
+      </div>
+      <p><strong>Q6(d) Toroid:</strong> Compute self-inductance <span class="math">L</span> of a 500-turn air-core toroid with <span class="math">a = 10 cm, b = 12 cm, h = 1 cm</span>.<br>
+      <strong>Q5(c) Wire-to-Loop Mutual Inductance:</strong> Long straight wire next to rectangular loop of length <span class="math">L = 100 cm</span>, width <span class="math">w = 10 cm</span>, spacing <span class="math">h = 1 cm</span>. Find <span class="math">M</span>.</p>
+      <div class="num-check" data-num-check data-answer="91.16" data-unit="µH">
+        <label>Q6(d) Toroid L:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">&mu;H</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0.4796" data-unit="µH">
+        <label>Q5(c) Mutual M:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">&mu;H</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">Q6(d):</span> <span class="math">L = (4&pi;&times;10<sup>&minus;7</sup>)(500<sup>2</sup>)(0.01)/(2&pi;) &middot; ln(12/10) = <strong>91.16 &mu;H</strong></span> (<span class="math">0.0912 mH</span>).</div>
+        <div class="step-item"><span class="step-label">Q5(c):</span> <span class="math">M = &Phi;/I = (&mu;<sub>0</sub>L/2&pi;) ln((h+w)/h) = (2&times;10<sup>&minus;7</sup>)(1.0) ln(11) = <strong>0.4796 &mu;H</strong></span>.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Lecture 15–16 Examples</span>
+        <span class="badge">Magnetic Circuits (Air Gap, Fringing &amp; B–H Table)</span>
+      </div>
+      <p><strong>Ex. 1 (Air Gap + Fringing):</strong> Square iron core (<span class="math">&mu;<sub>r</sub> = 6000</span>, cross-section <span class="math">2&times;3 cm</span>, mean core length <span class="math">23.5 cm</span>, gap <span class="math">l<sub>g</sub> = 0.5 cm</span>, <span class="math">N = 500</span>). Include fringing to find current <span class="math">i</span> for <span class="math">B<sub>gap</sub> = 0.25 T</span>.<br>
+      <strong>Ex. 2 (B–H Table Core):</strong> <span class="math">A<sub>c</sub> = 16 cm<sup>2</sup>, l = 40 cm, l<sub>g</sub> = 0.5 mm, N = 350</span>. For <span class="math">B = 1 T</span> (<span class="math">H = 20 A/m</span> from table), find current <span class="math">I</span> (no gap) and <span class="math">I</span> (with gap).</p>
+      <div class="num-check" data-num-check data-answer="2.012" data-unit="A">
+        <label>Ex. 1 Current i:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">A</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="22.86" data-unit="mA">
+        <label>Ex. 2 I (no gap):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">mA</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="1.16" data-unit="A">
+        <label>Ex. 2 I (with gap):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">A</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">Ex. 1:</span> Fringing: <span class="math">A<sub>g</sub> = (2+0.5)(3+0.5) = 8.75 cm<sup>2</sup></span>. <span class="math">&#8475;<sub>core</sub> = 5.195&times;10<sup>4</sup></span>, <span class="math">&#8475;<sub>gap</sub> = 4.547&times;10<sup>6</sup></span> &rarr; <span class="math">&#8475;<sub>tot</sub> = 4.6&times;10<sup>6</sup> A/Wb</span>. <span class="math">&Phi; = 0.25&times;8.75&times;10<sup>&minus;4</sup> = 2.188&times;10<sup>&minus;4</sup> Wb</span> &rarr; <span class="math">F = 1006 A</span> &rarr; <span class="math">i = 1006/500 = <strong>2.012 A</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Ex. 2:</span> <span class="math">&Phi; = 1.0&times;16&times;10<sup>&minus;4</sup> = 1.6 mWb</span>, <span class="math">&lambda; = N&Phi; = 0.56 Wb&middot;t</span>. <span class="math">&mu;<sub>c</sub> = B/H = 1/20 = 0.05</span> &rarr; <span class="math">&#8475;<sub>c</sub> = 5000 A/Wb</span> &rarr; no gap: <span class="math">I = 5000(1.6&times;10<sup>&minus;3</sup>)/350 = <strong>22.86 mA</strong></span>. Gap: <span class="math">&#8475;<sub>g</sub> = 248,680 A/Wb</span> &rarr; <span class="math">I = <strong>1.16 A</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Ex. 3 (Parallel Silicon Steel Core):</span> <span class="math">S=1.3 cm<sup>2</sup>, l<sub>1</sub>=l<sub>3</sub>=25 cm, l<sub>2</sub>=5 cm, N=50, &Phi;<sub>1</sub>=90 &mu;Wb, &Phi;<sub>3</sub>=120 &mu;Wb</span> &rarr; <span class="math">&Phi;<sub>2</sub>=30 &mu;Wb</span>. From B–H curve: <span class="math">H<sub>1</sub>l<sub>1</sub>=21.8, H<sub>2</sub>l<sub>2</sub>=2.5, H<sub>3</sub>l<sub>3</sub>=35.0 A</span>. MMF loop: <span class="math">21.8 &minus; F<sub>1</sub> = 2.5 = F<sub>2</sub> &minus; 35.0</span> &rarr; <span class="math">F<sub>1</sub>=19.3, F<sub>2</sub>=37.5 A</span> &rarr; <strong><span class="math">I<sub>1</sub> = 0.39 A, I<sub>2</sub> = 0.75 A</span></strong>.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 3: ALL SHEET 8 PROBLEMS ==================== -->
+  <section id="sheet8">
+    <h2>3. All Sheet 8 Problems (P1–P8)</h2>
+
+    <!-- S8 P2 HIGHLIGHTED -->
+    <article class="card" style="border-color:var(--amber-border); border-width:2px;">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge trap">Sheet 8 &middot; P2 (Highlighted Exam Priority!)</span>
+        <span class="badge">Lorentz Force &amp; Acceleration</span>
+      </div>
+      <p>A point charge (<span class="math">Q = 2&times;10<sup>&minus;16</sup> C, m = 5&times;10<sup>&minus;26</sup> kg</span>) moves in <span class="math"><span class="vec">E</span> = 100<span class="hat">a</span><sub>x</sub> &minus; 200<span class="hat">a</span><sub>y</sub> + 300<span class="hat">a</span><sub>z</sub> V/m</span> and <span class="math"><span class="vec">B</span> = &minus;3<span class="hat">a</span><sub>x</sub> + 2<span class="hat">a</span><sub>y</sub> &minus; <span class="hat">a</span><sub>z</sub> mT</span> with <span class="math"><span class="vec">v</span>(0) = (2<span class="hat">a</span><sub>x</sub> &minus; 3<span class="hat">a</span><sub>y</sub> &minus; 4<span class="hat">a</span><sub>z</sub>)10<sup>5</sup> m/s</span>. Find the unit vector <span class="math"><span class="hat">a</span><sub>a</sub></span> of acceleration at <span class="math">t = 0</span>.</p>
+      <div class="num-check" data-num-check data-answer="0.7022" data-unit="a_x">
+        <label>x-component of a_a:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-0.1170" data-unit="a_z">
+        <label>z-component of a_a:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">1. Cross product:</span> <span class="math"><span class="vec">v</span>&times;<span class="vec">B</span> = (1100, 1400, &minus;500) V/m</span>. (Notice <span class="math">10<sup>5</sup>&times;10<sup>&minus;3</sup> = 100</span>.)</div>
+        <div class="step-item"><span class="step-label">2. Total effective field:</span> <span class="math"><span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span> = (1200, 1200, &minus;200) V/m</span>, magnitude <span class="math">1708.8</span>.</div>
+        <div class="step-item"><span class="step-label">3. Unit vector:</span> Acceleration is parallel to <span class="math"><span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span></span> (since <span class="math">Q &gt; 0</span>): <strong><span class="math">0.7022<span class="hat">a</span><sub>x</sub> + 0.7022<span class="hat">a</span><sub>y</sub> &minus; 0.1170<span class="hat">a</span><sub>z</sub></span></strong>.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Sheet 8 &middot; P1, P3, P4, P5</span>
+        <span class="badge">Forces on Charges, Loops &amp; Rings</span>
+      </div>
+      <p><strong>P1:</strong> Electron at <span class="math">v = 10<sup>7</sup> m/s</span>, <span class="math">E = 10<sup>5</sup> V/m</span>, <span class="math">B = 0.5 G = 0.5&times;10<sup>&minus;4</sup> T</span>. Find ratio <span class="math">F<sub>e</sub> / F<sub>m</sub></span>.<br>
+      <strong>P3:</strong> Loop <span class="math">A(1,0,1)&rarr;B(3,0,1)&rarr;C(3,0,4)&rarr;D(1,0,4)</span> carries <span class="math">6 mA</span> (<span class="math">B&rarr;C</span> along <span class="math">+<span class="hat">a</span><sub>z</sub></span>) next to <span class="math">15 A</span> along <span class="math">+z</span>-axis. Find <span class="math">F<sub>BC</sub>, F<sub>AB</sub>, F<sub>total</sub></span>.</p>
+      <div class="num-check" data-num-check data-answer="200" data-unit="">
+        <label>P1 Ratio F_e / F_m:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="36.0" data-unit="nN">
+        <label>P3 Total F_total (+a_x):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">nN</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">P1:</span> <span class="math">F<sub>e</sub>/F<sub>m</sub> = E/(vB) = 10<sup>5</sup>/(10<sup>7</sup>&times;0.5&times;10<sup>&minus;4</sup>) = <strong>200</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P3:</span> <span class="math">F<sub>BC</sub> = &minus;&mu;<sub>0</sub>(15)(0.006)(3)/(2&pi;&middot;3)<span class="hat">a</span><sub>x</sub> = <strong>&minus;18.0<span class="hat">a</span><sub>x</sub> nN</strong></span>; <span class="math">F<sub>AB</sub> = &minus;&mu;<sub>0</sub>(15)(0.006)/(2&pi;) ln(3)<span class="hat">a</span><sub>z</sub> = <strong>&minus;19.78<span class="hat">a</span><sub>z</sub> nN</strong></span>; <span class="math">F<sub>total</sub> = F<sub>DA</sub>+F<sub>BC</sub> = (54&minus;18)<span class="hat">a</span><sub>x</sub> = <strong>36.0<span class="hat">a</span><sub>x</sub> nN</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P4 (Two Rings, d &Lt; a):</span> Treat as two parallel wires of length <span class="math">2&pi;a</span>: <span class="math">F &approx; (<span class="frac"><span class="num">&mu;<sub>0</sub>I<sup>2</sup></span><span class="den">2&pi;d</span></span>)(2&pi;a) = <strong><span class="frac"><span class="num">&mu;<sub>0</sub>I<sup>2</sup>a</span><span class="den">d</span></span></strong></span> (same-direction currents attract).</div>
+        <div class="step-item"><span class="step-label">P5 (Rotating Disk):</span> Same as Sheet 7 P5: <span class="math">H<sub>z</sub> = <span class="frac"><span class="num">&rho;<sub>s</sub>&omega;</span><span class="den">2</span></span>[<span class="frac"><span class="num">a<sup>2</sup>+2z<sup>2</sup></span><span class="den">&radic;(a<sup>2</sup>+z<sup>2</sup>)</span></span> &minus; 2|z|]</span>.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Sheet 8 &middot; P6, P7, P8</span>
+        <span class="badge">Torque, Two-Material Solenoid &amp; Rectangular Core</span>
+      </div>
+      <p><strong>P6:</strong> <span class="math">6 A</span> from <span class="math">M(2,0,5)</span> to <span class="math">N(5,0,5)</span> near <span class="math">50 A</span> <span class="math">z</span>-axis wire. Find <span class="math">T<sub>y</sub></span> for origin (a) <span class="math">(0,0,5)</span>, (b) <span class="math">(0,0,0)</span>, and (c) <span class="math">(3,0,0)</span>.<br>
+      <strong>P7:</strong> Solenoid <span class="math">R = 3 cm, n = 5000/m, I = 0.25 A</span>; <span class="math">&mu;<sub>r</sub> = 5</span> for <span class="math">&rho;&lt;a</span>, <span class="math">&mu;<sub>r</sub> = 1</span> for <span class="math">a&lt;&rho;&lt;3 cm</span>. Find <span class="math">a</span> for (a) <span class="math">&Phi; = 10 &mu;Wb</span> and (b) equal flux split.</p>
+      <div class="num-check" data-num-check data-answer="-180" data-unit="µN·m">
+        <label>P6(a,b) Torque T_y:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">&mu;N&middot;m</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-15.07" data-unit="µN·m">
+        <label>P6(c) Torque T_y:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">&mu;N&middot;m</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="1.678" data-unit="cm">
+        <label>P7(a) Radius a:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">cm</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="1.225" data-unit="cm">
+        <label>P7(b) Radius a:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">cm</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">P6:</span> <span class="math">d<span class="vec">F</span> = (&mu;<sub>0</sub>(300)/(2&pi;x)) dx <span class="hat">a</span><sub>z</sub></span>. (a)/(b): <span class="math"><span class="vec">T</span> = &minus;60&times;10<sup>&minus;6</sup>&int;<sub>2</sub><sup>5</sup> dx <span class="hat">a</span><sub>y</sub> = <strong>&minus;180.0<span class="hat">a</span><sub>y</sub> &mu;N&middot;m</strong></span>. (c): <span class="math">&minus;60&times;10<sup>&minus;6</sup>&int;<sub>2</sub><sup>5</sup>(1 &minus; 3/x) dx <span class="hat">a</span><sub>y</sub> = <strong>&minus;15.07<span class="hat">a</span><sub>y</sub> &mu;N&middot;m</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P7:</span> <span class="math">H = nI = 1250 A/m</span>. <span class="math">&Phi; = &mu;<sub>0</sub>H&pi;(4a<sup>2</sup> + R<sup>2</sup>)</span>. (a) <span class="math">a = <strong>1.678 cm</strong></span>. (b) <span class="math">5a<sup>2</sup> = R<sup>2</sup>&minus;a<sup>2</sup> &rarr; a = R/&radic;6 = <strong>1.225 cm</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P8 (Rectangular Core):</span> Perimeter <span class="math">l = 2(b+d)</span>, area <span class="math">A = a<sup>2</sup></span> &rarr; <span class="math">B = <span class="frac"><span class="num">&mu;N<sub>1</sub>I<sub>1</sub></span><span class="den">2(b+d)</span></span></span>, <span class="math">&Phi; = <span class="frac"><span class="num">&mu;N<sub>1</sub>I<sub>1</sub>a<sup>2</sup></span><span class="den">2(b+d)</span></span></span>, <span class="math">L<sub>1</sub> = <strong><span class="frac"><span class="num">&mu;N<sub>1</sub><sup>2</sup>a<sup>2</sup></span><span class="den">2(b+d)</span></span></strong></span>.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== FLASHCARDS ==================== -->
+  <section id="flashcards">
+    <h2>4. Closed-Book Formula Flashcards (Ch. 8)</h2>
+    <div data-flashcards>
+      <div class="fc-toolbar">
+        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
+          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
+        </div>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-card"><div><div class="fc-front">Lorentz Force Law</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">F</span> = q(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Toroid Self-Inductance</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">L = <span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Long Solenoid Inductance</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">L = <span class="frac"><span class="num">&mu;<sub>0</sub>N<sup>2</sup>A</span><span class="den">l</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Coax Total L/l (with internal)</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">8&pi;</span></span> + <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Reluctance &amp; Fringing Area</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&#8475; = l/(&mu;A)</span>; <span class="math">A<sub>g</sub> = (w+l<sub>g</sub>)(d+l<sub>g</sub>)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Torque on a Current Loop</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">&tau;</span> = I<span class="vec">A</span>&times;<span class="vec">B</span></span> (net <span class="math"><span class="vec">F</span>=0</span> in uniform <span class="math"><span class="vec">B</span></span>)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Lectures 13–16, Sheet 8 (P1–P8), and Final 61 Q5(c), Q6(c)(d).</p>
+    <p><a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0007-faraday-motional-emf-maxwell.html"><strong>Next: Lesson 7 — Faraday's Law &amp; Maxwell's Equations (Ch. 9) &rarr;</strong></a></p>
+  </footer>
+</main>
+
+<script src="../assets/drills.js"></script>
+</body>
+</html>

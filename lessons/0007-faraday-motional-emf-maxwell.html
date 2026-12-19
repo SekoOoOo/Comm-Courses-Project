@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Faraday's Law, Motional EMF &amp; Maxwell's Equations — EM Ch. 9</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<nav class="topbar no-print">
+  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 7 of 7</div>
+  <div class="topbar-nav">
+    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
+    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
+    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
+    <a href="0003-poisson-laplace.html">L3</a>
+    <a href="0004-biot-savart.html">L4</a>
+    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
+    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
+    <a href="0007-faraday-motional-emf-maxwell.html" class="active">L7</a>
+    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
+    <a href="0009-exam-final-61.html">Final 61</a>
+    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Chapter 9 &middot; Lectures 17 &amp; 18 &middot; Sheet 9 &amp; Final 61 Q5(b)</p>
+    <h1>Faraday's Law, Motional EMF &amp; Maxwell's Equations</h1>
+    <p class="subtitle">100% written-exam drills (zero MCQs): Faraday &amp; Lenz's law, motional &amp; rotating EMF, displacement current, Maxwell's 4 equations, Final 61 Q5(b), Lecture 17–18 examples, and all 9 Sheet 9 problems.</p>
+    <div class="meta-row">
+      <span class="badge p1">Sheet 9: P1–P9 (P4 Highlighted!)</span>
+      <span class="badge p2">Final 61: Q5(b)</span>
+      <span class="badge ok">All Lecture 17–18 Examples</span>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: CORE LAWS & DERIVATIONS ==================== -->
+  <section id="laws">
+    <h2>1. Core Laws &amp; Maxwell's Equations Derivation</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Faraday's, Lenz's &amp; Motional EMF</h3>
+        <div class="eq-block">
+          <span class="math">emf = &minus;N<span class="frac"><span class="num">d&Phi;</span><span class="den">dt</span></span> = &oint;<span class="vec">E</span>&middot;d<span class="vec">L</span></span>
+          <span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">u</span>&times;<span class="vec">B</span></span>
+        </div>
+        <ul style="margin:0.3rem 0 0; padding-left:1.2rem; font-size:0.93rem;">
+          <li><strong>Sliding bar:</strong> <span class="math">&#8496; = BDv</span>, <span class="math">I = BDv/R</span>.</li>
+          <li><strong>Rotating AC generator:</strong> <span class="math">&#8496; = BA&omega;<span class="rm">sin</span>(&omega;t)</span>.</li>
+          <li><strong>Lenz's law:</strong> Induced current opposes the <em>change</em> in flux (not <span class="math"><span class="vec">B</span></span> itself).</li>
+          <li><strong>Non-conservative field:</strong> Induced <span class="math"><span class="vec">E</span></span> satisfies <span class="math">&oint;<span class="vec">E</span>&middot;d<span class="vec">L</span> &ne; 0</span>, so <span class="math"><span class="vec">E</span> &ne; &minus;&nabla;V</span>!</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Maxwell's 4 Point Equations</h3>
+        <div class="eq-block" style="font-size:0.98rem;">
+          <span class="math">&nabla;&times;<span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;<span class="vec">B</span></span><span class="den">&part;t</span></span></span>
+          <span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span>
+        </div>
+        <div class="eq-block" style="font-size:0.98rem;">
+          <span class="math">&nabla;&middot;<span class="vec">D</span> = &rho;<sub>v</sub></span>
+          <span class="math">&nabla;&middot;<span class="vec">B</span> = 0</span>
+        </div>
+        <p class="subtitle"><strong>Displacement current derivation:</strong> Start with <span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="vec">G</span></span>; take divergence: <span class="math">0 = &nabla;&middot;<span class="vec">J</span> + &nabla;&middot;<span class="vec">G</span></span>. By continuity <span class="math">&nabla;&middot;<span class="vec">J</span> = &minus;&part;&rho;<sub>v</sub>/&part;t</span> &rarr; <span class="math">&nabla;&middot;<span class="vec">G</span> = &part;(&nabla;&middot;<span class="vec">D</span>)/&part;t</span> &rarr; <span class="math"><span class="vec">G</span> = <span class="vec">J</span><sub>d</sub> = &part;<span class="vec">D</span>/&part;t</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: FINAL 61 & LECTURE DRILLS ==================== -->
+  <section id="exam-drills">
+    <h2>2. Final 61 &amp; Lecture 17–18 Written Drills</h2>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p2">Final 61 &middot; Q5(b)</span>
+        <span class="badge p1">Lecture 17–18 Examples</span>
+      </div>
+      <p><strong>Final 61 Q5(b):</strong> Long wire carries <span class="math">I(t) = a + bt</span> (<span class="math">b = 10 A/s</span>) next to a rectangular loop (<span class="math">h = 1 cm, w = 10 cm, L = 100 cm</span>). Find induced <span class="math">emf</span> and current direction.<br>
+      <strong>Lec. Ex. 1 (250-turn coil):</strong> <span class="math">r = 5 cm, R = 8 &Omega;, B(t) = 0.6t T</span> upward. Find induced current magnitude.<br>
+      <strong>Lec. Ex. 2 (Coil outside solenoid):</strong> 120-turn coil (<span class="math">r = 1.8 cm, R = 5.3 &Omega;</span>) around solenoid (<span class="math">r = 1.6 cm, n = 220/cm, i = 1.5 A &rarr; 0</span> in <span class="math">0.16 s</span>). Find <span class="math">i<sub>c</sub></span>.</p>
+      <div class="num-check" data-num-check data-answer="4.796" data-unit="µV">
+        <label>Final 61 Q5(b) emf:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">&mu;V</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0.147" data-unit="A">
+        <label>Lec. Ex. 1 Current I:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">A</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="4.72" data-unit="mA">
+        <label>Lec. Ex. 2 Current i_c:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">mA</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">Final 61 Q5(b):</span> <span class="math">emf = M(dI/dt) = (&mu;<sub>0</sub>Lb/2&pi;) ln((h+w)/h) = (2&times;10<sup>&minus;7</sup>)(1)(10) ln(11) = <strong>4.796 &mu;V</strong></span>. Increasing inward flux &rarr; induced current is <strong>counterclockwise (CCW)</strong>.</div>
+        <div class="step-item"><span class="step-label">Lec. Ex. 1:</span> <span class="math">|emf| = N(&pi;r<sup>2</sup>)(dB/dt) = 250(&pi;&middot;0.05<sup>2</sup>)(0.6) = 1.18 V</span> &rarr; <span class="math">I = 1.18/8 = <strong>0.147 A</strong></span> (clockwise from above).</div>
+        <div class="step-item"><span class="step-label">Lec. Ex. 2:</span> Only the solenoid area <span class="math">A<sub>s</sub> = &pi;(0.016)<sup>2</sup></span> carries flux! <span class="math">i<sub>c</sub> = (N/R)&mu;<sub>0</sub>nA<sub>s</sub>|di<sub>s</sub>/dt| = <strong>4.72 mA</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Lec. Ex. 3 (Moving Bar):</span> <span class="math"><span class="vec">B</span>=0.04<span class="hat">a</span><sub>y</sub> T</span>, <span class="math"><span class="vec">U</span>=2.5sin(10<sup>3</sup>t)<span class="hat">a</span><sub>z</sub> m/s</span> &rarr; <span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">U</span>&times;<span class="vec">B</span> = &minus;0.10sin(10<sup>3</sup>t)<span class="hat">a</span><sub>x</sub> V/m</span> &rarr; <span class="math">v = &int;<sub>0</sub><sup>0.20</sup> E<sub>m</sub> dx = <strong>&minus;0.02sin(10<sup>3</sup>t) V</strong></span>.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 3: ALL SHEET 9 PROBLEMS ==================== -->
+  <section id="sheet9">
+    <h2>3. All Sheet 9 Problems (P1–P9)</h2>
+
+    <!-- S9 P4 HIGHLIGHTED -->
+    <article class="card" style="border-color:var(--amber-border); border-width:2px;">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge trap">Sheet 9 &middot; P4 (Highlighted Exam Priority!)</span>
+        <span class="badge">Sliding Bar in Non-Uniform Field</span>
+      </div>
+      <p>The location of a sliding bar is <span class="math">x = 5t + 2t<sup>3</sup></span> (m), rail separation is <span class="math">20 cm</span>, and <span class="math"><span class="vec">B</span> = 0.8x<sup>2</sup><span class="hat">a</span><sub>z</sub> T</span>. Find the voltmeter reading (magnitude of induced emf) at (a) <span class="math">t = 0.4 s</span> and (b) <span class="math">x = 0.6 m</span>.</p>
+      <div class="num-check" data-num-check data-answer="4.318" data-unit="V">
+        <label>(a) Reading at t = 0.4 s:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">V</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0.2929" data-unit="V">
+        <label>(b) Reading at x = 0.6 m:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">V</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">Formula:</span> <span class="math">v = dx/dt = 5 + 6t<sup>2</sup></span>. <span class="math">emf = B(x)&middot;w&middot;v = (0.8x<sup>2</sup>)(0.20)v = <strong>0.16 x<sup>2</sup> v</strong></span>.</div>
+        <div class="step-item"><span class="step-label">(a) t = 0.4 s:</span> <span class="math">x = 5(0.4)+2(0.4)<sup>3</sup> = 2.128 m</span>; <span class="math">v = 5+6(0.16) = 5.96 m/s</span> &rarr; <span class="math">emf = 0.16(2.128<sup>2</sup>)(5.96) = <strong>4.318 V</strong></span>.</div>
+        <div class="step-item"><span class="step-label">(b) x = 0.6 m:</span> Solve <span class="math">2t<sup>3</sup>+5t&minus;0.6 = 0</span> &rarr; <span class="math">t = 0.1193 s</span>; <span class="math">v = 5.085 m/s</span> &rarr; <span class="math">emf = 0.16(0.36)(5.085) = <strong>0.2929 V</strong></span>.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Sheet 9 &middot; P1, P2, P3, P5</span>
+        <span class="badge">Transformer, Rotating &amp; Moving Loops</span>
+      </div>
+      <p><strong>P1:</strong> Circular loop <span class="math">&rho; = 15 cm, R = 250 &Omega;, B = 0.2 cos(120&pi;t) T</span>. Find amplitudes of <span class="math">V<sub>ab</sub>(t)</span> and <span class="math">I(t)</span>.<br>
+      <strong>P2:</strong> <span class="math"><span class="vec">H</span> = 300cos(3&times;10<sup>8</sup>t &minus; y)<span class="hat">a</span><sub>z</sub> A/m</span> — emf around (a) <span class="math">1&times;1</span> square and (b) <span class="math">2&pi;&times;2&pi;</span> square.<br>
+      <strong>P3:</strong> Rotating rectangular loop (<span class="math">a&times;b, &omega;, B<sub>0</sub><span class="hat">a</span><sub>z</sub></span>). <strong>P5:</strong> Moving square loop (<span class="math">0.25&times;0.25 m, 125 &Omega;/m</span>) along <span class="math">y</span> at <span class="math">50 m/s</span>.</p>
+      <div class="num-check" data-num-check data-answer="5.330" data-unit="V">
+        <label>P1 Amplitude of V_ab:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">V</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="21.32" data-unit="mA">
+        <label>P1 Amplitude of I(t):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">mA</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">P1:</span> <span class="math">&Phi; = 0.2(&pi;&middot;0.15<sup>2</sup>)cos(120&pi;t)</span> &rarr; <span class="math">V<sub>ab</sub>(t) = &minus;d&Phi;/dt = <strong>5.330 sin(120&pi;t) V</strong></span>, <span class="math">I(t) = V<sub>ab</sub>/250 = <strong>21.32 sin(120&pi;t) mA</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P2:</span> <span class="math">B<sub>z</sub> = &mu;<sub>0</sub>H<sub>z</sub></span>. For (b), integrating <span class="math">sin(3&times;10<sup>8</sup>t&minus;y)</span> over a full <span class="math">2&pi;</span> period gives <strong>exact zero</strong>!</div>
+        <div class="step-item"><span class="step-label">P3:</span> <span class="math">&Phi; = abB<sub>0</sub>cos(&omega;t)</span> &rarr; <span class="math">emf = <strong>abB<sub>0</sub>&omega; sin(&omega;t)</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P5:</span> <span class="math">R = 125 &Omega;/m &times; 1 m = 125 &Omega;</span>. Since <span class="math">B<sub>z</sub></span> does not depend on <span class="math">y</span>, motional emf is 0 — pure transformer emf! Integrate <span class="math">B<sub>z</sub></span> over <span class="math">0&lt;x&lt;0.25</span>, differentiate w.r.t. <span class="math">t</span>, then <span class="math">P(t) = emf<sup>2</sup> / 125</span>.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Sheet 9 &middot; P6, P7, P8, P9</span>
+        <span class="badge">Displacement Current, Quality Factor &amp; Maxwell's Eqs</span>
+      </div>
+      <p><strong>P6:</strong> Coax (<span class="math">a=1.2 cm, b=4 cm, l=40 cm, &epsilon;=10<sup>&minus;11</sup>, &sigma;=10<sup>&minus;5</sup></span>), <span class="math"><span class="vec">E</span> = (10<sup>6</sup>/&rho;)cos(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span>. Find amplitudes of <span class="math">I<sub>c</sub>, I<sub>d</sub></span>, and quality factor <span class="math">Q</span>.<br>
+      <strong>P8:</strong> Lossless (<span class="math">&mu;=3&times;10<sup>&minus;5</sup>, &epsilon;=1.2&times;10<sup>&minus;10</sup>, &sigma;=0</span>), <span class="math"><span class="vec">H</span>=2cos(10<sup>10</sup>t&minus;&beta;x)<span class="hat">a</span><sub>z</sub></span>. Find <span class="math">&beta;</span> and <span class="math">|E|</span>.<br>
+      <strong>P9:</strong> Parallel-plate (<span class="math">b=4 cm, d=8 mm, &mu;<sub>r</sub>=1, &epsilon;<sub>r</sub>=20, &sigma;=0</span>), <span class="math"><span class="vec">H</span>=5cos(10<sup>9</sup>t&minus;&beta;z)<span class="hat">a</span><sub>y</sub></span>. Find <span class="math">&beta;</span> and <span class="math">|J<sub>d</sub>|</span>.</p>
+      <div class="num-check" data-num-check data-answer="25.13" data-unit="A">
+        <label>P6 Amplitude of I_c:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">A</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0.1" data-unit="">
+        <label>P6 Quality factor Q:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="600" data-unit="rad/m">
+        <label>P8 Phase constant &beta;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">rad/m</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="14.92" data-unit="rad/m">
+        <label>P9 Phase constant &beta;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">rad/m</span>
+        <button type="button" class="btn sm num-btn">Check</button>
+        <span class="num-feedback"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">P6:</span> <span class="math"><span class="vec">J</span> = &sigma;<span class="vec">E</span> = (10/&rho;)cos(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span> &rarr; <span class="math">I<sub>c</sub> = 8&pi;cos(10<sup>5</sup>t) = <strong>25.13 cos(10<sup>5</sup>t) A</strong></span>. <span class="math"><span class="vec">J</span><sub>d</sub> = &epsilon;&part;<span class="vec">E</span>/&part;t = &minus;(1/&rho;)sin(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span> &rarr; <span class="math">I<sub>d</sub> = <strong>&minus;2.513 sin(10<sup>5</sup>t) A</strong></span>. <span class="math">Q = |I<sub>d</sub>|/|I<sub>c</sub>| = <strong>0.1</strong></span>.</div>
+        <div class="step-item"><span class="step-label">P7:</span> <span class="math"><span class="vec">J</span><sub>d</sub> = &nabla;&times;<span class="vec">H</span> = (&part;H<sub>x</sub>/&part;z &minus; &part;H<sub>z</sub>/&part;x)<span class="hat">a</span><sub>y</sub> = <strong>(&beta;A<sub>1</sub> + 4A<sub>2</sub>) sin(4x) sin(&omega;t&minus;&beta;z) <span class="hat">a</span><sub>y</sub></strong></span>.</div>
+        <div class="step-item"><span class="step-label">P8:</span> <span class="math">&beta; = &omega;&radic;(&mu;&epsilon;) = 10<sup>10</sup>&radic;(3&times;10<sup>&minus;5</sup>&middot;1.2&times;10<sup>&minus;10</sup>) = <strong>600 rad/m</strong></span>. <span class="math">&eta; = &radic;(&mu;/&epsilon;) = 500 &Omega;</span> &rarr; <span class="math">B<sub>z</sub> = 60cos(&dots;) &mu;T</span>, <span class="math">E<sub>y</sub> = &minus;1000cos(&dots;) V/m</span>, <span class="math">D<sub>y</sub> = &minus;120cos(&dots;) nC/m<sup>2</sup></span>.</div>
+        <div class="step-item"><span class="step-label">P9:</span> <span class="math">&beta; = 10<sup>9</sup>&radic;(&mu;<sub>0</sub>&middot;20&epsilon;<sub>0</sub>) = <strong>14.92 rad/m</strong></span>. <span class="math"><span class="vec">J</span><sub>d</sub> = &minus;&part;H<sub>y</sub>/&part;z <span class="hat">a</span><sub>x</sub> = &minus;5&beta;sin(10<sup>9</sup>t&minus;&beta;z)<span class="hat">a</span><sub>x</sub></span> &rarr; at <span class="math">z=0</span>: <strong><span class="math">&minus;74.6 sin(10<sup>9</sup>t)<span class="hat">a</span><sub>x</sub> A/m<sup>2</sup></span></strong>. Total <span class="math">I<sub>d</sub> = 0.2[cos(10<sup>9</sup>t) &minus; cos(10<sup>9</sup>t &minus; 1.492)] A</span>.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== FLASHCARDS ==================== -->
+  <section id="flashcards">
+    <h2>4. Closed-Book Formula Flashcards (Ch. 9)</h2>
+    <div data-flashcards>
+      <div class="fc-toolbar">
+        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
+          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
+        </div>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-card"><div><div class="fc-front">Faraday's Law (Integral)</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">emf = &minus;N<span class="frac"><span class="num">d&Phi;</span><span class="den">dt</span></span> = &oint;<span class="vec">E</span>&middot;d<span class="vec">L</span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Motional Electric Field &amp; Bar EMF</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">u</span>&times;<span class="vec">B</span></span>; <span class="math">&#8496; = BDv</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Maxwell's Faraday Equation</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&nabla;&times;<span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;<span class="vec">B</span></span><span class="den">&part;t</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Maxwell's Ampere Equation</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Displacement Current &amp; Q-Factor</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">J</span><sub>d</sub> = <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span>; <span class="math">Q = <span class="frac"><span class="num">|I<sub>d</sub>|</span><span class="den">|I<sub>c</sub>|</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Lossless Phase Constant &beta;</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&beta; = &omega;&radic;(&mu;&epsilon;)</span> (rad/m)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Lectures 17 &amp; 18, Sheet 9 (P1–P9), and Final 61 Q5(b).</p>
+    <p><a href="0006-magnetic-forces-inductance-circuits.html">&larr; Lesson 6 (Ch. 8)</a> &middot; <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; Say <strong>"build Lessons 3–5"</strong> if you also want the remaining Ch. 6.5 &amp; Ch. 7 drill pages!</p>
+  </footer>
+</main>
+
+<script src="../assets/drills.js"></script>
+</body>
+</html>

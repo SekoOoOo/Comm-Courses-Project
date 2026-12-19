@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: Poisson's &amp; Laplace's Equations — EM Ch. 6.5</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+
+<nav class="topbar no-print">
+  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 3 of 7</div>
+  <div class="topbar-nav">
+    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
+    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
+    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
+    <a href="0003-poisson-laplace.html" class="active">L3</a>
+    <a href="0004-biot-savart.html">L4</a>
+    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
+    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
+    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
+    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
+    <a href="0009-exam-final-61.html">Final 61</a>
+    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Chapter 6 &middot; Section 6.5 &middot; 100% Written-Exam Format (Zero MCQs)</p>
+    <h1>Poisson's &amp; Laplace's Equations, Equipotentials &amp; Streamlines</h1>
+    <p class="subtitle">Full coverage of all 5 Chapter 6.5 exam problems (Q15–Q19): <strong>Sheet 6 P7 (Highlighted)</strong>, Sheet 6 P8, Final 61 Q1(C), Midterm 61 Q3 (spherical dipole), and Finals 58/59 Q2(a) box charge.</p>
+    <div class="meta-row">
+      <span class="badge p1">Sheet 6: P7 (Highlighted) &amp; P8</span>
+      <span class="badge p2">Final 61: Q1(C) &middot; Mid 61: Q3</span>
+      <span class="badge ok">All 5 Ch. 6.5 Problems Included</span>
+    </div>
+  </header>
+
+  <!-- ==================== CONCEPT & DERIVATIONS ==================== -->
+  <section id="derivations">
+    <h2>1. Core Equations &amp; 3-Coordinate Operators (Memorize Cold)</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Poisson's &amp; Laplace's Equations</h3>
+        <div class="eq-block">
+          <span class="math">&nabla;<sup>2</sup>V = &minus;<span class="frac"><span class="num">&rho;<sub>v</sub></span><span class="den">&epsilon;</span></span></span> &nbsp;(Poisson)
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="math">&nabla;<sup>2</sup>V = 0</span> &nbsp;(Laplace)
+        </div>
+        <div class="steps-container" data-steps>
+          <div class="steps-controls">
+            <button type="button" class="btn sm step-next">Show Derivation Step</button>
+            <button type="button" class="btn sm secondary step-all">Reveal All</button>
+            <button type="button" class="btn sm secondary step-reset">Reset</button>
+          </div>
+          <div class="step-item"><span class="step-label">1.</span> Start from Gauss's law in point form: <span class="math">&nabla;&middot;<span class="vec">D</span> = &rho;<sub>v</sub></span>.</div>
+          <div class="step-item"><span class="step-label">2.</span> Substitute <span class="math"><span class="vec">D</span> = &epsilon;<span class="vec">E</span></span> and <span class="math"><span class="vec">E</span> = &minus;&nabla;V</span> (homogeneous <span class="math">&epsilon;</span>).</div>
+          <div class="step-item"><span class="step-label">3.</span> <span class="math">&nabla;&middot;(&minus;&epsilon;&nabla;V) = &rho;<sub>v</sub></span> &rArr; <strong><span class="math">&nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon;</span></strong> (Poisson's equation).</div>
+          <div class="step-item"><span class="step-label">4.</span> In a charge-free region (<span class="math">&rho;<sub>v</sub> = 0</span>): <strong><span class="math">&nabla;<sup>2</sup>V = 0</span></strong> (Laplace's equation).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Equipotentials, Streamlines &amp; Conductor <span class="math">&rho;<sub>s</sub></span></h3>
+        <ul>
+          <li><strong>Equipotential surface</strong> through <span class="math">P</span>: evaluate <span class="math">V<sub>0</sub> = V(P)</span>, then set <span class="math">V(x,y,z) = V<sub>0</sub></span> and simplify.</li>
+          <li><strong>Streamline (field line)</strong> through <span class="math">P</span>: integrate the ODEs
+            <div class="eq-block" style="margin:0.4rem 0;"><span class="math"><span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span></span></div>
+            then substitute the coordinates of <span class="math">P</span> to find the integration constants.
+          </li>
+          <li><strong>Conductor surface charge density</strong>: <span class="math">|&rho;<sub>s</sub>| = |D<sub>n</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>|</span> (in free space).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3-Coordinate Gradient &amp; Laplacian Cheat Table</h3>
+      <table>
+        <thead>
+          <tr><th>System</th><th>Electric Field <span class="math"><span class="vec">E</span> = &minus;&nabla;V</span></th><th>Laplacian <span class="math">&nabla;<sup>2</sup>V</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cartesian</strong></td>
+            <td><span class="math">&minus;<span class="frac"><span class="num">&part;V</span><span class="den">&part;x</span></span><span class="hat">a</span><sub>x</sub> &minus; <span class="frac"><span class="num">&part;V</span><span class="den">&part;y</span></span><span class="hat">a</span><sub>y</sub> &minus; <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;x<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;y<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></td>
+          </tr>
+          <tr>
+            <td><strong>Cylindrical</strong></td>
+            <td><span class="math">&minus;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> &minus; <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub> &minus; <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&rho;</span></span>(&rho;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></td>
+          </tr>
+          <tr>
+            <td><strong>Spherical</strong></td>
+            <td><span class="math">&minus;<span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span><span class="hat">a</span><sub>r</sub> &minus; <span class="frac"><span class="num">1</span><span class="den">r</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span><span class="hat">a</span><sub>&theta;</sub> &minus; <span class="frac"><span class="num">1</span><span class="den">r sin&theta;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;r</span></span>(r<sup>2</sup><span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup>sin&theta;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&theta;</span></span>(sin&theta;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup>sin<sup>2</sup>&theta;</span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== WRITTEN DRILLS (Q15-Q19) ==================== -->
+  <section id="drills">
+    <h2>2. All 5 Chapter 6.5 Written Exam Drills (Q15–Q19)</h2>
+
+    <!-- DRILL 1: Sheet 6 P7 (Highlighted) / Q15 -->
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Drill 1 &middot; HIGHLIGHTED Priority 1</span>
+        <span class="badge">Sheet 6, Problem 7 (Q15)</span>
+      </div>
+      <p>Let <span class="math">V = 2xy<sup>2</sup>z<sup>3</sup></span> V and <span class="math">&epsilon; = &epsilon;<sub>0</sub></span>. Given point <span class="math">P(1, 2, &minus;1)</span>, find: <strong>(a)</strong> <span class="math">V</span> at <span class="math">P</span>; <strong>(b)</strong> <span class="math"><span class="vec">E</span></span> at <span class="math">P</span>; <strong>(c)</strong> <span class="math">&rho;<sub>v</sub></span> at <span class="math">P</span>; <strong>(d)</strong> the equation of the equipotential surface through <span class="math">P</span>; <strong>(e)</strong> the equation of the streamline through <span class="math">P</span>; <strong>(f)</strong> Does <span class="math">V</span> satisfy Laplace's equation?</p>
+
+      <div class="num-check" data-num-check data-answer="-8" data-tol="0.02">
+        <label>(a) <span class="math">V(P)</span> (V):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="8" data-tol="0.02">
+        <label>(b) <span class="math">E<sub>x</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="8" data-tol="0.02">
+        <label>(b) <span class="math">E<sub>y</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-24" data-tol="0.02">
+        <label>(b) <span class="math">E<sub>z</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-52" data-tol="0.02">
+        <label>(c) <span class="math">&nabla;<sup>2</sup>V(P)</span> (V/m<sup>2</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="460.4" data-tol="0.02">
+        <label>(c) <span class="math">&rho;<sub>v</sub>(P)</span> (pC/m<sup>3</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">(a)</span> <span class="math">V(1,2,&minus;1) = 2(1)(2)<sup>2</sup>(&minus;1)<sup>3</sup> = <strong>&minus;8 V</strong></span>.</div>
+        <div class="step-item"><span class="step-label">(b)</span> <span class="math"><span class="vec">E</span> = &minus;&nabla;V = &minus;2y<sup>2</sup>z<sup>3</sup><span class="hat">a</span><sub>x</sub> &minus; 4xyz<sup>3</sup><span class="hat">a</span><sub>y</sub> &minus; 6xy<sup>2</sup>z<sup>2</sup><span class="hat">a</span><sub>z</sub></span>. At <span class="math">P(1,2,&minus;1)</span>: <strong><span class="math">8<span class="hat">a</span><sub>x</sub> + 8<span class="hat">a</span><sub>y</sub> &minus; 24<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
+        <div class="step-item"><span class="step-label">(c)</span> <span class="math">&nabla;<sup>2</sup>V = 0 + 4xz<sup>3</sup> + 12xy<sup>2</sup>z = 4(&minus;1) + 12(4)(&minus;1) = &minus;52 V/m<sup>2</sup></span>. Thus <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>&nabla;<sup>2</sup>V = 52(8.854&times;10<sup>&minus;12</sup>) = <strong>460.4 pC/m<sup>3</sup></strong></span>.</div>
+        <div class="step-item"><span class="step-label">(d)</span> Equipotential through <span class="math">P</span>: <span class="math">2xy<sup>2</sup>z<sup>3</sup> = &minus;8</span> &rArr; <strong><span class="math">xy<sup>2</sup>z<sup>3</sup> = &minus;4</span></strong>.</div>
+        <div class="step-item"><span class="step-label">(e)</span> Streamline: <span class="math"><span class="frac"><span class="num">dx</span><span class="den">&minus;2y<sup>2</sup>z<sup>3</sup></span></span> = <span class="frac"><span class="num">dy</span><span class="den">&minus;4xyz<sup>3</sup></span></span> = <span class="frac"><span class="num">dz</span><span class="den">&minus;6xy<sup>2</sup>z<sup>2</sup></span></span></span>. From <span class="math">2x dx = y dy</span>: <strong><span class="math">y<sup>2</sup> &minus; 2x<sup>2</sup> = 2</span></strong>. From <span class="math">3x dx = z dz</span>: <strong><span class="math">3x<sup>2</sup> &minus; z<sup>2</sup> = 2</span></strong>.</div>
+        <div class="step-item"><span class="step-label">(f)</span> <strong>No</strong>, because <span class="math">&nabla;<sup>2</sup>V = &minus;52 &ne; 0</span>.</div>
+      </div>
+    </article>
+
+    <!-- DRILL 2: Sheet 6 P8 / Q16 -->
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p1">Drill 2 &middot; Priority 1</span>
+        <span class="badge">Sheet 6, Problem 8 (Q16)</span>
+      </div>
+      <p>Let <span class="math">V = <span class="frac"><span class="num">cos 2&phi;</span><span class="den">&rho;</span></span></span> in free space. <strong>(a)</strong> Find the volume charge density <span class="math">&rho;<sub>v</sub></span> at point <span class="math">A(0.5, 60&deg;, 1)</span>. <strong>(b)</strong> Find the magnitude of the surface charge density <span class="math">|&rho;<sub>s</sub>|</span> on a conductor surface passing through <span class="math">B(2, 30&deg;, 1)</span>.</p>
+
+      <div class="num-check" data-num-check data-answer="12" data-tol="0.02">
+        <label>(a) <span class="math">&nabla;<sup>2</sup>V(A)</span> (V/m<sup>2</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-106.25" data-tol="0.02">
+        <label>(a) <span class="math">&rho;<sub>v</sub>(A)</span> (pC/m<sup>3</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0.4507" data-tol="0.02">
+        <label>(b) <span class="math">|<span class="vec">E</span>(B)|</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="3.990" data-tol="0.02">
+        <label>(b) <span class="math">|&rho;<sub>s</sub>(B)|</span> (pC/m<sup>2</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">(a)</span> Cylindrical Laplacian: <span class="math">&nabla;<sup>2</sup>V = <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&rho;</span></span>(&rho;(&minus;<span class="frac"><span class="num">cos 2&phi;</span><span class="den">&rho;<sup>2</sup></span></span>)) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span>(&minus;<span class="frac"><span class="num">4 cos 2&phi;</span><span class="den">&rho;</span></span>) = <span class="frac"><span class="num">cos 2&phi;</span><span class="den">&rho;<sup>3</sup></span></span> &minus; <span class="frac"><span class="num">4 cos 2&phi;</span><span class="den">&rho;<sup>3</sup></span></span> = &minus;<span class="frac"><span class="num">3 cos 2&phi;</span><span class="den">&rho;<sup>3</sup></span></span></span>.</div>
+        <div class="step-item"><span class="step-label">(a) eval</span> At <span class="math">A(0.5, 60&deg;, 1)</span>, <span class="math">cos 120&deg; = &minus;0.5</span>: <span class="math">&nabla;<sup>2</sup>V = &minus;3(&minus;0.5)/0.125 = 12 V/m<sup>2</sup></span> &rArr; <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>(12) = <strong>&minus;106.25 pC/m<sup>3</sup></strong></span>.</div>
+        <div class="step-item"><span class="step-label">(b)</span> <span class="math"><span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> &minus; <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub> = <span class="frac"><span class="num">cos 2&phi;</span><span class="den">&rho;<sup>2</sup></span></span><span class="hat">a</span><sub>&rho;</sub> + <span class="frac"><span class="num">2 sin 2&phi;</span><span class="den">&rho;<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span>.</div>
+        <div class="step-item"><span class="step-label">(b) eval</span> At <span class="math">B(2, 30&deg;, 1)</span>: <span class="math"><span class="vec">E</span> = 0.125<span class="hat">a</span><sub>&rho;</sub> + 0.4330<span class="hat">a</span><sub>&phi;</sub> V/m</span> &rArr; <span class="math">|<span class="vec">E</span>| = 0.4507 V/m</span> &rArr; <span class="math">|&rho;<sub>s</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>| = <strong>3.990 pC/m<sup>2</sup></strong></span>.</div>
+      </div>
+    </article>
+
+    <!-- DRILL 3: Final 61 Q1(C) / Q17 -->
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p2">Drill 3 &middot; Priority 2</span>
+        <span class="badge">Final 61, Question 1(C) (Q17)</span>
+      </div>
+      <p>Calculate numerical values for <span class="math">V</span> and <span class="math">&rho;<sub>v</sub></span> at point <span class="math">P(1, 2, 3)</span> in free space if <span class="math">V = <span class="frac"><span class="num">4yz</span><span class="den">x<sup>2</sup> + 1</span></span></span>.</p>
+
+      <div class="num-check" data-num-check data-answer="12" data-tol="0.02">
+        <label><span class="math">V(P)</span> (V):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="12" data-tol="0.02">
+        <label><span class="math">&nabla;<sup>2</sup>V(P)</span> (V/m<sup>2</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-106.25" data-tol="0.02">
+        <label><span class="math">&rho;<sub>v</sub>(P)</span> (pC/m<sup>3</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">1.</span> <span class="math">V(1,2,3) = 4(2)(3)/(1<sup>2</sup> + 1) = <strong>12 V</strong></span>.</div>
+        <div class="step-item"><span class="step-label">2.</span> Since <span class="math">V</span> is linear in <span class="math">y</span> and <span class="math">z</span>, <span class="math">&part;<sup>2</sup>V/&part;y<sup>2</sup> = &part;<sup>2</sup>V/&part;z<sup>2</sup> = 0</span>.</div>
+        <div class="step-item"><span class="step-label">3.</span> <span class="math">&nabla;<sup>2</sup>V = &part;<sup>2</sup>V/&part;x<sup>2</sup> = <span class="frac"><span class="num">8yz(3x<sup>2</sup> &minus; 1)</span><span class="den">(x<sup>2</sup> + 1)<sup>3</sup></span></span> = <span class="frac"><span class="num">8(2)(3)(2)</span><span class="den">8</span></span> = <strong>12 V/m<sup>2</sup></strong></span>.</div>
+        <div class="step-item"><span class="step-label">4.</span> <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>(12) = <strong>&minus;106.25 pC/m<sup>3</sup></strong></span>.</div>
+      </div>
+    </article>
+
+    <!-- DRILL 4: Midterm 61 Q3 / Q18 -->
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge p2">Drill 4 &middot; Priority 2</span>
+        <span class="badge">Midterm 61, Question 3 (Q18)</span>
+      </div>
+      <p>The electric potential in a region of free space is <span class="math">V(r, &theta;, &phi;) = <span class="frac"><span class="num">50</span><span class="den">r<sup>2</sup></span></span> cos&theta;</span> V. Find: <strong>(a)</strong> <span class="math"><span class="vec">E</span></span>; <strong>(b)</strong> <span class="math">&rho;<sub>v</sub></span>; <strong>(c)</strong> energy density <span class="math">w<sub>E</sub></span> at <span class="math">P(r = 2 m, &theta; = 60&deg;, &phi; = 0&deg;)</span>.</p>
+
+      <div class="num-check" data-num-check data-answer="6.25" data-tol="0.02">
+        <label>(c) <span class="math">E<sub>r</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="5.413" data-tol="0.02">
+        <label>(c) <span class="math">E<sub>&theta;</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="0" data-tol="0.02">
+        <label>(b) <span class="math">&rho;<sub>v</sub></span> (C/m<sup>3</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="302.6" data-tol="0.02">
+        <label>(c) <span class="math">w<sub>E</sub>(P)</span> (pJ/m<sup>3</sup>):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">(a)</span> <span class="math"><span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span><span class="hat">a</span><sub>r</sub> &minus; <span class="frac"><span class="num">1</span><span class="den">r</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span><span class="hat">a</span><sub>&theta;</sub> = <strong><span class="frac"><span class="num">100 cos&theta;</span><span class="den">r<sup>3</sup></span></span><span class="hat">a</span><sub>r</sub> + <span class="frac"><span class="num">50 sin&theta;</span><span class="den">r<sup>3</sup></span></span><span class="hat">a</span><sub>&theta;</sub> V/m</span></span>.</div>
+        <div class="step-item"><span class="step-label">(b)</span> Spherical divergence: <span class="math">&rho;<sub>v</sub> = &epsilon;<sub>0</sub>&nabla;&middot;<span class="vec">E</span> = &epsilon;<sub>0</sub>(&minus;<span class="frac"><span class="num">100 cos&theta;</span><span class="den">r<sup>4</sup></span></span> + <span class="frac"><span class="num">100 cos&theta;</span><span class="den">r<sup>4</sup></span></span>) = <strong>0</strong></span> (dipole potential satisfies Laplace's eq.).</div>
+        <div class="step-item"><span class="step-label">(c)</span> At <span class="math">P(2, 60&deg;, 0&deg;)</span>: <span class="math">E<sub>r</sub> = 6.25 V/m</span>, <span class="math">E<sub>&theta;</sub> = 5.413 V/m</span>, <span class="math">|<span class="vec">E</span>|<sup>2</sup> = 68.36 V<sup>2</sup>/m<sup>2</sup></span>, so <span class="math">w<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>|<span class="vec">E</span>|<sup>2</sup> = <strong>302.6 pJ/m<sup>3</sup></strong></span>.</div>
+      </div>
+    </article>
+
+    <!-- DRILL 5: Finals 59 & 58 Q2(a) / Q19 -->
+    <article class="card">
+      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+        <span class="badge">Drill 5 &middot; Priority 3</span>
+        <span class="badge">Finals 59 &amp; 58, Q2(a) (Q19)</span>
+      </div>
+      <p>In free space, given <span class="math">V = 3x<sup>2</sup>y + y<sup>2</sup> + yz</span> V: <strong>(i)</strong> Find <span class="math"><span class="vec">E</span></span> at <span class="math">P(1, 2, 3)</span>. <strong>(ii)</strong> Find <span class="math">&rho;<sub>v</sub></span>. <strong>(iii)</strong> Find the total charge <span class="math">Q</span> inside <span class="math">0 &lt; x &lt; 1, 0 &lt; y &lt; 2, 0 &lt; z &lt; 3</span>.</p>
+
+      <div class="num-check" data-num-check data-answer="-12" data-tol="0.02">
+        <label>(i) <span class="math">E<sub>x</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-10" data-tol="0.02">
+        <label>(i) <span class="math">E<sub>y</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-2" data-tol="0.02">
+        <label>(i) <span class="math">E<sub>z</sub>(P)</span> (V/m):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="-425.0" data-tol="0.02">
+        <label>(iii) Total charge <span class="math">Q</span> (pC):</label>
+        <input type="text" placeholder="Enter value">
+        <button type="button" class="btn sm check-btn">Check</button>
+        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="steps-controls">
+          <button type="button" class="btn sm step-next">Show Next Step</button>
+          <button type="button" class="btn sm secondary step-all">Reveal All</button>
+          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        </div>
+        <div class="step-item"><span class="step-label">(i)</span> <span class="math"><span class="vec">E</span> = &minus;6xy<span class="hat">a</span><sub>x</sub> &minus; (3x<sup>2</sup> + 2y + z)<span class="hat">a</span><sub>y</sub> &minus; y<span class="hat">a</span><sub>z</sub></span>. At <span class="math">P(1,2,3)</span>: <strong><span class="math">&minus;12<span class="hat">a</span><sub>x</sub> &minus; 10<span class="hat">a</span><sub>y</sub> &minus; 2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
+        <div class="step-item"><span class="step-label">(ii)</span> <span class="math">&nabla;<sup>2</sup>V = 6y + 2</span> &rArr; <strong><span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>(6y + 2) C/m<sup>3</sup></span></strong>.</div>
+        <div class="step-item"><span class="step-label">(iii)</span> <span class="math">Q = &int;<sub>0</sub><sup>1</sup>dx &int;<sub>0</sub><sup>3</sup>dz &int;<sub>0</sub><sup>2</sup> (&minus;&epsilon;<sub>0</sub>(6y+2)) dy = &minus;3&epsilon;<sub>0</sub>[3y<sup>2</sup>+2y]<sub>0</sub><sup>2</sup> = &minus;48&epsilon;<sub>0</sub> = <strong>&minus;425.0 pC</strong></span>.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== FLASHCARDS ==================== -->
+  <section id="flashcards">
+    <h2>3. Closed-Book Formula Flashcards (Ch. 6.5)</h2>
+    <div data-flashcards>
+      <div class="fc-toolbar">
+        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
+          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
+        </div>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-card"><div><div class="fc-front">Poisson's Equation</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&nabla;<sup>2</sup>V = &minus;<span class="frac"><span class="num">&rho;<sub>v</sub></span><span class="den">&epsilon;</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Laplace's Equation</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&nabla;<sup>2</sup>V = 0</span> (when <span class="math">&rho;<sub>v</sub> = 0</span>)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Cylindrical Laplacian</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span>&part;<sub>&rho;</sub>(&rho;&part;<sub>&rho;</sub>V) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span>&part;<sub>&phi;</sub><sup>2</sup>V + &part;<sub>z</sub><sup>2</sup>V</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Spherical Laplacian (r, &theta;)</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span>&part;<sub>r</sub>(r<sup>2</sup>&part;<sub>r</sub>V) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup>sin&theta;</span></span>&part;<sub>&theta;</sub>(sin&theta;&part;<sub>&theta;</sub>V)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Streamline ODE</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+        <div class="fc-card"><div><div class="fc-front">Conductor Surface Charge |&rho;<sub>s</sub>|</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">|&rho;<sub>s</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>|</span> (free space)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Chapter 6 PDF, Section 6.5, Q15–Q19 / A15–A19 (Sheet 6 P7–P8, Final 61 Q1C, Midterm 61 Q3, Finals 58/59 Q2a).</p>
+    <p><a href="0002-coaxial-spherical-capacitors.html">&larr; Lesson 2</a> &middot; <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0004-biot-savart.html">Lesson 4: Biot-Savart Law &rarr;</a></p>
+  </footer>
+</main>
+
+<script src="../assets/drills.js"></script>
+</body>
+</html>
