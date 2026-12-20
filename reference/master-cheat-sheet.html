@@ -8,41 +8,137 @@
 </head>
 <body>
 
-<nav class="topbar no-print">
-  <div class="topbar-brand">EM Exam Sprint &middot; Ch. 6–9</div>
-  <div class="topbar-nav">
-    <a href="master-cheat-sheet.html" class="active">Cheat Sheet</a>
-    <a href="../lessons/0001-capacitance-energy-multidielectrics.html">L1</a>
-    <a href="../lessons/0002-coaxial-spherical-capacitors.html">L2</a>
-    <a href="../lessons/0003-poisson-laplace.html">L3</a>
-    <a href="../lessons/0004-biot-savart.html">L4</a>
-    <a href="../lessons/0005-ampere-curl-flux-potentials.html">L5</a>
-    <a href="../lessons/0006-magnetic-forces-inductance-circuits.html">L6</a>
-    <a href="../lessons/0007-faraday-motional-emf-maxwell.html">L7</a>
-    <a href="../lessons/0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
-    <a href="../lessons/0009-exam-final-61.html">Final 61</a>
-    <a href="../lessons/0010-exam-mid-62-61.html">Mids 62/61</a>
-    <button type="button" id="toggle-memory-mode" class="btn-memory">Closed-Book Memory Mode</button>
-    <button type="button" id="reveal-all-memory" style="display:none;">Reveal All</button>
-    <button type="button" onclick="window.print()">Print</button>
-  </div>
-</nav>
+<nav class="topbar no-print" data-topbar></nav>
 
 <main class="page">
   <header class="hero">
     <p class="kicker">Closed-Book Exam Reference &middot; Printable</p>
     <h1>Master Cheat Sheet: Chapters 6, 7, 8 &amp; 9</h1>
-    <p class="subtitle">Capacitance, Poisson/Laplace &bull; Steady Magnetic Field &bull; Magnetic Forces, Inductance &amp; Circuits &bull; Faraday, Motional EMF &amp; Maxwell's Equations</p>
     <div class="meta-row">
-      <span class="badge p1">Batch 62 Notation</span>
-      <span class="badge p2">Zero External Dependencies</span>
-      <span class="badge ok">Tip: Toggle Memory Mode above to blank out formulas</span>
+      <span class="badge p1">48 Formula Flashcards</span>
+      <span class="badge p2">Ch. 2–9 Quick Reference</span>
     </div>
   </header>
 
+  <nav class="cheat-toc no-print" aria-label="Cheat sheet sections">
+    <a href="#flashcards">Flashcards (48)</a>
+    <a href="#constants">Constants</a>
+    <a href="#ch6">Ch. 6</a>
+    <a href="#ch7">Ch. 7</a>
+    <a href="#ch8">Ch. 8</a>
+    <a href="#ch9">Ch. 9</a>
+    <a href="#operators">3-Coord Operators</a>
+    <a href="#traps">Exam Traps</a>
+  </nav>
+
+  <!-- ==================== SECTION 1: FLASHCARDS ==================== -->
+  <section id="flashcards" class="no-print">
+    <h2>1. Closed-Book Core Concept &amp; Formula Flashcards</h2>
+    <p>Click any card to reveal the formula. Mark <strong>Got It</strong> or <strong>Missed It</strong> — your progress is saved locally and updates the <strong>Cheat Sheet Progress</strong> and <strong>Revision Progress</strong> bars above.</p>
+    <div data-flashcards="cheatsheet">
+      <div class="fc-controls">
+        <span class="fc-status">Got: 0 | Missed: 0</span>
+        <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
+        <button type="button" class="btn sm secondary fc-reset">Reset</button>
+      </div>
+            <div class="fc-group" data-chapter="ch25" data-chapter-label="Ch. 2–5">
+        <h3 class="fc-group-title">Chapters 2–5: Electrostatics &amp; Boundary Conditions</h3>
+      <div class="fc-grid">
+        <div class="fc-card is-starred" data-fc-id="ch25-01" data-star="true"><div><div class="fc-front">Infinite Line Charge E</div></div><div class="fc-back"><span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch25-02" data-star="true"><div><div class="fc-front">Infinite Sheet Charge E</div></div><div class="fc-back"><span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>s</sub></span><span class="den">2&epsilon;</span></span><span class="hat">a</span><sub>n</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch25-03" data-star="true"><div><div class="fc-front">Dielectric Boundary Conditions</div></div><div class="fc-back"><span class="math">E<sub>t1</sub> = E<sub>t2</sub></span> &amp; <span class="math">D<sub>n1</sub> = D<sub>n2</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch25-04" data-star="true"><div><div class="fc-front">Dielectric Refraction Law</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">tan&theta;<sub>1</sub></span><span class="den">tan&theta;<sub>2</sub></span></span> = <span class="frac"><span class="num">&epsilon;<sub>r1</sub></span><span class="den">&epsilon;<sub>r2</sub></span></span></span> (&theta; from normal)</div></div>
+        <div class="fc-card is-starred" data-fc-id="ch25-05" data-star="true"><div><div class="fc-front">External Work <span class="math">W<sub>ext</sub></span></div></div><div class="fc-back"><span class="math">W<sub>ext</sub> = &minus;q &int;<sub>A</sub><sup>B</sup> <span class="vec">E</span>&middot;d<span class="vec">L</span> = q V<sub>BA</sub></span></div></div>
+        <div class="fc-card" data-fc-id="ch25-06"><div><div class="fc-front">Electrostatic Energy Density</div></div><div class="fc-back"><span class="math">w<sub>E</sub> = &frac12;&epsilon;|<span class="vec">E</span>|<sup>2</sup></span> (J/m<sup>3</sup>)</div></div>
+      </div>
+      </div>
+      <div class="fc-group" data-chapter="ch6" data-chapter-label="Ch. 6">
+        <h3 class="fc-group-title">Chapter 6: Capacitance, Multi-Dielectrics, Coaxial/Spherical &amp; Poisson/Laplace</h3>
+      <div class="fc-grid">
+        <div class="fc-card" data-fc-id="ch6-01">
+          <div><div class="fc-front">Parallel-Plate Capacitance</div></div>
+          <div class="fc-back"><span class="math">C = <span class="frac"><span class="num">&epsilon;S</span><span class="den">d</span></span> = <span class="frac"><span class="num">&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>S</span><span class="den">d</span></span></span> (Farads)</div>
+        </div>
+        <div class="fc-card" data-fc-id="ch6-02">
+          <div><div class="fc-front">3 Equivalent Forms of <span class="math">W<sub>E</sub></span></div></div>
+          <div class="fc-back"><span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup> = &frac12;QV<sub>0</sub> = <span class="frac"><span class="num">Q<sup>2</sup></span><span class="den">2C</span></span></span></div>
+        </div>
+        <div class="fc-card is-starred" data-fc-id="ch6-03" data-star="true">
+          <div><div class="fc-front">Battery Connected vs. Disconnected</div></div>
+          <div class="fc-back">Connected &rarr; <strong>V<sub>0</sub> fixed</strong> (<span class="math">W &prop; C</span>).<br>Disconnected &rarr; <strong>Q fixed</strong> (<span class="math">W &prop; 1/C</span>).</div>
+        </div>
+        <div class="fc-card is-starred" data-fc-id="ch6-04" data-star="true">
+          <div><div class="fc-front">Series Multi-Dielectric (Stacked)</div></div>
+          <div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">C<sub>eq</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">&epsilon;<sub>0</sub>A</span></span>(<span class="frac"><span class="num">d<sub>1</sub></span><span class="den">&epsilon;<sub>r1</sub></span></span> + <span class="frac"><span class="num">d<sub>2</sub></span><span class="den">&epsilon;<sub>r2</sub></span></span> + &hellip;)</span></div>
+        </div>
+        <div class="fc-card is-starred" data-fc-id="ch6-05" data-star="true">
+          <div><div class="fc-front">Parallel Multi-Dielectric (Side-by-Side)</div></div>
+          <div class="fc-back"><span class="math">C<sub>eq</sub> = <span class="frac"><span class="num">&epsilon;<sub>0</sub></span><span class="den">d</span></span>(&epsilon;<sub>r1</sub>A<sub>1</sub> + &epsilon;<sub>r2</sub>A<sub>2</sub> + &hellip;)</span></div>
+        </div>
+        <div class="fc-card is-starred" data-fc-id="ch6-06" data-star="true">
+          <div><div class="fc-front">Metal Slab Inside a Stacked Capacitor</div></div>
+          <div class="fc-back">Conductor has <strong>E = 0</strong> inside, so drop its <span class="math">d<sub>i</sub>/&epsilon;<sub>ri</sub></span> term completely.</div>
+        </div>
+        <div class="fc-card is-starred" data-fc-id="ch6-07" data-star="true"><div><div class="fc-front">Coaxial Capacitor C</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">2&pi;&epsilon;L</span><span class="den">ln(b/a)</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-08" data-star="true"><div><div class="fc-front">Spherical Capacitor C</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">4&pi;&epsilon;</span><span class="den">1/a &minus; 1/b</span></span></span></div></div>
+        <div class="fc-card" data-fc-id="ch6-09"><div><div class="fc-front">Isolated Sphere C</div></div><div class="fc-back"><span class="math">C = 4&pi;&epsilon;a</span> (<span class="math">b &rarr; &infin;</span>)</div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-10" data-star="true"><div><div class="fc-front">Peak Field <span class="math">E<sub>max</sub></span> (Spherical)</div></div><div class="fc-back">At <strong>r = a</strong>: <span class="math">E<sub>max</sub> = <span class="frac"><span class="num">V</span><span class="den">a(1 &minus; a/b)</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-11" data-star="true"><div><div class="fc-front">Concentric vs. Azimuthal Wedges</div></div><div class="fc-back">Concentric radii = <strong>Series</strong> (same Q).<br>Azimuthal &phi; wedges = <strong>Parallel</strong> (scale by &Delta;&phi;/2&pi;).</div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-12" data-star="true"><div><div class="fc-front">Radial Wedge-Plate C</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-13" data-star="true"><div><div class="fc-front">Poisson's Equation</div></div><div class="fc-back"><span class="math">&nabla;<sup>2</sup>V = &minus;<span class="frac"><span class="num">&rho;<sub>v</sub></span><span class="den">&epsilon;</span></span></span></div></div>
+        <div class="fc-card" data-fc-id="ch6-14"><div><div class="fc-front">Laplace's Equation</div></div><div class="fc-back"><span class="math">&nabla;<sup>2</sup>V = 0</span> (when <span class="math">&rho;<sub>v</sub> = 0</span>)</div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-15" data-star="true"><div><div class="fc-front">Cylindrical Laplacian</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span>&part;<sub>&rho;</sub>(&rho;&part;<sub>&rho;</sub>V) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span>&part;<sub>&phi;</sub><sup>2</sup>V + &part;<sub>z</sub><sup>2</sup>V</span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-16" data-star="true"><div><div class="fc-front">Spherical Laplacian (r, &theta;)</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span>&part;<sub>r</sub>(r<sup>2</sup>&part;<sub>r</sub>V) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup>sin&theta;</span></span>&part;<sub>&theta;</sub>(sin&theta;&part;<sub>&theta;</sub>V)</span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch6-17" data-star="true"><div><div class="fc-front">Streamline ODE</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span></span></div></div>
+        <div class="fc-card" data-fc-id="ch6-18"><div><div class="fc-front">Conductor Surface Charge |&rho;<sub>s</sub>|</div></div><div class="fc-back"><span class="math">|&rho;<sub>s</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>|</span> (free space)</div></div>
+      </div>
+      </div>
+      <div class="fc-group" data-chapter="ch7" data-chapter-label="Ch. 7">
+        <h3 class="fc-group-title">Chapter 7: Steady Magnetic Field (Biot-Savart, Ampere, Curl, Flux &amp; Potentials)</h3>
+      <div class="fc-grid">
+        <div class="fc-card is-starred" data-fc-id="ch7-01" data-star="true"><div><div class="fc-front">Biot-Savart Law</div></div><div class="fc-back"><span class="math">d<span class="vec">H</span> = <span class="frac"><span class="num">I d<span class="vec">L</span> &times; <span class="hat">a</span><sub>R</sub></span><span class="den">4&pi;R<sup>2</sup></span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-02" data-star="true"><div><div class="fc-front">Finite Wire Field</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">4&pi;&rho;</span></span>(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-03" data-star="true"><div><div class="fc-front">Circular Loop on z-axis</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">Ia<sup>2</sup></span><span class="den">2(a<sup>2</sup>+z<sup>2</sup>)<sup>3/2</sup></span></span><span class="hat">a</span><sub>z</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-04" data-star="true"><div><div class="fc-front">Circular Arc Field B</div></div><div class="fc-back"><span class="math">B = <span class="frac"><span class="num">&mu;<sub>0</sub>I&theta;</span><span class="den">4&pi;R</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-05" data-star="true"><div><div class="fc-front">Square Loop Center B</div></div><div class="fc-back"><span class="math">B = <span class="frac"><span class="num">2&radic;2 &mu;<sub>0</sub>I</span><span class="den">&pi;l</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-06" data-star="true"><div><div class="fc-front">Finite Solenoid Center H</div></div><div class="fc-back"><span class="math">H = <span class="frac"><span class="num">NI</span><span class="den">&radic;(4a<sup>2</sup> + d<sup>2</sup>)</span></span></span></div></div>
+        <div class="fc-card" data-fc-id="ch7-07"><div><div class="fc-front">Ampere's Circuital Law</div></div><div class="fc-back"><span class="math">&oint; <span class="vec">H</span>&middot;d<span class="vec">L</span> = I<sub>enc</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-08" data-star="true"><div><div class="fc-front">Infinite Current Sheet H</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = &frac12; <span class="vec">K</span> &times; <span class="hat">a</span><sub>n</sub></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch7-09" data-star="true"><div><div class="fc-front">Toroid Field B (inside)</div></div><div class="fc-back"><span class="math"><span class="vec">B</span> = <span class="frac"><span class="num">&mu;<sub>0</sub>NI</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></div></div>
+        <div class="fc-card" data-fc-id="ch7-10"><div><div class="fc-front">Stokes' Theorem</div></div><div class="fc-back"><span class="math">&oint; <span class="vec">H</span>&middot;d<span class="vec">L</span> = &iint; (&nabla;&times;<span class="vec">H</span>)&middot;d<span class="vec">S</span> = I</span></div></div>
+        <div class="fc-card" data-fc-id="ch7-11"><div><div class="fc-front">Scalar Magnetic Potential</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = &minus;&nabla;V<sub>m</sub></span> (only where <span class="math"><span class="vec">J</span> = 0</span>)</div></div>
+        <div class="fc-card" data-fc-id="ch7-12"><div><div class="fc-front">Vector Magnetic Potential</div></div><div class="fc-back"><span class="math"><span class="vec">B</span> = &nabla;&times;<span class="vec">A</span></span> (&mu;Wb/m)</div></div>
+      </div>
+      </div>
+      <div class="fc-group" data-chapter="ch8" data-chapter-label="Ch. 8">
+        <h3 class="fc-group-title">Chapter 8: Magnetic Forces, Torque, Inductance &amp; Magnetic Circuits</h3>
+      <div class="fc-grid">
+        <div class="fc-card is-starred" data-fc-id="ch8-01" data-star="true"><div><div class="fc-front">Lorentz Force Law</div></div><div class="fc-back"><span class="math"><span class="vec">F</span> = q(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch8-02" data-star="true"><div><div class="fc-front">Toroid Self-Inductance</div></div><div class="fc-back"><span class="math">L = <span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div></div>
+        <div class="fc-card" data-fc-id="ch8-03"><div><div class="fc-front">Long Solenoid Inductance</div></div><div class="fc-back"><span class="math">L = <span class="frac"><span class="num">&mu;<sub>0</sub>N<sup>2</sup>A</span><span class="den">l</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch8-04" data-star="true"><div><div class="fc-front">Coax Total L/l (with internal)</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">8&pi;</span></span> + <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch8-05" data-star="true"><div><div class="fc-front">Reluctance &amp; Fringing Area</div></div><div class="fc-back"><span class="math">&#8475; = l/(&mu;A)</span>; <span class="math">A<sub>g</sub> = (w+l<sub>g</sub>)(d+l<sub>g</sub>)</span></div></div>
+        <div class="fc-card" data-fc-id="ch8-06"><div><div class="fc-front">Torque on a Current Loop</div></div><div class="fc-back"><span class="math"><span class="vec">&tau;</span> = I<span class="vec">A</span>&times;<span class="vec">B</span></span> (net <span class="math"><span class="vec">F</span>=0</span> in uniform <span class="math"><span class="vec">B</span></span>)</div></div>
+      </div>
+      </div>
+      <div class="fc-group" data-chapter="ch9" data-chapter-label="Ch. 9">
+        <h3 class="fc-group-title">Chapter 9: Faraday's Law, Motional EMF &amp; Maxwell's Equations</h3>
+      <div class="fc-grid">
+        <div class="fc-card is-starred" data-fc-id="ch9-01" data-star="true"><div><div class="fc-front">Faraday's Law (Integral)</div></div><div class="fc-back"><span class="math">emf = &minus;N<span class="frac"><span class="num">d&Phi;</span><span class="den">dt</span></span> = &oint;<span class="vec">E</span>&middot;d<span class="vec">L</span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch9-02" data-star="true"><div><div class="fc-front">Motional Electric Field &amp; Bar EMF</div></div><div class="fc-back"><span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">u</span>&times;<span class="vec">B</span></span>; <span class="math">&#8496; = BDv</span></div></div>
+        <div class="fc-card" data-fc-id="ch9-03"><div><div class="fc-front">Maxwell's Faraday Equation</div></div><div class="fc-back"><span class="math">&nabla;&times;<span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;<span class="vec">B</span></span><span class="den">&part;t</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch9-04" data-star="true"><div><div class="fc-front">Maxwell's Ampere Equation</div></div><div class="fc-back"><span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span></div></div>
+        <div class="fc-card is-starred" data-fc-id="ch9-05" data-star="true"><div><div class="fc-front">Displacement Current &amp; Q-Factor</div></div><div class="fc-back"><span class="math"><span class="vec">J</span><sub>d</sub> = <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span>; <span class="math">Q = <span class="frac"><span class="num">|I<sub>d</sub>|</span><span class="den">|I<sub>c</sub>|</span></span></span></div></div>
+        <div class="fc-card" data-fc-id="ch9-06"><div><div class="fc-front">Lossless Phase Constant &beta;</div></div><div class="fc-back"><span class="math">&beta; = &omega;&radic;(&mu;&epsilon;)</span> (rad/m)</div></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ==================== SECTION 1: CONSTANTS ==================== -->
   <section id="constants">
-    <h2>1. Essential Constants &amp; Quick Conversions</h2>
+    <h2>2. Essential Constants &amp; Quick Conversions</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -51,17 +147,17 @@
         <tbody>
           <tr>
             <td>Free-space permittivity <span class="math">&epsilon;<sub>0</sub></span></td>
-            <td><span class="formula-hide"><span class="math">8.854 &times; 10<sup>&minus;12</sup> <span class="rm">F/m</span></span> &approx; <span class="frac"><span class="num">1</span><span class="den">36&pi;</span></span> &times; 10<sup>&minus;9</sup></span></td>
+            <td><span class="math">8.854 &times; 10<sup>&minus;12</sup> <span class="rm">F/m</span></span> &approx; <span class="frac"><span class="num">1</span><span class="den">36&pi;</span></span> &times; 10<sup>&minus;9</sup></td>
             <td>In dielectrics: <span class="math">&epsilon; = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub></span></td>
           </tr>
           <tr>
             <td>Coulomb factor <span class="math"><span class="frac"><span class="num">1</span><span class="den">4&pi;&epsilon;<sub>0</sub></span></span></span></td>
-            <td><span class="formula-hide"><span class="math">8.988 &times; 10<sup>9</sup> <span class="rm">m/F</span></span> &approx; <span class="math">9 &times; 10<sup>9</sup></span></span></td>
+            <td><span class="math">8.988 &times; 10<sup>9</sup> <span class="rm">m/F</span></span> &approx; <span class="math">9 &times; 10<sup>9</sup></span></td>
             <td>Also <span class="math"><span class="frac"><span class="num">1</span><span class="den">2&pi;&epsilon;<sub>0</sub></span></span> = 1.798 &times; 10<sup>10</sup></span></td>
           </tr>
           <tr>
             <td>Free-space permeability <span class="math">&mu;<sub>0</sub></span></td>
-            <td><span class="formula-hide"><span class="math">4&pi; &times; 10<sup>&minus;7</sup> <span class="rm">H/m</span></span></span></td>
+            <td><span class="math">4&pi; &times; 10<sup>&minus;7</sup> <span class="rm">H/m</span></span></td>
             <td>In free space: <span class="math"><span class="vec">B</span> = &mu;<sub>0</sub><span class="vec">H</span></span></td>
           </tr>
           <tr>
@@ -76,15 +172,15 @@
 
   <!-- ==================== SECTION 2: CHAPTER 6 ==================== -->
   <section id="ch6">
-    <h2>2. Chapter 6: Capacitance, Poisson's &amp; Laplace's Equations</h2>
+    <h2>3. Chapter 6: Capacitance, Poisson's &amp; Laplace's Equations</h2>
 
     <div class="grid-2">
       <div class="card">
         <h3>6.1 General Capacitance Definition</h3>
         <div class="eq-block">
-          <span class="formula-hide">
+          
             <span class="math">C = <span class="frac"><span class="num">Q</span><span class="den">V<sub>0</sub></span></span> = <span class="frac"><span class="num">&oint;<sub>S</sub> &epsilon;<span class="vec">E</span> &middot; d<span class="vec">S</span></span><span class="den">&minus;<span class="int-lim"><span class="sup">+</span><span class="sym">&int;</span><span class="sub">&minus;</span></span> <span class="vec">E</span> &middot; d<span class="vec">L</span></span></span></span>
-          </span>
+          
         </div>
         <p class="subtitle"><strong>Units:</strong> Farads (<span class="math">F = C/V</span>). Integrate <span class="math">V<sub>0</sub></span> from negative (&minus;) to positive (+) conductor.</p>
       </div>
@@ -92,11 +188,11 @@
       <div class="card">
         <h3>6.2 Parallel-Plate Capacitor</h3>
         <div class="eq-block">
-          <span class="formula-hide">
+          
             <span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>s</sub></span><span class="den">&epsilon;</span></span><span class="hat">a</span><sub>z</sub></span>,&nbsp;&nbsp;
             <span class="math">V<sub>0</sub> = <span class="frac"><span class="num">&rho;<sub>s</sub>d</span><span class="den">&epsilon;</span></span></span>,&nbsp;&nbsp;
             <span class="math">C = <span class="frac"><span class="num">&epsilon;S</span><span class="den">d</span></span></span>
-          </span>
+          
         </div>
         <p class="subtitle">Uniform field neglecting fringing; <span class="math"><span class="vec">D</span> = &rho;<sub>s</sub><span class="hat">a</span><sub>z</sub></span>, <span class="math">Q = &rho;<sub>s</sub>S</span>.</p>
       </div>
@@ -105,12 +201,12 @@
     <div class="card">
       <h3>6.2 Stored Electrostatic Energy &amp; Energy Density</h3>
       <div class="eq-block">
-        <span class="formula-hide">
+        
           <span class="math">W<sub>E</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>CV<sub>0</sub><sup>2</sup> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>QV<sub>0</sub> = <span class="frac"><span class="num">Q<sup>2</sup></span><span class="den">2C</span></span></span>
-        </span>
-        <span class="formula-hide">
+        
+        
           <span class="math">w<sub>E</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>&epsilon;E<sup>2</sup> = <span class="frac"><span class="num">D<sup>2</sup></span><span class="den">2&epsilon;</span></span> <span class="rm">(J/m<sup>3</sup>)</span></span>
-        </span>
+        
       </div>
       <div class="table-scroll">
         <table>
@@ -120,15 +216,15 @@
           <tbody>
             <tr>
               <td><strong>Battery Connected</strong></td>
-              <td><span class="formula-hide"><span class="math">V<sub>0</sub></span> constant</span></td>
-              <td><span class="formula-hide"><span class="math">E</span> same; <span class="math">C, D, Q, W<sub>E</sub></span> &divide; <span class="math">&epsilon;<sub>r</sub></span></span></td>
-              <td><span class="formula-hide"><span class="math">V<sub>0</sub></span> same; <span class="math">C, E, D, Q, &rho;<sub>s</sub>, W<sub>E</sub></span> &divide; <span class="math">k</span></span></td>
+              <td><span class="math">V<sub>0</sub></span> constant</td>
+              <td><span class="math">E</span> same; <span class="math">C, D, Q, W<sub>E</sub></span> &divide; <span class="math">&epsilon;<sub>r</sub></span></td>
+              <td><span class="math">V<sub>0</sub></span> same; <span class="math">C, E, D, Q, &rho;<sub>s</sub>, W<sub>E</sub></span> &divide; <span class="math">k</span></td>
             </tr>
             <tr>
               <td><strong>Battery Disconnected</strong></td>
-              <td><span class="formula-hide"><span class="math">Q</span> constant</span></td>
-              <td><span class="formula-hide"><span class="math">Q, D</span> same; <span class="math">C</span> &divide; <span class="math">&epsilon;<sub>r</sub></span>; <span class="math">E, V<sub>0</sub>, W<sub>E</sub></span> &times; <span class="math">&epsilon;<sub>r</sub></span></span></td>
-              <td><span class="formula-hide"><span class="math">Q, &rho;<sub>s</sub>, D, E</span> same; <span class="math">C</span> &divide; <span class="math">k</span>; <span class="math">V<sub>0</sub>, W<sub>E</sub></span> &times; <span class="math">k</span></span></td>
+              <td><span class="math">Q</span> constant</td>
+              <td><span class="math">Q, D</span> same; <span class="math">C</span> &divide; <span class="math">&epsilon;<sub>r</sub></span>; <span class="math">E, V<sub>0</sub>, W<sub>E</sub></span> &times; <span class="math">&epsilon;<sub>r</sub></span></td>
+              <td><span class="math">Q, &rho;<sub>s</sub>, D, E</span> same; <span class="math">C</span> &divide; <span class="math">k</span>; <span class="math">V<sub>0</sub>, W<sub>E</sub></span> &times; <span class="math">k</span></td>
             </tr>
           </tbody>
         </table>
@@ -140,15 +236,15 @@
         <h3>6.3 Multi-Dielectric Capacitors</h3>
         <p><strong>Parallel</strong> (boundary &perp; plates; same <span class="math">V</span>, <span class="math">E<sub>t1</sub> = E<sub>t2</sub></span>):</p>
         <div class="eq-block">
-          <span class="formula-hide">
+          
             <span class="math">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = <span class="frac"><span class="num">&epsilon;<sub>0</sub></span><span class="den">d</span></span>(&epsilon;<sub>r1</sub>A<sub>1</sub> + &epsilon;<sub>r2</sub>A<sub>2</sub>)</span>
-          </span>
+          
         </div>
         <p><strong>Series</strong> (boundary &parallel; plates; same <span class="math">Q, D<sub>N</sub></span>):</p>
         <div class="eq-block">
-          <span class="formula-hide">
+          
             <span class="math"><span class="frac"><span class="num">1</span><span class="den">C<sub>eq</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">C<sub>1</sub></span></span> + <span class="frac"><span class="num">1</span><span class="den">C<sub>2</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">&epsilon;<sub>0</sub>A</span></span>(<span class="frac"><span class="num">d<sub>1</sub></span><span class="den">&epsilon;<sub>r1</sub></span></span> + <span class="frac"><span class="num">d<sub>2</sub></span><span class="den">&epsilon;<sub>r2</sub></span></span>)</span>
-          </span>
+          
         </div>
         <p class="subtitle"><strong>Conductor slab trick:</strong> If a layer is metal (e.g. silver), <span class="math">E=0</span> inside &rarr; drop its <span class="math">d<sub>i</sub>/&epsilon;<sub>ri</sub></span> term completely!</p>
       </div>
@@ -157,16 +253,16 @@
         <h3>6.4 Standard Capacitor Geometries</h3>
         <p><strong>Coaxial</strong> (radii <span class="math">a &lt; b</span>, length <span class="math">L</span>; <span class="math">E<sub>max</sub></span> at <span class="math">&rho;=a</span>):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">C = <span class="frac"><span class="num">2&pi;&epsilon;L</span><span class="den">ln(b/a)</span></span></span></span>
+          <span class="math">C = <span class="frac"><span class="num">2&pi;&epsilon;L</span><span class="den">ln(b/a)</span></span></span>
         </div>
         <p><strong>Spherical</strong> (radii <span class="math">a &lt; b</span>; <span class="math">E<sub>max</sub></span> at <span class="math">r=a</span>; isolated <span class="math">b&rarr;&infin;</span>):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">C = <span class="frac"><span class="num">4&pi;&epsilon;</span><span class="den"><span class="frac"><span class="num">1</span><span class="den">a</span></span> &minus; <span class="frac"><span class="num">1</span><span class="den">b</span></span></span></span></span></span>
-          <span class="formula-hide"><span class="math">C<sub>iso</sub> = 4&pi;&epsilon;a</span></span>
+          <span class="math">C = <span class="frac"><span class="num">4&pi;&epsilon;</span><span class="den"><span class="frac"><span class="num">1</span><span class="den">a</span></span> &minus; <span class="frac"><span class="num">1</span><span class="den">b</span></span></span></span></span>
+          <span class="math">C<sub>iso</sub> = 4&pi;&epsilon;a</span>
         </div>
         <p><strong>Radial Wedge-Plate</strong> (height <span class="math">h</span>, angle <span class="math">&alpha;</span> rad, <span class="math">a&le;r&le;b</span>):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">C = <span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></span>
+          <span class="math">C = <span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>
         </div>
       </div>
     </div>
@@ -174,10 +270,10 @@
     <div class="card">
       <h3>6.5 Poisson's &amp; Laplace's Equations</h3>
       <div class="eq-block">
-        <span class="formula-hide"><span class="math">&nabla;<sup>2</sup>V = &minus;<span class="frac"><span class="num">&rho;<sub>v</sub></span><span class="den">&epsilon;</span></span></span> (Poisson)</span>
-        <span class="formula-hide"><span class="math">&nabla;<sup>2</sup>V = 0</span> (Laplace, <span class="math">&rho;<sub>v</sub>=0</span>)</span>
-        <span class="formula-hide"><span class="math"><span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span></span> (Streamlines)</span>
-        <span class="formula-hide"><span class="math">|&rho;<sub>s</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>|</span> (Conductor)</span>
+        <span class="math">&nabla;<sup>2</sup>V = &minus;<span class="frac"><span class="num">&rho;<sub>v</sub></span><span class="den">&epsilon;</span></span></span> (Poisson)
+        <span class="math">&nabla;<sup>2</sup>V = 0</span> (Laplace, <span class="math">&rho;<sub>v</sub>=0</span>)
+        <span class="math"><span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span></span> (Streamlines)
+        <span class="math">|&rho;<sub>s</sub>| = &epsilon;<sub>0</sub>|<span class="vec">E</span>|</span> (Conductor)
       </div>
       <p class="subtitle">Equipotential surface through point <span class="math">P</span>: evaluate <span class="math">V(P) = V<sub>0</sub></span> and set <span class="math">V(x,y,z) = V<sub>0</sub></span>.</p>
     </div>
@@ -185,21 +281,21 @@
 
   <!-- ==================== SECTION 3: CHAPTER 7 ==================== -->
   <section id="ch7">
-    <h2>3. Chapter 7: The Steady Magnetic Field</h2>
+    <h2>4. Chapter 7: The Steady Magnetic Field</h2>
 
     <div class="grid-2">
       <div class="card">
         <h3>7.1–7.2 Biot-Savart Law &amp; Filaments</h3>
         <p>Elements: <span class="math">I d<span class="vec">L</span></span> (A&middot;m), <span class="math"><span class="vec">K</span> dS</span> (A/m), <span class="math"><span class="vec">J</span> dv</span> (A/m<sup>2</sup>).</p>
         <div class="eq-block">
-          <span class="formula-hide">
+          
             <span class="math">d<span class="vec">H</span> = <span class="frac"><span class="num">I d<span class="vec">L</span> &times; <span class="hat">a</span><sub>R</sub></span><span class="den">4&pi;R<sup>2</sup></span></span> = <span class="frac"><span class="num">I d<span class="vec">L</span> &times; <span class="vec">R</span></span><span class="den">4&pi;R<sup>3</sup></span></span></span>
-          </span>
+          
         </div>
         <p><strong>Finite wire</strong> (<span class="math">&alpha;<sub>1</sub> &rarr; &alpha;<sub>2</sub></span>) &amp; <strong>Infinite wire</strong> (<span class="math"><span class="hat">a</span><sub>&phi;</sub> = <span class="hat">a</span><sub>I</sub> &times; <span class="hat">a</span><sub>&rho;</sub></span>):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">4&pi;&rho;</span></span>(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></span>
+          <span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">4&pi;&rho;</span></span>(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span>
+          <span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span>
         </div>
       </div>
 
@@ -207,13 +303,13 @@
         <h3>7.2 Loops &amp; Solenoid</h3>
         <p><strong>Square loop</strong> (side <span class="math">a</span>, center) &amp; <strong>Circular loop</strong> (radius <span class="math">a</span>, on <span class="math">z</span>-axis):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math"><span class="vec">H</span><sub>sq</sub> = <span class="frac"><span class="num">2&radic;2 I</span><span class="den">&pi;a</span></span><span class="hat">a</span><sub>z</sub></span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">H</span><sub>loop</sub> = <span class="frac"><span class="num">Ia<sup>2</sup></span><span class="den">2(a<sup>2</sup> + z<sub>0</sub><sup>2</sup>)<sup>3/2</sup></span></span><span class="hat">a</span><sub>z</sub></span></span>
+          <span class="math"><span class="vec">H</span><sub>sq</sub> = <span class="frac"><span class="num">2&radic;2 I</span><span class="den">&pi;a</span></span><span class="hat">a</span><sub>z</sub></span>
+          <span class="math"><span class="vec">H</span><sub>loop</sub> = <span class="frac"><span class="num">Ia<sup>2</sup></span><span class="den">2(a<sup>2</sup> + z<sub>0</sub><sup>2</sup>)<sup>3/2</sup></span></span><span class="hat">a</span><sub>z</sub></span>
         </div>
         <p><strong>Finite Solenoid</strong> (center &amp; end; long limit <span class="math">L &Gt; a</span>):</p>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math"><span class="vec">H</span><sub>ctr</sub> = <span class="frac"><span class="num">NI</span><span class="den">&radic;(4a<sup>2</sup>+L<sup>2</sup>)</span></span><span class="hat">a</span><sub>z</sub> &rarr; <span class="frac"><span class="num">NI</span><span class="den">L</span></span><span class="hat">a</span><sub>z</sub></span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">H</span><sub>end</sub> = <span class="frac"><span class="num">NI</span><span class="den">2&radic;(a<sup>2</sup>+L<sup>2</sup>)</span></span><span class="hat">a</span><sub>z</sub> &rarr; <span class="frac"><span class="num">NI</span><span class="den">2L</span></span><span class="hat">a</span><sub>z</sub></span></span>
+          <span class="math"><span class="vec">H</span><sub>ctr</sub> = <span class="frac"><span class="num">NI</span><span class="den">&radic;(4a<sup>2</sup>+L<sup>2</sup>)</span></span><span class="hat">a</span><sub>z</sub> &rarr; <span class="frac"><span class="num">NI</span><span class="den">L</span></span><span class="hat">a</span><sub>z</sub></span>
+          <span class="math"><span class="vec">H</span><sub>end</sub> = <span class="frac"><span class="num">NI</span><span class="den">2&radic;(a<sup>2</sup>+L<sup>2</sup>)</span></span><span class="hat">a</span><sub>z</sub> &rarr; <span class="frac"><span class="num">NI</span><span class="den">2L</span></span><span class="hat">a</span><sub>z</sub></span>
         </div>
       </div>
     </div>
@@ -221,8 +317,8 @@
     <div class="card">
       <h3>7.3 Ampere's Circuital Law &amp; Symmetrical Geometries</h3>
       <div class="eq-block">
-        <span class="formula-hide"><span class="math">&oint;<sub>L</sub> <span class="vec">H</span> &middot; d<span class="vec">L</span> = I<sub>enc</sub> = <span class="int-lim"><span class="sym">&int;</span><span class="sub">S</span></span> <span class="vec">J</span> &middot; d<span class="vec">S</span></span></span>
-        <span class="formula-hide"><span class="math"><span class="vec">H</span><sub>sheet</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="vec">K</span> &times; <span class="hat">a</span><sub>n</sub></span> (<span class="math"><span class="hat">a</span><sub>n</sub></span> away from sheet)</span>
+        <span class="math">&oint;<sub>L</sub> <span class="vec">H</span> &middot; d<span class="vec">L</span> = I<sub>enc</sub> = <span class="int-lim"><span class="sym">&int;</span><span class="sub">S</span></span> <span class="vec">J</span> &middot; d<span class="vec">S</span></span>
+        <span class="math"><span class="vec">H</span><sub>sheet</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="vec">K</span> &times; <span class="hat">a</span><sub>n</sub></span> (<span class="math"><span class="hat">a</span><sub>n</sub></span> away from sheet)
       </div>
       <div class="table-scroll">
         <table>
@@ -233,21 +329,21 @@
             <tr>
               <td>Solid Wire (radius <span class="math">a</span>, current <span class="math">I</span>)</td>
               <td><span class="math">r &lt; a</span> &nbsp;/&nbsp; <span class="math">r &gt; a</span></td>
-              <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">Ir</span><span class="den">2&pi;a<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span></span> &nbsp;/&nbsp; <span class="formula-hide"><span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;r</span></span><span class="hat">a</span><sub>&phi;</sub></span></span></td>
+              <td><span class="math"><span class="frac"><span class="num">Ir</span><span class="den">2&pi;a<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span> &nbsp;/&nbsp; <span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;r</span></span><span class="hat">a</span><sub>&phi;</sub></span></td>
             </tr>
             <tr>
               <td rowspan="2">Coaxial Cable (<span class="math">a &lt; b &lt; c</span>, <span class="math">+I</span> inner, <span class="math">&minus;I</span> outer)</td>
               <td><span class="math">&rho; &lt; a</span> &nbsp;/&nbsp; <span class="math">a &lt; &rho; &lt; b</span></td>
-              <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">I&rho;</span><span class="den">2&pi;a<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span></span> &nbsp;/&nbsp; <span class="formula-hide"><span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></span></td>
+              <td><span class="math"><span class="frac"><span class="num">I&rho;</span><span class="den">2&pi;a<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span> &nbsp;/&nbsp; <span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></td>
             </tr>
             <tr>
               <td><span class="math">b &lt; &rho; &lt; c</span> &nbsp;/&nbsp; <span class="math">&rho; &gt; c</span></td>
-              <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span>(<span class="frac"><span class="num">c<sup>2</sup>&minus;&rho;<sup>2</sup></span><span class="den">c<sup>2</sup>&minus;b<sup>2</sup></span></span>)<span class="hat">a</span><sub>&phi;</sub></span></span> &nbsp;/&nbsp; <span class="formula-hide"><span class="math">0</span></span></td>
+              <td><span class="math"><span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span>(<span class="frac"><span class="num">c<sup>2</sup>&minus;&rho;<sup>2</sup></span><span class="den">c<sup>2</sup>&minus;b<sup>2</sup></span></span>)<span class="hat">a</span><sub>&phi;</sub></span> &nbsp;/&nbsp; <span class="math">0</span></td>
             </tr>
             <tr>
               <td>Toroid (<span class="math">N</span> turns, current <span class="math">I</span>)</td>
               <td>Inside core &nbsp;/&nbsp; Outside</td>
-              <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">NI</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></span> &nbsp;/&nbsp; <span class="formula-hide"><span class="math">0</span></span></td>
+              <td><span class="math"><span class="frac"><span class="num">NI</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span> &nbsp;/&nbsp; <span class="math">0</span></td>
             </tr>
           </tbody>
         </table>
@@ -257,85 +353,85 @@
     <div class="card">
       <h3>7.4–7.5 Curl, Stokes' Theorem, Flux &amp; Magnetic Potentials</h3>
       <div class="eq-block">
-        <span class="formula-hide"><span class="math">&nabla; &times; <span class="vec">H</span> = <span class="vec">J</span></span></span>
-        <span class="formula-hide"><span class="math">&oint;<sub>L</sub> <span class="vec">H</span> &middot; d<span class="vec">L</span> = &int;<sub>S</sub> (&nabla; &times; <span class="vec">H</span>) &middot; d<span class="vec">S</span></span></span>
-        <span class="formula-hide"><span class="math">&Phi; = &int;<sub>S</sub> <span class="vec">B</span> &middot; d<span class="vec">S</span> <span class="rm">(Wb)</span></span></span>
-        <span class="formula-hide"><span class="math">&nabla; &middot; <span class="vec">B</span> = 0</span></span>
+        <span class="math">&nabla; &times; <span class="vec">H</span> = <span class="vec">J</span></span>
+        <span class="math">&oint;<sub>L</sub> <span class="vec">H</span> &middot; d<span class="vec">L</span> = &int;<sub>S</sub> (&nabla; &times; <span class="vec">H</span>) &middot; d<span class="vec">S</span></span>
+        <span class="math">&Phi; = &int;<sub>S</sub> <span class="vec">B</span> &middot; d<span class="vec">S</span> <span class="rm">(Wb)</span></span>
+        <span class="math">&nabla; &middot; <span class="vec">B</span> = 0</span>
       </div>
       <div class="eq-block">
-        <span class="formula-hide"><span class="math"><span class="vec">H</span> = &minus;&nabla;V<sub>m</sub></span> (<span class="math"><span class="vec">J</span>=0</span> only; barrier e.g. <span class="math">&phi;=&pi;</span>)</span>
-        <span class="formula-hide"><span class="math"><span class="vec">B</span> = &nabla; &times; <span class="vec">A</span></span> (everywhere, <span class="math">Wb/m</span>)</span>
+        <span class="math"><span class="vec">H</span> = &minus;&nabla;V<sub>m</sub></span> (<span class="math"><span class="vec">J</span>=0</span> only; barrier e.g. <span class="math">&phi;=&pi;</span>)
+        <span class="math"><span class="vec">B</span> = &nabla; &times; <span class="vec">A</span></span> (everywhere, <span class="math">Wb/m</span>)
       </div>
     </div>
   </section>
 
   <!-- ==================== SECTION 4: CHAPTER 8 ==================== -->
   <section id="ch8">
-    <h2>4. Chapter 8: Magnetic Forces, Inductance &amp; Magnetic Circuits</h2>
+    <h2>5. Chapter 8: Magnetic Forces, Inductance &amp; Magnetic Circuits</h2>
     <div class="grid-2">
       <div class="card">
         <h3>Magnetic Forces &amp; Torque</h3>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math"><span class="vec">F</span> = q(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">F</span> = I(<span class="vec">L</span>&times;<span class="vec">B</span>)</span></span>
+          <span class="math"><span class="vec">F</span> = q(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span>
+          <span class="math"><span class="vec">F</span> = I(<span class="vec">L</span>&times;<span class="vec">B</span>)</span>
         </div>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math"><span class="frac"><span class="num">F</span><span class="den">L</span></span> = <span class="frac"><span class="num">&mu;<sub>0</sub>I<sub>1</sub>I<sub>2</sub></span><span class="den">2&pi;d</span></span></span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">&tau;</span> = I<span class="vec">A</span>&times;<span class="vec">B</span></span></span>
+          <span class="math"><span class="frac"><span class="num">F</span><span class="den">L</span></span> = <span class="frac"><span class="num">&mu;<sub>0</sub>I<sub>1</sub>I<sub>2</sub></span><span class="den">2&pi;d</span></span></span>
+          <span class="math"><span class="vec">&tau;</span> = I<span class="vec">A</span>&times;<span class="vec">B</span></span>
         </div>
         <p class="subtitle">Same-direction parallel currents <strong>attract</strong>. In uniform <span class="math"><span class="vec">B</span></span>, net force on a closed loop is <strong>0</strong>.</p>
       </div>
       <div class="card">
         <h3>Self &amp; Mutual Inductance (<span class="math">H = Wb/A</span>)</h3>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">L = <span class="frac"><span class="num">&lambda;</span><span class="den">I</span></span> = <span class="frac"><span class="num">N&Phi;</span><span class="den">I</span></span></span></span>
-          <span class="formula-hide"><span class="math">M = <span class="frac"><span class="num">&Phi;<sub>12</sub></span><span class="den">I<sub>1</sub></span></span></span></span>
+          <span class="math">L = <span class="frac"><span class="num">&lambda;</span><span class="den">I</span></span> = <span class="frac"><span class="num">N&Phi;</span><span class="den">I</span></span></span>
+          <span class="math">M = <span class="frac"><span class="num">&Phi;<sub>12</sub></span><span class="den">I<sub>1</sub></span></span></span>
         </div>
-        <div class="eq-block" style="font-size:0.96rem;">
-          <span class="formula-hide"><span class="math">L<sub>sol</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub>N<sup>2</sup>A</span><span class="den">l</span></span></span></span>
-          <span class="formula-hide"><span class="math">L<sub>tor</sub> = <span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></span>
+        <div class="eq-block">
+          <span class="math">L<sub>sol</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub>N<sup>2</sup>A</span><span class="den">l</span></span></span>
+          <span class="math">L<sub>tor</sub> = <span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>
         </div>
-        <p class="subtitle">Coax: <span class="formula-hide"><span class="math"><span class="frac"><span class="num">L</span><span class="den">l</span></span> = <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">8&pi;</span></span> + <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></span> (<span class="math">L<sub>int</sub>/l = 0.5&times;10<sup>&minus;7</sup> H/m</span>).</p>
+        <p class="subtitle">Coax: <span class="math"><span class="frac"><span class="num">L</span><span class="den">l</span></span> = <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">8&pi;</span></span> + <span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span> (<span class="math">L<sub>int</sub>/l = 0.5&times;10<sup>&minus;7</sup> H/m</span>).</p>
       </div>
     </div>
     <div class="card">
       <h3>Magnetic Circuits &amp; Air-Gap Fringing</h3>
       <div class="eq-block">
-        <span class="formula-hide"><span class="math">F = NI = &#8475;&Phi;</span></span>
-        <span class="formula-hide"><span class="math">&#8475; = <span class="frac"><span class="num">l</span><span class="den">&mu;A</span></span></span> (A/Wb)</span>
-        <span class="formula-hide"><span class="math">A<sub>g</sub> = (w + l<sub>g</sub>)(d + l<sub>g</sub>)</span> (fringing)</span>
-        <span class="formula-hide"><span class="math">&mu;<sub>c</sub> = <span class="frac"><span class="num">B</span><span class="den">H</span></span></span> (B–H curve)</span>
+        <span class="math">F = NI = &#8475;&Phi;</span>
+        <span class="math">&#8475; = <span class="frac"><span class="num">l</span><span class="den">&mu;A</span></span></span> (A/Wb)
+        <span class="math">A<sub>g</sub> = (w + l<sub>g</sub>)(d + l<sub>g</sub>)</span> (fringing)
+        <span class="math">&mu;<sub>c</sub> = <span class="frac"><span class="num">B</span><span class="den">H</span></span></span> (B–H curve)
       </div>
     </div>
   </section>
 
   <!-- ==================== SECTION 5: CHAPTER 9 ==================== -->
   <section id="ch9">
-    <h2>5. Chapter 9: Time-Varying Fields &amp; Maxwell's Equations</h2>
+    <h2>6. Chapter 9: Time-Varying Fields &amp; Maxwell's Equations</h2>
     <div class="grid-2">
       <div class="card">
         <h3>Faraday's, Lenz's &amp; Motional EMF</h3>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">emf = &minus;N<span class="frac"><span class="num">d&Phi;</span><span class="den">dt</span></span> = &oint;<span class="vec">E</span>&middot;d<span class="vec">L</span></span></span>
-          <span class="formula-hide"><span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">u</span>&times;<span class="vec">B</span></span></span>
+          <span class="math">emf = &minus;N<span class="frac"><span class="num">d&Phi;</span><span class="den">dt</span></span> = &oint;<span class="vec">E</span>&middot;d<span class="vec">L</span></span>
+          <span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">u</span>&times;<span class="vec">B</span></span>
         </div>
         <div class="eq-block">
-          <span class="formula-hide"><span class="math">&#8496;<sub>bar</sub> = BDv</span></span>
-          <span class="formula-hide"><span class="math">&#8496;<sub>rot</sub> = BA&omega;<span class="rm">sin</span>(&omega;t)</span></span>
+          <span class="math">&#8496;<sub>bar</sub> = BDv</span>
+          <span class="math">&#8496;<sub>rot</sub> = BA&omega;<span class="rm">sin</span>(&omega;t)</span>
         </div>
         <p class="subtitle">Induced <span class="math"><span class="vec">E</span></span> is <strong>non-conservative</strong> (<span class="math"><span class="vec">E</span> &ne; &minus;&nabla;V</span>). Use Lenz's law for direction.</p>
       </div>
       <div class="card">
         <h3>Maxwell's 4 Point Equations &amp; Waves</h3>
-        <div class="eq-block" style="font-size:0.96rem;">
-          <span class="formula-hide"><span class="math">&nabla;&times;<span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;<span class="vec">B</span></span><span class="den">&part;t</span></span></span></span>
-          <span class="formula-hide"><span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span></span>
+        <div class="eq-block">
+          <span class="math">&nabla;&times;<span class="vec">E</span> = &minus;<span class="frac"><span class="num">&part;<span class="vec">B</span></span><span class="den">&part;t</span></span></span>
+          <span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span> + <span class="frac"><span class="num">&part;<span class="vec">D</span></span><span class="den">&part;t</span></span></span>
         </div>
-        <div class="eq-block" style="font-size:0.96rem;">
-          <span class="formula-hide"><span class="math">&nabla;&middot;<span class="vec">D</span> = &rho;<sub>v</sub></span></span>
-          <span class="formula-hide"><span class="math">&nabla;&middot;<span class="vec">B</span> = 0</span></span>
-          <span class="formula-hide"><span class="math">&beta; = &omega;&radic;(&mu;&epsilon;)</span></span>
-          <span class="formula-hide"><span class="math">&eta; = &radic;(&mu;/&epsilon;)</span></span>
+        <div class="eq-block">
+          <span class="math">&nabla;&middot;<span class="vec">D</span> = &rho;<sub>v</sub></span>
+          <span class="math">&nabla;&middot;<span class="vec">B</span> = 0</span>
+          <span class="math">&beta; = &omega;&radic;(&mu;&epsilon;)</span>
+          <span class="math">&eta; = &radic;(&mu;/&epsilon;)</span>
         </div>
         <p class="subtitle">Displacement current: <span class="math"><span class="vec">J</span><sub>d</sub> = &part;<span class="vec">D</span>/&part;t</span>; Quality factor: <span class="math">Q = |I<sub>d</sub>| / |I<sub>c</sub>|</span>.</p>
       </div>
@@ -344,7 +440,7 @@
 
   <!-- ==================== SECTION 6: 3-COORDINATE OPERATORS ==================== -->
   <section id="operators">
-    <h2>6. Complete 3-Coordinate Operator Table</h2>
+    <h2>7. Complete 3-Coordinate Operator Table</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -365,39 +461,39 @@
           </tr>
           <tr>
             <td><strong>Gradient <span class="math">&nabla;V</span></strong></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;x</span></span><span class="hat">a</span><sub>x</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;y</span></span><span class="hat">a</span><sub>y</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> + <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span><span class="hat">a</span><sub>r</sub> + <span class="frac"><span class="num">1</span><span class="den">r</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span><span class="hat">a</span><sub>&theta;</sub> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;x</span></span><span class="hat">a</span><sub>x</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;y</span></span><span class="hat">a</span><sub>y</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> + <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub> + <span class="frac"><span class="num">&part;V</span><span class="den">&part;z</span></span><span class="hat">a</span><sub>z</sub></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span><span class="hat">a</span><sub>r</sub> + <span class="frac"><span class="num">1</span><span class="den">r</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span><span class="hat">a</span><sub>&theta;</sub> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;V</span><span class="den">&part;&phi;</span></span><span class="hat">a</span><sub>&phi;</sub></span></td>
           </tr>
           <tr>
             <td><strong>Divergence <span class="math">&nabla;&middot;<span class="vec">D</span></span></strong></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">&part;D<sub>x</sub></span><span class="den">&part;x</span></span> + <span class="frac"><span class="num">&part;D<sub>y</sub></span><span class="den">&part;y</span></span> + <span class="frac"><span class="num">&part;D<sub>z</sub></span><span class="den">&part;z</span></span></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;(&rho;D<sub>&rho;</sub>)</span><span class="den">&part;&rho;</span></span> + <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;D<sub>&phi;</sub></span><span class="den">&part;&phi;</span></span> + <span class="frac"><span class="num">&part;D<sub>z</sub></span><span class="den">&part;z</span></span></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span><span class="frac"><span class="num">&part;(r<sup>2</sup>D<sub>r</sub>)</span><span class="den">&part;r</span></span> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;(<span class="rm">sin</span>&theta;D<sub>&theta;</sub>)</span><span class="den">&part;&theta;</span></span> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;D<sub>&phi;</sub></span><span class="den">&part;&phi;</span></span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;D<sub>x</sub></span><span class="den">&part;x</span></span> + <span class="frac"><span class="num">&part;D<sub>y</sub></span><span class="den">&part;y</span></span> + <span class="frac"><span class="num">&part;D<sub>z</sub></span><span class="den">&part;z</span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;(&rho;D<sub>&rho;</sub>)</span><span class="den">&part;&rho;</span></span> + <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;D<sub>&phi;</sub></span><span class="den">&part;&phi;</span></span> + <span class="frac"><span class="num">&part;D<sub>z</sub></span><span class="den">&part;z</span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span><span class="frac"><span class="num">&part;(r<sup>2</sup>D<sub>r</sub>)</span><span class="den">&part;r</span></span> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;(<span class="rm">sin</span>&theta;D<sub>&theta;</sub>)</span><span class="den">&part;&theta;</span></span> + <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;D<sub>&phi;</sub></span><span class="den">&part;&phi;</span></span></span></td>
           </tr>
           <tr>
             <td><strong>Laplacian <span class="math">&nabla;<sup>2</sup>V</span></strong></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;x<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;y<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&rho;</span></span>(&rho;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></span></td>
-            <td><span class="formula-hide"><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;r</span></span>(r<sup>2</sup><span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup><span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&theta;</span></span>(<span class="rm">sin</span>&theta;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup><span class="rm">sin</span><sup>2</sup>&theta;</span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;x<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;y<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&rho;</span></span>(&rho;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&rho;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">&rho;<sup>2</sup></span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span> + <span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;z<sup>2</sup></span></span></span></td>
+            <td><span class="math"><span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup></span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;r</span></span>(r<sup>2</sup><span class="frac"><span class="num">&part;V</span><span class="den">&part;r</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup><span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;</span><span class="den">&part;&theta;</span></span>(<span class="rm">sin</span>&theta;<span class="frac"><span class="num">&part;V</span><span class="den">&part;&theta;</span></span>) + <span class="frac"><span class="num">1</span><span class="den">r<sup>2</sup><span class="rm">sin</span><sup>2</sup>&theta;</span></span><span class="frac"><span class="num">&part;<sup>2</sup>V</span><span class="den">&part;&phi;<sup>2</sup></span></span></span></td>
           </tr>
           <tr>
             <td><strong>Curl <span class="math">&nabla;&times;<span class="vec">H</span></span></strong></td>
-            <td style="font-size:0.84rem;"><span class="formula-hide">
+            <td>
               (<span class="frac"><span class="num">&part;H<sub>z</sub></span><span class="den">&part;y</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>y</sub></span><span class="den">&part;z</span></span>)<span class="hat">a</span><sub>x</sub><br>
               +(<span class="frac"><span class="num">&part;H<sub>x</sub></span><span class="den">&part;z</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>z</sub></span><span class="den">&part;x</span></span>)<span class="hat">a</span><sub>y</sub><br>
               +(<span class="frac"><span class="num">&part;H<sub>y</sub></span><span class="den">&part;x</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>x</sub></span><span class="den">&part;y</span></span>)<span class="hat">a</span><sub>z</sub>
-            </span></td>
-            <td style="font-size:0.84rem;"><span class="formula-hide">
+            </td>
+            <td>
               (<span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;H<sub>z</sub></span><span class="den">&part;&phi;</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>&phi;</sub></span><span class="den">&part;z</span></span>)<span class="hat">a</span><sub>&rho;</sub><br>
               +(<span class="frac"><span class="num">&part;H<sub>&rho;</sub></span><span class="den">&part;z</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>z</sub></span><span class="den">&part;&rho;</span></span>)<span class="hat">a</span><sub>&phi;</sub><br>
               +<span class="frac"><span class="num">1</span><span class="den">&rho;</span></span>(<span class="frac"><span class="num">&part;(&rho;H<sub>&phi;</sub>)</span><span class="den">&part;&rho;</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>&rho;</sub></span><span class="den">&part;&phi;</span></span>)<span class="hat">a</span><sub>z</sub>
-            </span></td>
-            <td style="font-size:0.84rem;"><span class="formula-hide">
+            </td>
+            <td>
               <span class="frac"><span class="num">1</span><span class="den">r<span class="rm">sin</span>&theta;</span></span>(<span class="frac"><span class="num">&part;(H<sub>&phi;</sub><span class="rm">sin</span>&theta;)</span><span class="den">&part;&theta;</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>&theta;</sub></span><span class="den">&part;&phi;</span></span>)<span class="hat">a</span><sub>r</sub><br>
               +<span class="frac"><span class="num">1</span><span class="den">r</span></span>(<span class="frac"><span class="num">1</span><span class="den"><span class="rm">sin</span>&theta;</span></span><span class="frac"><span class="num">&part;H<sub>r</sub></span><span class="den">&part;&phi;</span></span>&minus;<span class="frac"><span class="num">&part;(rH<sub>&phi;</sub>)</span><span class="den">&part;r</span></span>)<span class="hat">a</span><sub>&theta;</sub><br>
               +<span class="frac"><span class="num">1</span><span class="den">r</span></span>(<span class="frac"><span class="num">&part;(rH<sub>&theta;</sub>)</span><span class="den">&part;r</span></span>&minus;<span class="frac"><span class="num">&part;H<sub>r</sub></span><span class="den">&part;&theta;</span></span>)<span class="hat">a</span><sub>&phi;</sub>
-            </span></td>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -406,10 +502,10 @@
 
   <!-- ==================== SECTION 7: TOP EXAM TRAPS & GLOSSARY ==================== -->
   <section id="traps">
-    <h2>7. Top Closed-Book Exam Traps &amp; Quick Glossary</h2>
+    <h2>8. Top Closed-Book Exam Traps &amp; Quick Glossary</h2>
     <div class="callout amber">
       <div class="callout-title">Exam Trap Checklist (Read Before Starting Any Problem)</div>
-      <ol style="margin:0.35rem 0 0; padding-left:1.25rem; font-size:0.93rem;">
+      <ol>
         <li><strong>Battery Connected vs. Disconnected:</strong> Connected &rarr; <span class="math">V<sub>0</sub></span> fixed (<span class="math">W = &frac12;CV<sub>0</sub><sup>2</sup></span>). Disconnected &rarr; <span class="math">Q</span> fixed (<span class="math">W = Q<sup>2</sup>/(2C)</span>).</li>
         <li><strong>Series vs. Parallel Orientation:</strong> Stacked <em>parallel</em> to plates = <strong>series</strong> (same <span class="math">D<sub>N</sub>, Q</span>). Side-by-side <em>normal</em> to plates = <strong>parallel</strong> (same <span class="math">E<sub>t</sub>, V</span>).</li>
         <li><strong>Silver/Metal Slab Layer:</strong> Conductors have <span class="math">E = 0</span> inside; drop that slab's <span class="math">d<sub>i</sub>/&epsilon;<sub>ri</sub></span> term completely.</li>
@@ -442,8 +538,7 @@
   </section>
 
   <footer class="lesson-footer">
-    <p><strong>Primary Sources:</strong> Dr. Amr Wageeh (Batch 62) Chapter 6 &amp; Chapter 7 PDFs &middot; Optional: W. H. Hayt &amp; J. A. Buck, <em>Engineering Electromagnetics</em> (8th Ed.), Ch. 6 &amp; 7.</p>
-    <p>Ready to drill? <a href="../lessons/0001-capacitance-energy-multidielectrics.html"><strong>Open Lesson 1: Capacitance, Energy &amp; Multi-Dielectrics &rarr;</strong></a></p>
+    <p><strong>Primary Sources:</strong> Dr. Amr Wageeh (Batch 62) Chapters 2–9 PDFs &middot; Optional: W. H. Hayt &amp; J. A. Buck, <em>Engineering Electromagnetics</em> (8th Ed.), Ch. 2–9.</p>
   </footer>
 </main>
 

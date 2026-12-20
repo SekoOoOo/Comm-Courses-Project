@@ -1,0 +1,445 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { COURSE_TOPOLOGY, createCourseEngine } = require("../assets/drills.js");
+
+function createMemoryStorage(seed = {}) {
+  const map = new Map(Object.entries(seed));
+  return {
+    getItem(k) { return map.has(k) ? map.get(k) : null; },
+    setItem(k, v) { map.set(k, String(v)); },
+    dump() { return Object.fromEntries(map.entries()); }
+  };
+}
+
+test("gradeNumeric handles exact, tolerance, comma decimal, empty, and NaN", () => {
+  const engine = createCourseEngine(createMemoryStorage());
+  assert.equal(engine.gradeNumeric("10", 10, 2, "V").ok, true);
+  assert.equal(engine.gradeNumeric("10.19", 10, 2, "V").ok, true);
+  assert.equal(engine.gradeNumeric("10.3", 10, 2, "V").ok, false);
+  assert.equal(engine.gradeNumeric("10,1", 10, 2, "V").ok, true);
+  assert.equal(engine.gradeNumeric("", 10, 2, "V").message, "Enter a number.");
+  assert.equal(engine.gradeNumeric("abc", 10, 2, "V").message, "Invalid number.");
+});
+
+test("weighted 1x/2x lesson, all-lessons, and revision progress math", () => {
+  const store = createMemoryStorage();
+  const topo = {
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 4 },
+    lessons: [
+      { file: "l1.html", regular: 2, starred: 1, isExam: false }, // 4 pts (core lesson)
+      { file: "ref.html", regular: 4, starred: 0, isExam: false, isRefresher: true }, // excluded from All Lessons
+      { file: "e1.html", regular: 1, starred: 1, isExam: true }   // excluded from All Lessons; 3 pts in Revision
+    ]
+  };
+  const engine = createCourseEngine(store, topo);
+
+  engine.saveLessonState("l1.html", [
+    { id: "0", isStar: true },
+    { id: "1", isStar: false },
+    { id: "2", isStar: false }
+  ], { "0": true });
+
+  // Solving refresher or exam problems must NOT count toward All Lessons Progress
+  engine.saveLessonState("ref.html", [
+    { id: "0", isStar: false },
+    { id: "1", isStar: false },
+    { id: "2", isStar: false },
+    { id: "3", isStar: false }
+  ], { "0": true });
+  engine.saveLessonState("e1.html", [{ id: "0", isStar: true }, { id: "1", isStar: false }], { "1": true });
+
+  const lp = engine.computeLessonProgress("l1.html");
+  assert.equal(lp.ptsEarned, 2);
+  assert.equal(lp.ptsTotal, 4);
+  assert.equal(lp.pct, 50);
+
+  engine.setFlashcardState("c1", "got");
+  engine.setFlashcardState("c2", "missed");
+
+  const stats = engine.computeProgressStats();
+  // All Lessons Progress counts only core lessons (excludes cheat sheet, refresher, and exams): 2 / 4 = 50%
+  assert.equal(stats.allLessonsEarned, 2);
+  assert.equal(stats.allLessonsTotal, 4);
+  assert.equal(stats.allLessonsPct, 50);
+  assert.equal(stats.lessonCount, 1);
+  // Revision Progress = equal-weight average of Cheat Sheet (25%) + Refresher (25%) + exam lesson e1 (1/3 = 33.3%) -> 28%
+  assert.equal(stats.revisionPct, 28);
+  assert.equal(stats.revisionParts.length, 3);
+  assert.equal(stats.fcGot, 1);
+});
+
+test("Revision Progress weights Cheat Sheet, Final 61, and Mids 62/61 equally (~33% each)", () => {
+  const store = createMemoryStorage();
+  const topo = {
+    cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 48 },
+    lessons: [
+      { file: "0009-exam-final-61.html", navLabel: "Final 61", regular: 2, starred: 4, isExam: true, totalMarks: 100 },
+      { file: "0010-exam-mid-62-61.html", navLabel: "Mids 62/61", regular: 3, starred: 3, isExam: true, totalMarks: 65 }
+    ]
+  };
+  const engine = createCourseEngine(store, topo);
+
+  // Complete 100% of Cheat Sheet only -> 33%
+  for (let i = 1; i <= 48; i++) engine.setFlashcardState("c" + i, "got");
+  let st = engine.computeProgressStats();
+  assert.equal(st.revisionPct, 33);
+  assert.deepEqual(st.revisionParts, [
+    { label: "Cheat Sheet", pct: 100 },
+    { label: "Final 61", pct: 0 },
+    { label: "Mids 62/61", pct: 0 }
+  ]);
+
+  // Complete 100% of Final 61 as well -> 67%
+  const finalSpecs = [];
+  const finalSolved = {};
+  for (let i = 0; i < 6; i++) {
+    finalSpecs.push({ id: String(i), isStar: i < 4 });
+    finalSolved[String(i)] = true;
+  }
+  engine.saveLessonState("0009-exam-final-61.html", finalSpecs, finalSolved);
+  st = engine.computeProgressStats();
+  assert.equal(st.revisionPct, 67);
+
+  // Complete 100% of Mids 62/61 as well -> 100%
+  const midSpecs = [];
+  const midSolved = {};
+  for (let i = 0; i < 6; i++) {
+    midSpecs.push({ id: String(i), isStar: i < 3 });
+    midSolved[String(i)] = true;
+  }
+  engine.saveLessonState("0010-exam-mid-62-61.html", midSpecs, midSolved);
+  st = engine.computeProgressStats();
+  assert.equal(st.revisionPct, 100);
+});
+
+test("loadLessonState migrates legacy em_solved:: pathname key", () => {
+  const store = createMemoryStorage({
+    "em_solved::/old/path/0001.html": JSON.stringify({ "0": true, "2": true })
+  });
+  const engine = createCourseEngine(store);
+  const migrated = engine.loadLessonState("0001.html", "/old/path/0001.html");
+  assert.deepEqual(migrated.solvedIds, ["0", "2"]);
+  assert.ok(store.getItem("em_solved_v2::0001.html"));
+});
+
+test("flashcard and dark mode persistence via storage adapter", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  engine.setFlashcardState("ch6-01", "got");
+  engine.setFlashcardState("ch6-02", "missed");
+  assert.deepEqual(engine.loadFlashcardState(), { "ch6-01": "got", "ch6-02": "missed" });
+
+  engine.resetFlashcardState();
+  assert.deepEqual(engine.loadFlashcardState(), {});
+
+  assert.equal(engine.getDarkMode(), false);
+  engine.setDarkMode(true);
+  assert.equal(engine.getDarkMode(), true);
+});
+
+test("COURSE_TOPOLOGY defines 10 lessons (7 core lessons) and 48 flashcards", () => {
+  assert.equal(COURSE_TOPOLOGY.lessons.length, 10);
+  assert.equal(COURSE_TOPOLOGY.cheatSheet.flashcards, 48);
+  const engine = createCourseEngine(createMemoryStorage());
+  const stats = engine.computeProgressStats();
+  // Only L1–L7 count toward All Lessons Progress:
+  // (2+2*4) + (4+2*3) + (2+2*3) + (5+2*4) + (5+2*4) + (2+2*3) + (1+2*3) = 10+10+8+13+13+8+7 = 69
+  assert.equal(stats.lessonCount, 7);
+  assert.equal(stats.allLessonsTotal, 69);
+  // Revision Progress tracks Cheat Sheet + Ch. 2–5 + Final 61 + Mids 62/61 (4 equal parts)
+  assert.deepEqual(
+    stats.revisionParts.map((p) => p.label),
+    ["Cheat Sheet", "Ch. 2–5", "Final 61", "Mids 62/61"]
+  );
+});
+
+test("computeExamScore, buildPageTocModel, and resolveLessonRefs", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+  const specs = [
+    { id: "0", isStar: true, marks: 17, anchor: "q1", label: "Q1" },
+    { id: "1", isStar: false, marks: 15, anchor: "q4", label: "Q4" }
+  ];
+  engine.saveLessonState("0009-exam-final-61.html", specs, { "0": true });
+
+  const score = engine.computeExamScore("0009-exam-final-61.html");
+  assert.equal(score.earnedMarks, 17);
+  assert.equal(score.totalMarks, 32);
+  assert.equal(score.pct, 53);
+
+  const examNav = engine.buildPageTocModel("0009-exam-final-61.html", [], specs, { "0": true });
+  assert.equal(examNav.length, 2);
+  assert.equal(examNav[0].kind, "card");
+  assert.equal(examNav[0].label, "Q1 (17m)");
+  assert.equal(examNav[0].isSolved, true);
+  assert.equal(examNav[1].isSolved, false);
+  assert.equal(examNav[0].anchor, "q1");
+
+  const lessonNav = engine.buildPageTocModel(
+    "0001-capacitance-energy-multidielectrics.html",
+    [{ id: "core", title: "1. Core Concepts & Very Long Heading Name" }],
+    [{ id: "0", isStar: true, anchor: "" }, { id: "1", isStar: false, anchor: "d2" }],
+    { "1": true }
+  );
+  assert.equal(lessonNav.length, 3);
+  assert.equal(lessonNav[0].kind, "section");
+  assert.equal(lessonNav[0].label, "Core Concepts & Very L…");
+  assert.equal(lessonNav[1].kind, "card");
+  assert.equal(lessonNav[1].anchor, "drill-1");
+  assert.equal(lessonNav[1].label, "D1 ★");
+  assert.equal(lessonNav[1].isSolved, false);
+  assert.equal(lessonNav[2].label, "D2");
+  assert.equal(lessonNav[2].isSolved, true);
+
+  const refs = engine.resolveLessonRefs("L1, Ch. 2–5, UNKNOWN");
+  assert.equal(refs.length, 2);
+  assert.equal(refs[0].href, "0001-capacitance-energy-multidielectrics.html");
+  assert.equal(refs[1].href, "0008-ch2-5-rapid-refresher.html");
+});
+
+test("buildProgressPanelModel returns descriptors for each page kind", () => {
+  const engine = createCourseEngine(createMemoryStorage());
+  assert.deepEqual(
+    engine.buildProgressPanelModel("0001-capacitance-energy-multidielectrics.html").map((b) => b.id),
+    ["lesson", "all-lessons"]
+  );
+  assert.deepEqual(
+    engine.buildProgressPanelModel("0008-ch2-5-rapid-refresher.html").map((b) => b.id),
+    ["lesson", "revision"]
+  );
+  assert.deepEqual(
+    engine.buildProgressPanelModel("0009-exam-final-61.html").map((b) => b.id),
+    ["exam", "revision"]
+  );
+  assert.deepEqual(
+    engine.buildProgressPanelModel("0010-exam-mid-62-61.html").map((b) => b.id),
+    ["exam", "revision"]
+  );
+  assert.deepEqual(
+    engine.buildProgressPanelModel("master-cheat-sheet.html").map((b) => b.id),
+    ["cheatsheet", "revision"]
+  );
+});
+
+test("getAdjacentPages resolves prev/next links across directories", () => {
+  const engine = createCourseEngine(createMemoryStorage());
+  const cs = engine.getAdjacentPages("master-cheat-sheet.html");
+  assert.equal(cs.prev, null);
+  assert.equal(cs.next.href, "../lessons/0001-capacitance-energy-multidielectrics.html");
+
+  const l1 = engine.getAdjacentPages("0001-capacitance-energy-multidielectrics.html");
+  assert.equal(l1.prev.href, "../reference/master-cheat-sheet.html");
+  assert.equal(l1.next.href, "0002-coaxial-spherical-capacitors.html");
+
+  const last = engine.getAdjacentPages("0010-exam-mid-62-61.html");
+  assert.equal(last.prev.href, "0009-exam-final-61.html");
+  assert.equal(last.next, null);
+});
+
+test("computeCheatSheetProgress weights starred flashcards 2x", () => {
+  const store = createMemoryStorage();
+  const topo = {
+    cheatSheet: {
+      file: "master-cheat-sheet.html",
+      navLabel: "Cheat Sheet",
+      flashcards: 4,
+      starredFlashcardIds: ["c1", "c2"]
+    },
+    lessons: [
+      { file: "e1.html", navLabel: "E1", regular: 2, starred: 0, isExam: true, totalMarks: 100 }
+    ]
+  };
+  const engine = createCourseEngine(store, topo);
+  // c1 (starred, 2 pts) + c3 (regular, 1 pt) out of 2*2 + 2*1 = 6 pts -> 50%
+  engine.setFlashcardState("c1", "got");
+  engine.setFlashcardState("c3", "got");
+  const cs = engine.computeCheatSheetProgress();
+  assert.equal(cs.starEarned, 1);
+  assert.equal(cs.starTotal, 2);
+  assert.equal(cs.regEarned, 1);
+  assert.equal(cs.regTotal, 2);
+  assert.equal(cs.ptsEarned, 3);
+  assert.equal(cs.ptsTotal, 6);
+  assert.equal(cs.pct, 50);
+
+  const stats = engine.computeProgressStats();
+  // Revision = average of Cheat Sheet (50%) and E1 (0%) -> 25%
+  assert.equal(stats.revisionPct, 25);
+});
+
+test("toggleFlashcardState toggles got/missed off on second click", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // First click "got" -> sets "got"
+  assert.equal(engine.toggleFlashcardState("ch6-01", "got"), "got");
+  assert.deepEqual(engine.loadFlashcardState(), { "ch6-01": "got" });
+
+  // Second click "got" -> clears it (undo)
+  assert.equal(engine.toggleFlashcardState("ch6-01", "got"), null);
+  assert.deepEqual(engine.loadFlashcardState(), {});
+
+  // Switch "got" -> "missed" -> clear "missed"
+  assert.equal(engine.toggleFlashcardState("ch6-01", "got"), "got");
+  assert.equal(engine.toggleFlashcardState("ch6-01", "missed"), "missed");
+  assert.deepEqual(engine.loadFlashcardState(), { "ch6-01": "missed" });
+  assert.equal(engine.toggleFlashcardState("ch6-01", "missed"), null);
+  assert.deepEqual(engine.loadFlashcardState(), {});
+});
+
+test("evaluateFlashcardDeck filters by chapter, missedOnly, and starredOnly", () => {
+  const engine = createCourseEngine(createMemoryStorage());
+  const cards = [
+    { id: "ch6-01", chapter: "ch6", isStar: true },
+    { id: "ch6-02", chapter: "ch6", isStar: false },
+    { id: "ch7-01", chapter: "ch7", isStar: true }
+  ];
+  const state = { "ch6-01": "got", "ch6-02": "missed", "ch7-01": "missed" };
+
+  const all = engine.evaluateFlashcardDeck(cards, state, { chapter: "all" });
+  assert.equal(all.got, 1);
+  assert.equal(all.missed, 2);
+  assert.equal(all.total, 3);
+  assert.deepEqual(Object.keys(all.visibleIds), ["ch6-01", "ch6-02", "ch7-01"]);
+
+  const ch6Missed = engine.evaluateFlashcardDeck(cards, state, { chapter: "ch6", missedOnly: true });
+  assert.deepEqual(Object.keys(ch6Missed.visibleIds), ["ch6-02"]);
+  assert.deepEqual(Object.keys(ch6Missed.visibleChapters), ["ch6"]);
+
+  const starredMissed = engine.evaluateFlashcardDeck(cards, state, { missedOnly: true, starredOnly: true });
+  assert.deepEqual(Object.keys(starredMissed.visibleIds), ["ch7-01"]);
+  assert.deepEqual(Object.keys(starredMissed.visibleChapters), ["ch7"]);
+});
+
+test("simulateCapacitorChange matches physics invariants for all scenarios", () => {
+  const engine = createCourseEngine(createMemoryStorage());
+  const bySym = (tiles) => Object.fromEntries(tiles.map((t) => [t.sym, t]));
+
+  // Pull dielectric εr=12 out while connected: C,D,Q,W_E ÷ 12; V₀,E unchanged
+  const pullConn = bySym(engine.simulateCapacitorChange(true, 1 / 12, 1));
+  assert.equal(pullConn["V₀"].val, "1× (fixed)");
+  assert.equal(pullConn["C"].val, "÷ 12");
+  assert.equal(pullConn["E"].val, "1× (same)");
+  assert.equal(pullConn["D"].val, "÷ 12");
+  assert.equal(pullConn["Q"].val, "÷ 12");
+  assert.equal(pullConn["W_E"].val, "÷ 12");
+
+  // Pull dielectric εr=12 out while disconnected: C ÷ 12; E,V₀,W_E × 12; Q,D unchanged
+  const pullDisc = bySym(engine.simulateCapacitorChange(false, 1 / 12, 1));
+  assert.equal(pullDisc["Q"].val, "1× (fixed)");
+  assert.equal(pullDisc["C"].val, "÷ 12");
+  assert.equal(pullDisc["D"].val, "1× (same)");
+  assert.equal(pullDisc["E"].val, "× 12");
+  assert.equal(pullDisc["V₀"].val, "× 12");
+  assert.equal(pullDisc["W_E"].val, "× 12");
+
+  // Separate plates 10× while disconnected: E,D unchanged; V₀,W_E × 10
+  const sepDisc = bySym(engine.simulateCapacitorChange(false, 1, 10));
+  assert.equal(sepDisc["E"].val, "1× (same)");
+  assert.equal(sepDisc["V₀"].val, "× 10");
+  assert.equal(sepDisc["W_E"].val, "× 10");
+});
+
+test("getMasteredFiles marks lessons at or above 85% progress", () => {
+  const store = createMemoryStorage();
+  const topo = {
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 4 },
+    lessons: [
+      { file: "l1.html", regular: 2, starred: 4, isExam: false }, // 10 pts
+      { file: "l2.html", regular: 4, starred: 3, isExam: false }  // 10 pts
+    ]
+  };
+  const engine = createCourseEngine(store, topo);
+
+  // l1: 8/10 = 80% (not mastered)
+  engine.saveLessonState("l1.html", [
+    { id: "0", isStar: true },
+    { id: "1", isStar: true },
+    { id: "2", isStar: true },
+    { id: "3", isStar: true },
+    { id: "4", isStar: false },
+    { id: "5", isStar: false }
+  ], { "0": true, "1": true, "2": true, "3": true });
+
+  // l2: 9/10 = 90% (mastered)
+  engine.saveLessonState("l2.html", [
+    { id: "0", isStar: true },
+    { id: "1", isStar: true },
+    { id: "2", isStar: true },
+    { id: "3", isStar: false },
+    { id: "4", isStar: false },
+    { id: "5", isStar: false },
+    { id: "6", isStar: false }
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true });
+
+  assert.deepEqual(engine.getMasteredFiles(), { "l2.html": true });
+
+  // Bump l1 to 9/10 = 90% -> mastered
+  engine.saveLessonState("l1.html", [
+    { id: "0", isStar: true },
+    { id: "1", isStar: true },
+    { id: "2", isStar: true },
+    { id: "3", isStar: true },
+    { id: "4", isStar: false },
+    { id: "5", isStar: false }
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true });
+
+  assert.deepEqual(engine.getMasteredFiles(), { "l1.html": true, "l2.html": true });
+});
+
+test("buildTopbarModel resolves relative hrefs and Cheat Sheet 85% mastery", () => {
+  const store = createMemoryStorage();
+  const topo = {
+    cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", brand: "CS Brand", flashcards: 2, starredFlashcardIds: [] },
+    lessons: [
+      { file: "0001-l1.html", navLabel: "L1", brand: "L1 Brand", regular: 2, starred: 0, isExam: false }
+    ]
+  };
+  const engine = createCourseEngine(store, topo);
+  engine.setFlashcardState("c1", "got");
+  engine.setFlashcardState("c2", "got"); // 100% mastered
+
+  const fromCheat = engine.buildTopbarModel("master-cheat-sheet.html");
+  assert.equal(fromCheat.brand, "CS Brand");
+  assert.equal(fromCheat.links[0].href, "master-cheat-sheet.html");
+  assert.equal(fromCheat.links[0].isActive, true);
+  assert.equal(fromCheat.links[0].isMastered, true);
+  assert.equal(fromCheat.links[1].href, "../lessons/0001-l1.html");
+  assert.equal(fromCheat.links[1].isActive, false);
+
+  const fromL1 = engine.buildTopbarModel("0001-l1.html");
+  assert.equal(fromL1.brand, "L1 Brand");
+  assert.equal(fromL1.links[0].href, "../reference/master-cheat-sheet.html");
+  assert.equal(fromL1.links[0].isMastered, true);
+  assert.equal(fromL1.links[1].href, "0001-l1.html");
+  assert.equal(fromL1.links[1].isActive, true);
+});
+
+test("exam timer pacing, countdown math, and persistence", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // Final 61: 100 marks / 180 min -> 17 marks ≈ 31 min
+  assert.equal(engine.computeQuestionPacingMinutes("0009-exam-final-61.html", 17), 31);
+  // Mids 62/61: 65 marks / 120 min -> 15 marks ≈ 28 min
+  assert.equal(engine.computeQuestionPacingMinutes("0010-exam-mid-62-61.html", 15), 28);
+  // Non-exam returns 0
+  assert.equal(engine.computeQuestionPacingMinutes("0001-capacitance-energy-multidielectrics.html", 10), 0);
+
+  const init = engine.loadExamTimer("0009-exam-final-61.html");
+  assert.equal(init.remainingSec, 180 * 60);
+  assert.equal(init.running, false);
+  assert.equal(engine.formatCountdown(init.remainingSec), "03:00:00");
+
+  engine.saveExamTimer("0009-exam-final-61.html", { remainingSec: 600, running: true, updatedAt: 1000 });
+  const loaded = engine.loadExamTimer("0009-exam-final-61.html");
+  assert.equal(engine.computeRemainingSeconds(loaded, 1000 + 125 * 1000), 475);
+  assert.equal(engine.formatCountdown(475), "00:07:55");
+
+  const reset = engine.resetExamTimer("0009-exam-final-61.html");
+  assert.equal(reset.remainingSec, 180 * 60);
+  assert.equal(reset.running, false);
+});

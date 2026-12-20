@@ -8,33 +8,14 @@
 </head>
 <body>
 
-<nav class="topbar no-print">
-  <div class="topbar-brand">EM Exam Sprint &middot; Ch. 2–5 Refresher</div>
-  <div class="topbar-nav">
-    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
-    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
-    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
-    <a href="0003-poisson-laplace.html">L3</a>
-    <a href="0004-biot-savart.html">L4</a>
-    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
-    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
-    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
-    <a href="0008-ch2-5-rapid-refresher.html" class="active">Ch. 2–5</a>
-    <a href="0009-exam-final-61.html">Final 61</a>
-    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
-    <button type="button" onclick="window.print()">Print</button>
-  </div>
-</nav>
+<nav class="topbar no-print" data-topbar></nav>
 
 <main class="page">
   <header class="hero">
     <p class="kicker">Bonus Rapid Refresher &middot; Chapters 2–5 &middot; ~30% of Final Exam</p>
     <h1>Ch. 2–5 Part I Rapid Refresher</h1>
-    <p class="subtitle">The 4 classic electrostatics problem patterns that make up the non-Ch. 6 portion of Part I (~30/100 marks on Final 61), plus essential Ch. 2–5 formulas so you don't drop easy marks.</p>
     <div class="meta-row">
-      <span class="badge p1">Final 61: Q1(A), Q2(B), Q3(A), Q3(B)</span>
-      <span class="badge p2">100% Written Drills &middot; Zero MCQs</span>
-      <span class="badge ok">Fast ~30 min Review</span>
+      <span class="badge p2">4 Exam problems</span>
     </div>
   </header>
 
@@ -66,193 +47,184 @@
 
     <!-- DRILL 1: Line + Sheet Superposition (Final 61 Q1A) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
+        <span class="badge loc">Also in: Final 61 Q1(A) &middot; Mid 62 Q1 &middot; Mid 61 Q1</span>
         <span class="badge p1">Pattern 1 &middot; Final 61 Q1(A)</span>
         <span class="badge">Ch. 2 Superposition &amp; Force</span>
       </div>
       <p>In free space, a region contains: (1) line charge <span class="math">&rho;<sub>L1</sub> = 10 nC/m</span> along <span class="math">x = 0, y = 2 m</span>; (2) line charge <span class="math">&rho;<sub>L2</sub> = &minus;15 nC/m</span> along <span class="math">x = 3 m, y = 0</span>; (3) sheet charge <span class="math">&rho;<sub>s</sub> = 5 nC/m<sup>2</sup></span> on <span class="math">z = 0</span>. <strong>(a)</strong> Find <span class="math"><span class="vec">E</span></span> at <span class="math">P(1, 1, 2) m</span>. <strong>(b)</strong> Find the force <span class="math"><span class="vec">F</span></span> on <span class="math">Q = 2 nC</span> at <span class="math">P</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="197.73" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="197.73" data-tol="2">
         <label>(a) <span class="math">E<sub>x</sub>(P)</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="-143.8" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="-143.8" data-tol="2">
         <label>(a) <span class="math">E<sub>y</sub>(P)</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="282.36" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="282.36" data-tol="2">
         <label>(a) <span class="math">E<sub>z</sub>(P)</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="395.46" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="395.46" data-tol="2">
         <label>(b) <span class="math">F<sub>x</sub></span> on <span class="math">2 nC</span> (nN):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Line Charge 1 Contribution):</span>
+          <div class="step-line">From line 1 at <span class="math">(x=0, y=2)</span> to <span class="math">P(1, 1, 2)</span>, the perpendicular vector is <span class="math"><span class="vec">&rho;</span><sub>1</sub> = <span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line"><span class="hat">a</span><sub>y</sub></span> (<span class="math">&rho;<sub>1</sub><sup>2</sup> = 2</span>).</div>
+          <div class="step-line">Using <span class="math"><span class="vec">E</span> = &rho;<sub>L</sub><span class="vec">&rho;</span> / (2&pi;&epsilon;<sub>0</sub>&rho;<sup>2</sup>)</span> gives <span class="math"><span class="vec">E</span><sub>1</sub> = (10&times;10<sup>&minus;9</sup>)/(4&pi;&epsilon;<sub>0</sub>)(<span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line"><span class="hat">a</span><sub>y</sub>) = 89.88<span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line">89.88<span class="hat">a</span><sub>y</sub> V/m</span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Line 1:</span> <span class="math"><span class="vec">&rho;</span><sub>1</sub> = (1, &minus;1, 0), &rho;<sub>1</sub><sup>2</sup> = 2</span> &rArr; <span class="math"><span class="vec">E</span><sub>1</sub> = <span class="frac"><span class="num">10&times;10<sup>&minus;9</sup></span><span class="den">2&pi;&epsilon;<sub>0</sub>(2)</span></span>(<span class="hat">a</span><sub>x</sub> &minus; <span class="hat">a</span><sub>y</sub>) = 89.88<span class="hat">a</span><sub>x</sub> &minus; 89.88<span class="hat">a</span><sub>y</sub> V/m</span>.</div>
-        <div class="step-item"><span class="step-label">Line 2:</span> <span class="math"><span class="vec">&rho;</span><sub>2</sub> = (&minus;2, 1, 0), &rho;<sub>2</sub><sup>2</sup> = 5</span> &rArr; <span class="math"><span class="vec">E</span><sub>2</sub> = <span class="frac"><span class="num">&minus;15&times;10<sup>&minus;9</sup></span><span class="den">2&pi;&epsilon;<sub>0</sub>(5)</span></span>(&minus;2<span class="hat">a</span><sub>x</sub> + <span class="hat">a</span><sub>y</sub>) = 107.85<span class="hat">a</span><sub>x</sub> &minus; 53.93<span class="hat">a</span><sub>y</sub> V/m</span>.</div>
-        <div class="step-item"><span class="step-label">Sheet:</span> Above <span class="math">z = 0</span>: <span class="math"><span class="vec">E</span><sub>3</sub> = <span class="frac"><span class="num">5&times;10<sup>&minus;9</sup></span><span class="den">2&epsilon;<sub>0</sub></span></span><span class="hat">a</span><sub>z</sub> = 282.36<span class="hat">a</span><sub>z</sub> V/m</span>.</div>
-        <div class="step-item"><span class="step-label">Total &amp; Force:</span> <span class="math"><span class="vec">E</span> = <strong>197.73<span class="hat">a</span><sub>x</sub> &minus; 143.80<span class="hat">a</span><sub>y</sub> + 282.36<span class="hat">a</span><sub>z</sub> V/m</strong></span>. Force: <span class="math"><span class="vec">F</span> = 2&times;10<sup>&minus;9</sup><span class="vec">E</span> = <strong>395.46<span class="hat">a</span><sub>x</sub> &minus; 287.61<span class="hat">a</span><sub>y</sub> + 564.72<span class="hat">a</span><sub>z</sub> nN</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Line Charge 2 Contribution):</span>
+          <div class="step-line">From line 2 at <span class="math">(x=3, y=0)</span> to <span class="math">P(1, 1, 2)</span>, <span class="math"><span class="vec">&rho;</span><sub>2</sub> = &minus;2<span class="hat">a</span><sub>x</sub> + <span class="hat">a</span><sub>y</sub></span> (<span class="math">&rho;<sub>2</sub><sup>2</sup> = 5</span>).</div>
+          <div class="step-line">Thus <span class="math"><span class="vec">E</span><sub>2</sub> = (&minus;15&times;10<sup>&minus;9</sup>)/(10&pi;&epsilon;<sub>0</sub>)(&minus;2<span class="hat">a</span><sub>x</sub> + <span class="hat">a</span><sub>y</sub>) = 107.85<span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line">53.93<span class="hat">a</span><sub>y</sub> V/m</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Infinite Sheet Charge Contribution):</span>
+          <div class="step-line">Because <span class="math">P</span> lies above the sheet (<span class="math">z = 2 &gt;</div>
+          <div class="step-line">0</span>), the unit normal is <span class="math">+<span class="hat">a</span><sub>z</sub></span>, giving <span class="math"><span class="vec">E</span><sub>3</sub> = (&rho;<sub>s</sub>/2&epsilon;<sub>0</sub>)<span class="hat">a</span><sub>z</sub> = (5&times;10<sup>&minus;9</sup>)/(2&times;8.854&times;10<sup>&minus;12</sup>)<span class="hat">a</span><sub>z</sub> = 282.36<span class="hat">a</span><sub>z</sub> V/m</span> (independent of distance <span class="math">z</span>).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 4 (Superposition &amp; Force on Q = 2 nC):</span>
+          <div class="step-line">Add all three vectors component-wise: <span class="math"><span class="vec">E</span> = <strong>197.73<span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line">143.80<span class="hat">a</span><sub>y</sub> + 282.36<span class="hat">a</span><sub>z</sub> V/m</strong></span>.</div>
+          <div class="step-line">Multiply by <span class="math">Q = 2 nC</span> for the electrostatic force: <span class="math"><span class="vec">F</span> = Q<span class="vec">E</span> = <strong>395.46<span class="hat">a</span><sub>x</sub> &minus;</div>
+          <div class="step-line">287.61<span class="hat">a</span><sub>y</sub> + 564.72<span class="hat">a</span><sub>z</sub> nN</strong></span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 2: Dielectric Boundary Conditions (Final 61 Q2B) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
+        <span class="badge loc">Also in: Final 61 Q2(B) (Lesson 9)</span>
         <span class="badge p1">Pattern 2 &middot; Final 61 Q2(B)</span>
         <span class="badge">Ch. 5 Boundary Conditions (Almost Every Year!)</span>
       </div>
       <p>A dielectric interface exists at <span class="math">y = 0</span>. Region 1 (<span class="math">y &gt; 0</span>) has <span class="math">&epsilon;<sub>r1</sub> = 2.5</span>, Region 2 (<span class="math">y &lt; 0</span>) has <span class="math">&epsilon;<sub>r2</sub> = 4</span>, and <span class="math"><span class="vec">E</span><sub>1</sub> = 3<span class="hat">a</span><sub>x</sub> + 4<span class="hat">a</span><sub>y</sub> &minus; 2<span class="hat">a</span><sub>z</sub> V/m</span>. Find: <strong>(a)</strong> <span class="math"><span class="vec">E</span><sub>2</sub></span>; <strong>(b)</strong> the angles <span class="math">&theta;<sub>1</sub>, &theta;<sub>2</sub></span> with the normal (<span class="math">y</span>-axis); <strong>(c)</strong> <span class="math"><span class="vec">D</span><sub>1</sub></span> and <span class="math"><span class="vec">D</span><sub>2</sub></span>.</p>
 
-      <div class="num-check" data-num-check data-answer="2.5" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="2.5" data-tol="2">
         <label>(a) <span class="math">E<sub>2y</sub></span> (normal component, V/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="42.03" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="42.03" data-tol="2">
         <label>(b) <span class="math">&theta;<sub>1</sub></span> (deg from normal):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="55.26" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="55.26" data-tol="2">
         <label>(b) <span class="math">&theta;<sub>2</sub></span> (deg from normal):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="88.54" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="88.54" data-tol="2">
         <label>(c) <span class="math">D<sub>1y</sub> = D<sub>2y</sub></span> (pC/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Apply Dielectric Boundary Conditions):</span>
+          <div class="step-line">The interface is <span class="math">y = 0</span>, so the normal direction is <span class="math"><span class="hat">a</span><sub>y</sub></span> and tangential directions are <span class="math"><span class="hat">a</span><sub>x</sub>, <span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line step-eq">By <svg class="math-svg" role="img" aria-label="Et1 = (Et2&lt;)/(sub&gt;)" width="93" height="38" viewBox="0 0 93 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Et1 =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Et2&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, keep <svg class="math-svg" role="img" aria-label="E2x = (3, E2z&lt;)/(sub&gt;) = −2" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">E2x =</text><text x="79.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3, E2z&lt;</text><line x1="47.0" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="79.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −2</text></svg>.</div>
+          <div class="step-line">By <svg class="math-svg" role="img" aria-label="Dn1 = (Dn2&lt;)/(sub&gt;)" width="93" height="38" viewBox="0 0 93 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Dn1 =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Dn2&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, <span class="math">E<sub>2y</sub> = E<sub>1y</sub>(&epsilon;<sub>r1</sub>/&epsilon;<sub>r2</sub>) = 4(2.5/4) = 2.5</span>, giving <strong><span class="math"><span class="vec">E</span><sub>2</sub> = 3<span class="hat">a</span><sub>x</sub> + 2.5<span class="hat">a</span><sub>y</sub> &minus;</div>
+          <div class="step-line">2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> Normal is <span class="math"><span class="hat">a</span><sub>y</sub></span>. Tangential components match: <span class="math">E<sub>2x</sub> = 3, E<sub>2z</sub> = &minus;2</span>. Normal: <span class="math">&epsilon;<sub>r2</sub>E<sub>2y</sub> = &epsilon;<sub>r1</sub>E<sub>1y</sub></span> &rArr; <span class="math">E<sub>2y</sub> = 4(2.5/4) = 2.5</span>. Thus <strong><span class="math"><span class="vec">E</span><sub>2</sub> = 3<span class="hat">a</span><sub>x</sub> + 2.5<span class="hat">a</span><sub>y</sub> &minus; 2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
-        <div class="step-item"><span class="step-label">(b)</span> <span class="math">|E<sub>t</sub>| = &radic;(3<sup>2</sup> + (&minus;2)<sup>2</sup>) = &radic;13 = 3.606</span>. <span class="math">&theta;<sub>1</sub> = tan<sup>&minus;1</sup>(3.606/4) = <strong>42.03&deg;</strong></span>; <span class="math">&theta;<sub>2</sub> = tan<sup>&minus;1</sup>(3.606/2.5) = <strong>55.26&deg;</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(c)</span> <span class="math"><span class="vec">D</span><sub>1</sub> = <strong>66.40<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus; 44.27<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></strong></span>; <span class="math"><span class="vec">D</span><sub>2</sub> = <strong>106.25<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus; 70.83<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Angles Measured from the Normal):</span>
+          <div class="step-line">Compute the shared tangential magnitude <span class="math">|E<sub>t</sub>| = &radic;(3<sup>2</sup> + (&minus;2)<sup>2</sup>) = &radic;13 = 3.606 V/m</span>.</div>
+          <div class="step-line">Then <span class="math">&theta;<sub>1</sub> = arctan(|E<sub>t</sub>|/E<sub>1y</sub>) = arctan(3.606/4) = <strong>42.03&deg;</strong></span> and <svg class="math-svg" role="img" aria-label="θ2 = (arctan(3.606)/(2.5)) = 55.26°" width="212" height="38" viewBox="0 0 212 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">θ2 =</text><text x="91.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">arctan(3.606</text><line x1="39.6" y1="20" x2="142.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="91.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2.5)</text><text x="148.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 55.26°</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Flux Densities D_1 and D_2):</span>
+          <div class="step-line">Multiply each field by its own permittivity <span class="math">&epsilon;<sub>0</sub>&epsilon;<sub>ri</sub></span>: <span class="math"><span class="vec">D</span><sub>1</sub> = <strong>66.40<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus;</div>
+          <div class="step-line">44.27<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></strong></span> and <span class="math"><span class="vec">D</span><sub>2</sub> = <strong>106.25<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus;</div>
+          <div class="step-line">70.83<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></strong></span>.</div>
+          <div class="step-line step-eq">Notice <svg class="math-svg" role="img" aria-label="D1y = (D2y&lt;)/(sub&gt;) = 88.54 pC/m2" width="197" height="38" viewBox="0 0 197 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">D1y =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">D2y&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="96.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 88.54 pC/m2</text></svg>!</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 3: Point Charge in Concentric Shells + Work (Final 61 Q3A) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
+        <span class="badge loc">Also in: Final 61 Q3(A) &middot; Mid 62 Q3</span>
         <span class="badge p1">Pattern 3 &middot; Final 61 Q3(A)</span>
         <span class="badge">Ch. 3/4/5 Gauss + Dielectrics + Work</span>
       </div>
       <p>A point charge <span class="math">Q = 20 nC</span> sits at the origin surrounded by Region 1 (<span class="math">r &lt; 2 m, &epsilon;<sub>r1</sub> = 2</span>) and Region 2 (<span class="math">r &gt; 2 m, &epsilon;<sub>r2</sub> = 5</span>). <strong>(a)</strong> Find <span class="math"><span class="vec">E</span></span> in both regions. <strong>(b)</strong> Verify continuity of <span class="math"><span class="vec">D</span></span> at <span class="math">r = 2 m</span>. <strong>(c)</strong> Find the work required (by an external agent) to move a <span class="math">5 nC</span> charge from <span class="math">r = 1 m</span> to <span class="math">r = 4 m</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="0.3979" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="0.3979" data-tol="2">
         <label>(b) <span class="math">D<sub>r</sub></span> at <span class="math">r = 2 m</span> (nC/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="-269.63" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="-269.63" data-tol="2">
         <label>(c) External work <span class="math">W<sub>ext</sub></span> (nJ):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Gauss's Law for D and E):</span>
+          <div class="step-line">Because the charge is spherically symmetric, <span class="math"><span class="vec">D</span> = Q / (4&pi;r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> = (20&times;10<sup>&minus;9</sup> / 4&pi;r<sup>2</sup>)<span class="hat">a</span><sub>r</sub></span> in <em>both</em> regions.</div>
+          <div class="step-line">Divide by <span class="math">&epsilon;<sub>0</sub>&epsilon;<sub>ri</sub></span>: <span class="math"><span class="vec">E</span><sub>1</sub> = (89.88/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &lt;</div>
+          <div class="step-line">2</span>) and <span class="math"><span class="vec">E</span><sub>2</sub> = (35.95/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &gt;</div>
+          <div class="step-line">2</span>).</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> <span class="math"><span class="vec">D</span> = <span class="frac"><span class="num">20&times;10<sup>&minus;9</sup></span><span class="den">4&pi;r<sup>2</sup></span></span><span class="hat">a</span><sub>r</sub></span> everywhere. Thus <span class="math"><span class="vec">E</span><sub>1</sub> = <span class="frac"><span class="num">89.88</span><span class="den">r<sup>2</sup></span></span><span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &lt; 2</span>) and <span class="math"><span class="vec">E</span><sub>2</sub> = <span class="frac"><span class="num">35.95</span><span class="den">r<sup>2</sup></span></span><span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &gt; 2</span>).</div>
-        <div class="step-item"><span class="step-label">(b)</span> At <span class="math">r = 2 m</span>: <span class="math">D<sub>1r</sub> = &epsilon;<sub>0</sub>(2)(89.88/4) = 0.3979 nC/m<sup>2</sup></span> and <span class="math">D<sub>2r</sub> = &epsilon;<sub>0</sub>(5)(35.95/4) = <strong>0.3979 nC/m<sup>2</sup></strong></span> (continuous!).</div>
-        <div class="step-item"><span class="step-label">(c)</span> <span class="math">W<sub>ext</sub> = &minus;q(&int;<sub>1</sub><sup>2</sup> E<sub>1</sub>dr + &int;<sub>2</sub><sup>4</sup> E<sub>2</sub>dr) = &minus;5&times;10<sup>&minus;9</sup>[89.88(1&minus;&frac12;) + 35.95(&frac12;&minus;&frac14;)] = &minus;5&times;10<sup>&minus;9</sup>(53.93) = <strong>&minus;269.63 nJ</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Verify Continuity of D_r at r = 2 m):</span>
+          <div class="step-line">Evaluate both sides of the boundary: <span class="math">D<sub>1r</sub> = &epsilon;<sub>0</sub>(2)(89.88/4) = 0.3979 nC/m<sup>2</sup></span> and <span class="math">D<sub>2r</sub> = &epsilon;<sub>0</sub>(5)(35.95/4) = <strong>0.3979 nC/m<sup>2</sup></strong></span>.</div>
+          <div class="step-line">They match exactly because there is no free surface charge at <span class="math">r = 2 m</span>!</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Piecewise External Work Integral):</span>
+          <div class="step-line">Split the path at <span class="math">r = 2 m</span> where <span class="math"><span class="vec">E</span></span> jumps: <span class="math">W<sub>ext</sub> = &minus;q(&int;<sub>1</sub><sup>2</sup> E<sub>1</sub> dr + &int;<sub>2</sub><sup>4</sup> E<sub>2</sub> dr) = &minus;5&times;10<sup>&minus;9</sup>[89.88(1 &minus;</div>
+          <div class="step-line">&frac12;) + 35.95(&frac12;</div>
+          <div class="step-line">&minus; &frac14;)] = &minus;5&times;10<sup>&minus;9</sup>(53.93) = <strong>&minus;269.63 nJ</strong></span> (negative because the field helps push the positive test charge outward).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 4: Infinite Sheet Gauss Derivation + V (Final 61 Q3B) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
+        <span class="badge loc">Also in: Final 61 Q3(B) &middot; Mid 61 Q2</span>
         <span class="badge p1">Pattern 4 &middot; Final 61 Q3(B)</span>
         <span class="badge">Ch. 3/4 Gauss Derivation + Potential Diff.</span>
       </div>
       <p>An infinite uniformly charged sheet with <span class="math">&rho;<sub>s</sub> = 40 nC/m<sup>2</sup></span> lies at <span class="math">z = 0</span>. <strong>(a)</strong> Using Gauss's law, derive <span class="math"><span class="vec">E</span></span> everywhere. <strong>(b)</strong> Calculate <span class="math"><span class="vec">D</span></span> at <span class="math">z = 2 m</span>. <strong>(c)</strong> Find the potential difference magnitude between <span class="math">z = 0</span> and <span class="math">z = 5 m</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="2258.9" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="2258.9" data-tol="2">
         <label>(a) <span class="math">|<span class="vec">E</span>|</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="20.0" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="20.0" data-tol="2">
         <label>(b) <span class="math">D<sub>z</sub></span> at <span class="math">z = 2 m</span> (nC/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="11294.3" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="11294.3" data-tol="2">
         <label>(c) <span class="math">|V(0) &minus; V(5)|</span> (V):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Gaussian Pillbox Derivation):</span>
+          <div class="step-line">Choose a cylindrical pillbox of cap area <span class="math">S</span> straddling the sheet at <span class="math">z = 0</span>.</div>
+          <div class="step-line">By symmetry, <span class="math"><span class="vec">D</span></span> points away from the sheet on both sides, so total outward flux is <svg class="math-svg" role="img" aria-label="2DnS = (Qenc&lt;)/(sub&gt;) = ρsS" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">2DnS =</text><text x="79.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Qenc&lt;</text><line x1="54.4" y1="20" x2="105.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="79.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="111.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= ρsS</text></svg>.</div>
+          <div class="step-line">Dividing yields <strong><span class="math"><span class="vec">E</span> = &plusmn;(&rho;<sub>s</sub> / 2&epsilon;<sub>0</sub>)<span class="hat">a</span><sub>z</sub> = &plusmn;2258.9<span class="hat">a</span><sub>z</sub> V/m</span></strong> (<span class="math">+</span> for <span class="math">z &gt;</div>
+          <div class="step-line">0</span>, <span class="math">&minus;</span> for <span class="math">z &lt;</div>
+          <div class="step-line">0</span>).</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> Gaussian pillbox of face area <span class="math">S</span> crossing <span class="math">z = 0</span>: <span class="math">2D<sub>n</sub>S = &rho;<sub>s</sub>S</span> &rArr; <strong><span class="math"><span class="vec">E</span> = &plusmn;<span class="frac"><span class="num">&rho;<sub>s</sub></span><span class="den">2&epsilon;<sub>0</sub></span></span><span class="hat">a</span><sub>z</sub> = &plusmn;2258.9<span class="hat">a</span><sub>z</sub> V/m</span></strong> (<span class="math">+</span> for <span class="math">z &gt; 0</span>, <span class="math">&minus;</span> for <span class="math">z &lt; 0</span>).</div>
-        <div class="step-item"><span class="step-label">(b)</span> <span class="math"><span class="vec">D</span>(z = 2) = &frac12;&rho;<sub>s</sub><span class="hat">a</span><sub>z</sub> = <strong>20.0<span class="hat">a</span><sub>z</sub> nC/m<sup>2</sup></strong></span>.</div>
-        <div class="step-item"><span class="step-label">(c)</span> <span class="math">V(0) &minus; V(5) = &int;<sub>0</sub><sup>5</sup> E<sub>z</sub> dz = 2258.9 &times; 5 = <strong>11,294.3 V</strong></span> (11.29 kV).</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Electric Flux Density at z = 2 m):</span>
+          <div class="step-line">Multiply <svg class="math-svg" role="img" aria-label="(Ez&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Ez&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> by <svg class="math-svg" role="img" aria-label="(ε0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ε0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> (or use <svg class="math-svg" role="img" aria-label="Dz = (½ρs&lt;)/(sub&gt;)" width="86" height="38" viewBox="0 0 86 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Dz =</text><text x="61.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">½ρs&lt;</text><line x1="39.6" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="61.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> directly): at <span class="math">z = 2 m</span>, <strong><span class="math"><span class="vec">D</span> = 20.0<span class="hat">a</span><sub>z</sub> nC/m<sup>2</sup></span></strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Potential Difference Between z = 0 and z = 5 m):</span>
+          <div class="step-line">Because the electric field is uniform for <span class="math">z &gt;</div>
+          <div class="step-line">0</span>, simply multiply field strength by distance: <span class="math">|V(0) &minus;</div>
+          <div class="step-line">V(5)| = &int;<sub>0</sub><sup>5</sup> E<sub>z</sub> dz = 2258.9 &times;</div>
+          <div class="step-line">5 = <strong>11,294.3 V</strong></span> (11.29 kV).</div>
+        </div>
       </div>
     </article>
   </section>
 
-  <!-- ==================== FLASHCARDS ==================== -->
-  <section id="flashcards">
-    <h2>3. Closed-Book Formula Flashcards (Ch. 2–5)</h2>
-    <div data-flashcards>
-      <div class="fc-toolbar">
-        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
-        <div style="display:flex; gap:0.4rem;">
-          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
-          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
-        </div>
-      </div>
-      <div class="fc-grid">
-        <div class="fc-card"><div><div class="fc-front">Infinite Line Charge E</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Infinite Sheet Charge E</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>s</sub></span><span class="den">2&epsilon;</span></span><span class="hat">a</span><sub>n</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Dielectric Boundary Conditions</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">E<sub>t1</sub> = E<sub>t2</sub></span> &amp; <span class="math">D<sub>n1</sub> = D<sub>n2</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Dielectric Refraction Law</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="frac"><span class="num">tan&theta;<sub>1</sub></span><span class="den">tan&theta;<sub>2</sub></span></span> = <span class="frac"><span class="num">&epsilon;<sub>r1</sub></span><span class="den">&epsilon;<sub>r2</sub></span></span></span> (&theta; from normal)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">External Work W_ext</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">W<sub>ext</sub> = &minus;q &int;<sub>A</sub><sup>B</sup> <span class="vec">E</span>&middot;d<span class="vec">L</span> = q V<sub>BA</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Electrostatic Energy Density</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">w<sub>E</sub> = &frac12;&epsilon;|<span class="vec">E</span>|<sup>2</sup></span> (J/m<sup>3</sup>)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-      </div>
-    </div>
-  </section>
-
   <footer class="lesson-footer">
     <p><strong>Primary Source:</strong> <code>Sources/Exams/Field Final 61.pdf</code> (Part I Q1A, Q2B, Q3A, Q3B) &amp; Chapters 2–5 fundamentals.</p>
-    <p><a href="0007-faraday-motional-emf-maxwell.html">&larr; Lesson 7</a> &middot; <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0009-exam-final-61.html">Complete Final 61 Exam Lesson &rarr;</a></p>
   </footer>
 </main>
 

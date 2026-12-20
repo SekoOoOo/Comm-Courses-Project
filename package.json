@@ -1,0 +1,10 @@
+{
+  "name": "field-theory-before-exam-course",
+  "private": true,
+  "description": "Offline Electromagnetics (Ch. 6-9) before-exam course engine, tests, and verifier",
+  "scripts": {
+    "test": "node --check assets/drills.js && node --test tests/course-engine.test.js && node scripts/verify-course.js",
+    "verify": "node scripts/verify-course.js",
+    "format:steps": "node scripts/format-steps-svg.js"
+  }
+}

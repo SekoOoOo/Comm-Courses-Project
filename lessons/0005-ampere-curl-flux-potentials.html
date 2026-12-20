@@ -8,33 +8,15 @@
 </head>
 <body>
 
-<nav class="topbar no-print">
-  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 5 of 7</div>
-  <div class="topbar-nav">
-    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
-    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
-    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
-    <a href="0003-poisson-laplace.html">L3</a>
-    <a href="0004-biot-savart.html">L4</a>
-    <a href="0005-ampere-curl-flux-potentials.html" class="active">L5</a>
-    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
-    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
-    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
-    <a href="0009-exam-final-61.html">Final 61</a>
-    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
-    <button type="button" onclick="window.print()">Print</button>
-  </div>
-</nav>
+<nav class="topbar no-print" data-topbar></nav>
 
 <main class="page">
   <header class="hero">
-    <p class="kicker">Chapter 7 &middot; Sections 7.3–7.5 &middot; 100% Written-Exam Format (Zero MCQs)</p>
+    <p class="kicker">Chapter 7 &middot; Sections 7.3–7.5</p>
     <h1>Ampere's Law, Curl, Stokes' Theorem, Flux &amp; Potentials</h1>
-    <p class="subtitle">Full coverage of all 9 Chapter 7.3–7.5 exam problems (Q10–Q18): <strong>Sheet 7 P6 (Highlighted rectangular toroid)</strong>, P7–P10, Final 61 Q5(a) &amp; Q6(a)(b), 4-region coaxial cable, Stokes' theorem, and magnetic potentials (<span class="math">V<sub>m</sub>, <span class="vec">A</span></span>).</p>
     <div class="meta-row">
-      <span class="badge p1">Sheet 7: P6 (Highlighted)–P10</span>
-      <span class="badge p2">Final 61: Q5(a) &amp; Q6(a)(b)</span>
-      <span class="badge ok">All 9 Ch. 7.3–7.5 Problems Included</span>
+      <span class="badge p1">6 Sheet problems</span>
+      <span class="badge p2">3 Exam problems</span>
     </div>
   </header>
 
@@ -62,283 +44,358 @@
     <h2>2. All 9 Chapter 7.3–7.5 Written Exam Drills (Q10–Q18)</h2>
 
     <!-- DRILL 1: Sheet 7 P6 (Highlighted) / Q10 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 1 &middot; HIGHLIGHTED Priority 1</span>
         <span class="badge">Sheet 7, Problem 6 (Q10)</span>
       </div>
       <p>A rectangular toroid is defined by <span class="math">&rho; = 2</span> and <span class="math">3 cm</span>, <span class="math">z = 1</span> and <span class="math">2.5 cm</span>. It carries surface current density <span class="math"><span class="vec">K</span> = &minus;50<span class="hat">a</span><sub>z</sub> A/m</span> on the outer wall <span class="math">&rho; = 3 cm</span>. Find <span class="math">H<sub>&phi;</sub></span> at: <strong>(a)</strong> <span class="math">P<sub>A</sub>(1.5 cm, 0, 2 cm)</span>; <strong>(b)</strong> <span class="math">P<sub>B</sub>(2.1 cm, 0, 2 cm)</span>; <strong>(c)</strong> <span class="math">P<sub>C</sub>(2.7 cm, &pi;/2, 2 cm)</span>; <strong>(d)</strong> <span class="math">P<sub>D</sub>(3.5 cm, &pi;/2, 2 cm)</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="0" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="0" data-tol="2">
         <label>(a) <span class="math">H<sub>&phi;</sub></span> at <span class="math">P<sub>A</sub></span> (A/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="71.43" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="71.43" data-tol="2">
         <label>(b) <span class="math">H<sub>&phi;</sub></span> at <span class="math">P<sub>B</sub></span> (A/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="55.56" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="55.56" data-tol="2">
         <label>(c) <span class="math">H<sub>&phi;</sub></span> at <span class="math">P<sub>C</sub></span> (A/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="0" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="0" data-tol="2">
         <label>(d) <span class="math">H<sub>&phi;</sub></span> at <span class="math">P<sub>D</sub></span> (A/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Find Total Enclosed Current):</span>
+          <div class="step-line">The outer cylindrical wall at <span class="math">&rho;</div>
+          <div class="step-line">= 3 cm</span> carries <span class="math">K<sub>z</sub> = &minus;50 A/m</span> over circumference <span class="math">2&pi;(0.03)</span>, giving total current <span class="math">I<sub>outer</sub> = (&minus;50)(0.06&pi;) = &minus;3&pi;</div>
+          <div class="step-line">A</span>. By return-current balance in the toroid, the inner wall at <span class="math">&rho;</div>
+          <div class="step-line">= 2 cm</span> carries <span class="math">I<sub>inner</sub> = +3&pi;</div>
+          <div class="step-line">A</span> in <span class="math">+<span class="hat">a</span><sub>z</sub></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">1.</span> Outer wall carries <span class="math">I = (&minus;50)(2&pi;&times;0.03) = &minus;3&pi; A</span> in <span class="math"><span class="hat">a</span><sub>z</sub></span>, so inner wall (<span class="math">&rho; = 2 cm</span>) carries <span class="math">I<sub>enc</sub> = +3&pi; A</span>.</div>
-        <div class="step-item"><span class="step-label">2.</span> Inside (<span class="math">2 &lt; &rho; &lt; 3 cm</span>): <span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">3&pi;</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub> = <span class="frac"><span class="num">1.50</span><span class="den">&rho;</span></span><span class="hat">a</span><sub>&phi;</sub> A/m</span>. Outside (<span class="math">&rho; &lt; 2 cm</span> or <span class="math">&rho; &gt; 3 cm</span>): <span class="math"><span class="vec">H</span> = 0</span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Apply Ampere's Law by Region):</span>
+          <div class="step-line">Draw a circular Amperian loop of radius <span class="math">&rho;</span>.</div>
+          <div class="step-line">For <span class="math">&rho;</div>
+          <div class="step-line step-eq">&lt; 2 cm</span> (<svg class="math-svg" role="img" aria-label="(PA&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">PA&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>) and <span class="math">&rho;</div>
+          <div class="step-line">&gt; 3 cm</span> (<svg class="math-svg" role="img" aria-label="(PD&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">PD&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>), net enclosed current is zero, so <strong><span class="math">H<sub>&phi;</sub>(P<sub>A</sub>) = 0</span></strong> and <strong><span class="math">H<sub>&phi;</sub>(P<sub>D</sub>) = 0</span></strong>.</div>
+          <div class="step-line">Inside (<span class="math">2 &lt;</div>
+          <div class="step-line">&rho; &lt; 3 cm</span>), <span class="math">I<sub>enc</sub> = +3&pi;</div>
+          <div class="step-line">A</span>, giving <span class="math">H<sub>&phi;</sub> = 3&pi;</div>
+          <div class="step-line">/ (2&pi;&rho;) = 1.50 / &rho;</div>
+          <div class="step-line">A/m</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Evaluate at P_B and P_C):</span>
+          <div class="step-line step-eq">Note that <svg class="math-svg" role="img" aria-label="(Hφ&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Hφ&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> is independent of <span class="math">&phi;</span> and <span class="math">z</span> inside the toroid.</div>
+          <div class="step-line">At <span class="math">P<sub>B</sub>(&rho;</div>
+          <div class="step-line step-eq">= 0.021 m)</span>: <svg class="math-svg" role="img" aria-label="Hφ = (1.50)/(0.021) = 71.43 A/m" width="182" height="38" viewBox="0 0 182 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Hφ =</text><text x="65.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.50</text><line x1="39.6" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="65.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.021</text><text x="96.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 71.43 A/m</text></svg>.</div>
+          <div class="step-line">At <span class="math">P<sub>C</sub>(&rho;</div>
+          <div class="step-line step-eq">= 0.027 m)</span>: <svg class="math-svg" role="img" aria-label="Hφ = (1.50)/(0.027) = 55.56 A/m" width="182" height="38" viewBox="0 0 182 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Hφ =</text><text x="65.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.50</text><line x1="39.6" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="65.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.027</text><text x="96.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 55.56 A/m</text></svg>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 2: Sheet 7 P7 / Q11 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 2 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 7 (Q11) &middot; Written Derivation</span>
       </div>
       <p>A current filament carrying <span class="math">I</span> in <span class="math">&minus;<span class="hat">a</span><sub>z</sub></span> lies along the positive z-axis and connects at the origin to an infinite conducting xy-plane sheet. Find: <strong>(a)</strong> <span class="math"><span class="vec">K</span></span> in the sheet; <strong>(b)</strong> <span class="math"><span class="vec">H</span></span> for <span class="math">z &gt; 0</span>; <strong>(c)</strong> <span class="math"><span class="vec">H</span></span> for <span class="math">z &lt; 0</span>.</p>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Surface Current Density K in the Sheet):</span>
+          <div class="step-line">By current conservation, total current <span class="math">I</span> arrives along the <span class="math">+z</span>-axis and spreads uniformly and radially outward across the xy-plane.</div>
+          <div class="step-line">Crossing a circle of radius <span class="math">&rho;</span> (circumference <span class="math">2&pi;&rho;</span>) gives <strong><span class="math"><span class="vec">K</span> = (I / 2&pi;&rho;)<span class="hat">a</span><sub>&rho;</sub> A/m</span></strong>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> Current spreads radially outward over circumference <span class="math">2&pi;&rho;</span>: <strong><span class="math"><span class="vec">K</span> = <span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> A/m</span></strong>.</div>
-        <div class="step-item"><span class="step-label">(b)</span> For <span class="math">z &gt; 0</span>, a circular Amperian loop encloses <span class="math">I<sub>enc</sub> = &minus;I</span>: <strong><span class="math"><span class="vec">H</span> = &minus;<span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub> A/m</span></strong>.</div>
-        <div class="step-item"><span class="step-label">(c)</span> For <span class="math">z &lt; 0</span>, loop encloses zero net current: <strong><span class="math"><span class="vec">H</span> = 0</span></strong>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Magnetic Field for z &gt; 0):</span>
+          <div class="step-line">Place a circular Amperian loop of radius <span class="math">&rho;</span> parallel to the xy-plane at <span class="math">z &gt;</div>
+          <div class="step-line">0</span> (normal <span class="math">+<span class="hat">a</span><sub>z</sub></span>).</div>
+          <div class="step-line">The downward filament pierces it in the <span class="math">&minus;<span class="hat">a</span><sub>z</sub></span> direction, so <span class="math">I<sub>enc</sub> = &minus;I</span>, giving <strong><span class="math"><span class="vec">H</span> = &minus;(I / 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub> A/m</span></strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Magnetic Field for z &lt; 0):</span>
+          <div class="step-line">Below the conducting sheet, there is no filament piercing the loop and all sheet current flows strictly in the plane <span class="math">z = 0</span>.</div>
+          <div class="step-line">Thus <span class="math">I<sub>enc</sub> = 0</span> and by axial symmetry <strong><span class="math"><span class="vec">H</span> = 0</span></strong> for all <span class="math">z &lt;</div>
+          <div class="step-line">0</span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 3: Final 61 Q6(a)(b) / Q12 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge loc">Also in: Final 61 Q6(a)(b) (Lesson 9)</span>
         <span class="badge p2">Drill 3 &middot; Priority 2</span>
         <span class="badge">Final 61 Q6(a)(b) &amp; Finals 58–59 (Q12) &middot; Written Derivation</span>
       </div>
       <p>A toroid has <span class="math">N</span> turns and rectangular cross-section of height <span class="math">h</span>, inner radius <span class="math">a</span>, and outer radius <span class="math">b</span>. Derive: <strong>(a)</strong> <span class="math"><span class="vec">B</span></span> inside and outside; <strong>(b)</strong> magnetic flux <span class="math">&Phi;</span> through each turn.</p>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Amperian Loop Inside the Toroid):</span>
+          <div class="step-line">By azimuthal symmetry, <span class="math"><span class="vec">B</span> = B<sub>&phi;</sub>(&rho;)<span class="hat">a</span><sub>&phi;</sub></span>.</div>
+          <div class="step-line">Take a circular path of radius <span class="math">&rho;</span> centered on the toroid axis: <span class="math">&oint;</div>
+          <div class="step-line"><span class="vec">B</span>&middot;d<span class="vec">L</span> = B<sub>&phi;</sub>(2&pi;&rho;) = &mu;<sub>0</sub>I<sub>enc</sub></span>.</div>
+          <div class="step-line">Inside the core (<span class="math">a &lt;</div>
+          <div class="step-line">&rho; &lt; b</span>), all <span class="math">N</span> turns pierce the loop, so <span class="math">I<sub>enc</sub> = NI</span> and <strong><span class="math"><span class="vec">B</span> = (&mu;<sub>0</sub>NI / 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> Circular Amperian path of radius <span class="math">&rho;</span>: <span class="math">B(2&pi;&rho;) = &mu;<sub>0</sub>I<sub>enc</sub></span>. Inside (<span class="math">a &lt; &rho; &lt; b</span>), <span class="math">I<sub>enc</sub> = NI</span> &rArr; <strong><span class="math"><span class="vec">B</span> = <span class="frac"><span class="num">&mu;<sub>0</sub>NI</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></strong>. Outside: <strong><span class="math"><span class="vec">B</span> = 0</span></strong>.</div>
-        <div class="step-item"><span class="step-label">(b)</span> Integrate over rectangular cross-section: <strong><span class="math">&Phi; = &int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&mu;<sub>0</sub>NI</span><span class="den">2&pi;&rho;</span></span> h d&rho; = <span class="frac"><span class="num">&mu;<sub>0</sub>NIh</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>) Wb</span></strong>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (a — Outside the Toroid):</span>
+          <div class="step-line">For <span class="math">&rho;</div>
+          <div class="step-line">&lt; a</span>, zero turns are enclosed.</div>
+          <div class="step-line">For <span class="math">&rho;</div>
+          <div class="step-line">&gt; b</span>, each turn enters and leaves the loop with opposite signs, so net <span class="math">I<sub>enc</sub> = 0</span>.</div>
+          <div class="step-line">In both exterior regions, <strong><span class="math"><span class="vec">B</span> = 0</span></strong> (ideal confined flux).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Magnetic Flux Through One Turn):</span>
+          <div class="step-line">Integrate <span class="math"><span class="vec">B</span></span> over the rectangular cross-section (<span class="math">a &le;</div>
+          <div class="step-line">&rho; &le; b, 0 &le; z &le;</div>
+          <div class="step-line">h</span>): <span class="math">&Phi;</div>
+          <div class="step-line">= &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> (&mu;<sub>0</sub>NI / 2&pi;&rho;) d&rho;</div>
+          <div class="step-line">dz = <strong>(&mu;<sub>0</sub>NIh / 2&pi;) ln(b/a) Wb</strong></span>.</div>
+          <div class="step-line">Note that <span class="math">B</span> varies as <svg class="math-svg" role="img" aria-label="(1)/(ρ)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρ</text></svg>, so you must integrate rather than multiply by area!</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 4: 4-Region Coax / Q13 -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 4 &middot; Priority 3</span>
         <span class="badge">Finals 59 &amp; 58 (Q13) &middot; Written Derivation</span>
       </div>
       <p>Derive <span class="math"><span class="vec">H</span></span> in all four regions of a long coaxial cable with inner solid conductor (<span class="math">&rho; &le; a</span>) carrying <span class="math">+I</span> and outer shell (<span class="math">b &le; &rho; &le; c</span>) carrying <span class="math">&minus;I</span>.</p>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Region i — Inner Conductor, &rho; &le; a):</span>
+          <div class="step-line">Assuming uniform current density <span class="math">J<sub>1</sub> = I/(&pi;a<sup>2</sup>)</span>, the enclosed current is <span class="math">I<sub>enc</sub> = I(&rho;<sup>2</sup>/a<sup>2</sup>)</span>.</div>
+          <div class="step-line">Dividing by <span class="math">2&pi;&rho;</span> gives <strong><span class="math"><span class="vec">H</span> = (I&rho;</div>
+          <div class="step-line">/ 2&pi;a<sup>2</sup>)<span class="hat">a</span><sub>&phi;</sub></span></strong> (grows linearly from 0 at the center to a peak at <span class="math">&rho;</div>
+          <div class="step-line">= a</span>).</div>
         </div>
-        <div class="step-item"><span class="step-label">(i) <span class="math">&rho; &le; a</span>:</span> <span class="math">I<sub>enc</sub> = I(&rho;<sup>2</sup>/a<sup>2</sup>)</span> &rArr; <strong><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I&rho;</span><span class="den">2&pi;a<sup>2</sup></span></span><span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
-        <div class="step-item"><span class="step-label">(ii) <span class="math">a &le; &rho; &le; b</span>:</span> <span class="math">I<sub>enc</sub> = I</span> &rArr; <strong><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
-        <div class="step-item"><span class="step-label">(iii) <span class="math">b &le; &rho; &le; c</span>:</span> <span class="math">I<sub>enc</sub> = I<span class="frac"><span class="num">c<sup>2</sup>&minus;&rho;<sup>2</sup></span><span class="den">c<sup>2</sup>&minus;b<sup>2</sup></span></span></span> &rArr; <strong><span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">I</span><span class="den">2&pi;&rho;</span></span>(<span class="frac"><span class="num">c<sup>2</sup>&minus;&rho;<sup>2</sup></span><span class="den">c<sup>2</sup>&minus;b<sup>2</sup></span></span>)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
-        <div class="step-item"><span class="step-label">(iv) <span class="math">&rho; &ge; c</span>:</span> <span class="math">I<sub>enc</sub> = 0</span> &rArr; <strong><span class="math"><span class="vec">H</span> = 0</span></strong>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Region ii — Dielectric Gap, a &le; &rho; &le; b):</span>
+          <div class="step-line">The entire inner current is enclosed (<span class="math">I<sub>enc</sub> = I</span>), so Ampere's law yields <strong><span class="math"><span class="vec">H</span> = (I / 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub></span></strong>, which decays as <svg class="math-svg" role="img" aria-label="(1)/(ρ)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρ</text></svg> across the gap.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Region iii — Outer Shell, b &le; &rho; &le; c):</span>
+          <div class="step-line">The return current density is <span class="math">J<sub>2</sub> = &minus;I / [&pi;(c<sup>2</sup> &minus;</div>
+          <div class="step-line">b<sup>2</sup>)]</span>.</div>
+          <div class="step-line">Adding the inner <span class="math">+I</span> and partial shell current gives <span class="math">I<sub>enc</sub> = I(c<sup>2</sup> &minus;</div>
+          <div class="step-line">&rho;<sup>2</sup>)/(c<sup>2</sup> &minus;</div>
+          <div class="step-line">b<sup>2</sup>)</span>, so <strong><span class="math"><span class="vec">H</span> = (I / 2&pi;&rho;)[(c<sup>2</sup> &minus;</div>
+          <div class="step-line">&rho;<sup>2</sup>)/(c<sup>2</sup> &minus;</div>
+          <div class="step-line">b<sup>2</sup>)]<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 4 (Region iv — Exterior, &rho; &ge; c &amp; Continuity Check):</span>
+          <div class="step-line">Net enclosed current is <span class="math">I + (&minus;I) = 0</span>, so <strong><span class="math"><span class="vec">H</span> = 0</span></strong> outside the cable.</div>
+          <div class="step-line">Check boundaries: <span class="math">H</span> is continuous at <span class="math">&rho;</div>
+          <div class="step-line">= a, b,</span> and <span class="math">c</span>, confirming no sheet currents!</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 5: Sheet 7 P8 / Q14 -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge p1">Drill 5 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 8 (Q14)</span>
       </div>
       <p>Given <span class="math"><span class="vec">H</span> = 20&rho;<sup>2</sup><span class="hat">a</span><sub>&phi;</sub> A/m</span>: <strong>(a)</strong> find <span class="math"><span class="vec">J</span></span>; <strong>(b)</strong> integrate <span class="math"><span class="vec">J</span></span> over <span class="math">&rho; &le; 1, z = 0</span> to get <span class="math">I</span>; <strong>(c)</strong> verify by line integral around <span class="math">&rho; = 1, z = 0</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="125.66" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="125.66" data-tol="2">
         <label>(b)/(c) Total current <span class="math">I</span> (A, i.e. <span class="math">40&pi;</span>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Find J via Cylindrical Curl):</span>
+          <div class="step-line">Because <span class="math"><span class="vec">H</span> = 20&rho;<sup>2</sup><span class="hat">a</span><sub>&phi;</sub></span> depends only on <span class="math">&rho;</span>, the only nonzero curl component is along <span class="math"><span class="hat">a</span><sub>z</sub></span>: <span class="math"><span class="vec">J</span> = &nabla;&times;<span class="vec">H</span> = (1/&rho;)&part;(&rho;H<sub>&phi;</sub>)/&part;&rho;<span class="hat">a</span><sub>z</sub> = (1/&rho;)&part;(20&rho;<sup>3</sup>)/&part;&rho;<span class="hat">a</span><sub>z</sub> = <strong>60&rho;<span class="hat">a</span><sub>z</sub> A/m<sup>2</sup></strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)</span> <span class="math"><span class="vec">J</span> = <span class="frac"><span class="num">1</span><span class="den">&rho;</span></span><span class="frac"><span class="num">&part;(20&rho;<sup>3</sup>)</span><span class="den">&part;&rho;</span></span><span class="hat">a</span><sub>z</sub> = <strong>60&rho;<span class="hat">a</span><sub>z</sub> A/m<sup>2</sup></strong></span>.</div>
-        <div class="step-item"><span class="step-label">(b) &amp; (c)</span> Surface integral: <span class="math">2&pi;(60)[&rho;<sup>3</sup>/3]<sub>0</sub><sup>1</sup> = 40&pi; = <strong>125.66 A</strong></span>. Line integral: <span class="math">&int;<sub>0</sub><sup>2&pi;</sup> 20(1)<sup>2</sup>(1) d&phi; = 40&pi; = <strong>125.66 A</strong></span> (matches Stokes!).</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Surface Integral Over Disk):</span>
+          <div class="step-line">Integrate <span class="math"><span class="vec">J</span></span> over <span class="math">0 &le;</div>
+          <div class="step-line">&rho; &le; 1, 0 &le; &phi;</div>
+          <div class="step-line">&le; 2&pi;</span> at <span class="math">z = 0</span> using <span class="math">d<span class="vec">S</span> = &rho;</div>
+          <div class="step-line">d&rho; d&phi;<span class="hat">a</span><sub>z</sub></span>: <span class="math">I = &int;<sub>0</sub><sup>2&pi;</sup>&int;<sub>0</sub><sup>1</sup> 60&rho;<sup>2</sup> d&rho;</div>
+          <div class="step-line">d&phi; = 2&pi;(60)(1/3) = 40&pi;</div>
+          <div class="step-line">= <strong>125.66 A</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Verify with Stokes's Line Integral):</span>
+          <div class="step-line">Integrate <span class="math"><span class="vec">H</span></span> around the boundary circle <span class="math">&rho;</div>
+          <div class="step-line">= 1, z = 0</span>: <span class="math">I = &oint;</div>
+          <div class="step-line"><span class="vec">H</span>&middot;d<span class="vec">L</span> = &int;<sub>0</sub><sup>2&pi;</sup> 20(1<sup>2</sup>)(1 d&phi;) = 40&pi;</div>
+          <div class="step-line">= <strong>125.66 A</strong></span> (exact match confirming Stokes's theorem!).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 6: Sheet 7 P9 / Q15 -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge p1">Drill 6 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 9 (Q15)</span>
       </div>
       <p>Given <span class="math"><span class="vec">H</span> = <span class="frac"><span class="num">x + 2y</span><span class="den">z<sup>2</sup></span></span><span class="hat">a</span><sub>y</sub> + <span class="frac"><span class="num">2</span><span class="den">z</span></span><span class="hat">a</span><sub>z</sub> A/m</span>: <strong>(a)/(b)</strong> find <span class="math">&nabla;&times;<span class="vec">H</span> = <span class="vec">J</span></span>; <strong>(c)</strong> find total current through <span class="math">z = 4, 1 &le; x &le; 2, 3 &le; y &le; 5</span> in <span class="math"><span class="hat">a</span><sub>z</sub></span> (sheet prints &ldquo;3 &le; z &le; 5&rdquo; as a typo for <span class="math">y</span>).</p>
 
-      <div class="num-check" data-num-check data-answer="0.125" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="0.125" data-tol="2">
         <label>(c) Total current <span class="math">I</span> (A):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a/b — Compute Cartesian Curl J = &nabla;&times;H):</span>
+          <div class="step-line step-eq">Here <span class="math">H<sub>x</sub> = 0</span>, <span class="math">H<sub>y</sub> = (x + 2y)/z<sup>2</sup></span>, and <svg class="math-svg" role="img" aria-label="Hz = (2)/(z)" width="63" height="38" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Hz =</text><text x="50.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2</text><line x1="39.6" y1="20" x2="61.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="50.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z</text></svg>.</div>
+          <div class="step-line">Compute each component: <span class="math">J<sub>x</sub> = &part;H<sub>z</sub>/&part;y &minus;</div>
+          <div class="step-line">&part;H<sub>y</sub>/&part;z = 0 &minus;</div>
+          <div class="step-line">[&minus;2(x+2y)/z<sup>3</sup>] = 2(x+2y)/z<sup>3</sup></span>, <span class="math">J<sub>y</sub> = 0</span>, and <span class="math">J<sub>z</sub> = &part;H<sub>y</sub>/&part;x = 1/z<sup>2</sup></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a)(b)</span> <span class="math"><span class="vec">J</span> = <span class="frac"><span class="num">2(x+2y)</span><span class="den">z<sup>3</sup></span></span><span class="hat">a</span><sub>x</sub> + <span class="frac"><span class="num">1</span><span class="den">z<sup>2</sup></span></span><span class="hat">a</span><sub>z</sub> A/m<sup>2</sup></span>.</div>
-        <div class="step-item"><span class="step-label">(c)</span> At <span class="math">z = 4</span>, <span class="math">J<sub>z</sub> = 1/16</span>: <span class="math">I = (1/16)(1)(2) = <strong>0.125 A</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (c — Evaluate J_z on Plane z = 4):</span>
+          <div class="step-line">The surface <span class="math">z = 4</span> has normal <span class="math"><span class="hat">a</span><sub>z</sub></span>, so only <svg class="math-svg" role="img" aria-label="(Jz&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Jz&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> contributes to the current.</div>
+          <div class="step-line">At <span class="math">z = 4</span>, <span class="math">J<sub>z</sub> = 1/4<sup>2</sup> = 1/16 = 0.0625 A/m<sup>2</sup></span> (uniform over the entire rectangle).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Integrate Over Rectangle):</span>
+          <div class="step-line">Multiply the constant <svg class="math-svg" role="img" aria-label="(Jz&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Jz&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> by the area <span class="math">&Delta;x&Delta;y = (2 &minus;</div>
+          <div class="step-line">1)(5 &minus; 3) = 2 m<sup>2</sup></span>: <span class="math">I = (1/16)(2) = 1/8 = <strong>0.125 A</strong></span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 7: Archive Sheet 1 P3 / Q16 -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 7 &middot; Priority 3</span>
         <span class="badge">Archive Sheet 1, Problem 3 (Q16)</span>
       </div>
       <p>Given <span class="math"><span class="vec">H</span> = yz(x<sup>2</sup>+y<sup>2</sup>)<span class="hat">a</span><sub>x</sub> &minus; y<sup>2</sup>xz<span class="hat">a</span><sub>y</sub> + 4x<sup>2</sup>y<sup>2</sup><span class="hat">a</span><sub>z</sub> A/m</span>: <strong>(a)</strong> find <span class="math"><span class="vec">J</span></span> at <span class="math">(5, 2, &minus;3)</span>; <strong>(b)</strong> total current through <span class="math">x = &minus;1, 0 &lt; y, z &lt; 2</span> in <span class="math"><span class="hat">a</span><sub>x</sub></span>; <strong>(c)</strong> show <span class="math">&nabla;&middot;<span class="vec">B</span> = 0</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="420" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="420" data-tol="2">
         <label>(a) <span class="math">J<sub>x</sub></span> (A/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="-102" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="-102" data-tol="2">
         <label>(a) <span class="math">J<sub>y</sub></span> (A/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="123" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="123" data-tol="2">
         <label>(a) <span class="math">J<sub>z</sub></span> (A/m<sup>2</sup>):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="26.67" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="26.67" data-tol="2">
         <label>(b) Total current <span class="math">I</span> (A):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a — Compute Curl J = &nabla;&times;H Symbolically):</span>
+          <div class="step-line">Compute the three components of <span class="math"><span class="vec">J</span> = &nabla;&times;<span class="vec">H</span></span>: <span class="math">J<sub>x</sub> = &part;(4x<sup>2</sup>y<sup>2</sup>)/&part;y &minus;</div>
+          <div class="step-line">&part;(&minus;y<sup>2</sup>xz)/&part;z = 8x<sup>2</sup>y + y<sup>2</sup>x</span>;</div>
+          <div class="step-line"><span class="math">J<sub>y</sub> = y(x<sup>2</sup>+y<sup>2</sup>) &minus;</div>
+          <div class="step-line">8xy<sup>2</sup></span>;</div>
+          <div class="step-line"><span class="math">J<sub>z</sub> = &minus;y<sup>2</sup>z &minus;</div>
+          <div class="step-line">z(x<sup>2</sup>+3y<sup>2</sup>) = &minus;z(x<sup>2</sup> + 4y<sup>2</sup>)</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (a — Evaluate J at (5, 2, &minus;3)):</span>
+          <div class="step-line">Substitute <span class="math">x = 5, y = 2, z = &minus;3</span>: <span class="math">J<sub>x</sub> = 8(25)(2) + 4(5) = <strong>420 A/m<sup>2</sup></strong></span>, <span class="math">J<sub>y</sub> = 2(29) &minus;</div>
+          <div class="step-line">8(5)(4) = 58 &minus; 160 = <strong>&minus;102 A/m<sup>2</sup></strong></span>, and <span class="math">J<sub>z</sub> = &minus;(&minus;3)(25 + 16) = 3(41) = <strong>123 A/m<sup>2</sup></strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b &amp; c — Total Current &amp; &nabla;&middot;B = 0):</span>
+          <div class="step-line">On <span class="math">x = &minus;1</span>, <span class="math">J<sub>x</sub> = 8y &minus;</div>
+          <div class="step-line">y<sup>2</sup></span>.</div>
+          <div class="step-line">Integrate over <span class="math">0 &lt;</div>
+          <div class="step-line">y &lt; 2, 0 &lt; z &lt;</div>
+          <div class="step-line">2</span>: <span class="math">I = 2 &int;<sub>0</sub><sup>2</sup> (8y &minus;</div>
+          <div class="step-line">y<sup>2</sup>) dy = 2[4y<sup>2</sup> &minus;</div>
+          <div class="step-line">y<sup>3</sup>/3]<sub>0</sub><sup>2</sup> = 2(16 &minus;</div>
+          <div class="step-line">8/3) = <strong>26.67 A</strong></span>.</div>
+          <div class="step-line">Also <span class="math">&nabla;&middot;<span class="vec">B</span> = &mu;<sub>0</sub>&nabla;&middot;<span class="vec">H</span> = &mu;<sub>0</sub>[2xyz &minus;</div>
+          <div class="step-line">2xyz + 0] = 0</span> identically!</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 8: Sheet 7 P10 / Q17 -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge p1">Drill 8 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 10 (Q17)</span>
       </div>
       <p>A current sheet <span class="math"><span class="vec">K</span> = 20<span class="hat">a</span><sub>z</sub> A/m</span> is at <span class="math">&rho; = 2</span> and <span class="math"><span class="vec">K</span> = &minus;10<span class="hat">a</span><sub>z</sub> A/m</span> is at <span class="math">&rho; = 4</span>. With <span class="math">V<sub>m</sub> = 0</span> and <span class="math"><span class="vec">A</span> = 0</span> at <span class="math">P(&rho;=3, &phi;=0, z=5)</span> (barrier at <span class="math">&phi; = &pi;</span>), find <span class="math">V<sub>m</sub></span> and <span class="math"><span class="vec">A</span></span> for <span class="math">2 &lt; &rho; &lt; 4</span>.</p>
 
-      <div class="num-check" data-num-check data-answer="13.33" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="13.33" data-tol="2">
         <label><span class="math">H<sub>&phi;</sub></span> at <span class="math">&rho; = 3</span> (A/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="-62.83" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="-62.83" data-tol="2">
         <label><span class="math">V<sub>m</sub></span> at <span class="math">&phi; = &pi;/2</span> (A):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
-      <div class="num-check" data-num-check data-answer="50.27" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="50.27" data-tol="2">
         <label>Coefficient <span class="math">40&mu;<sub>0</sub></span> in <span class="math">A<sub>z</sub></span> (&mu;Wb/m):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Ampere's Law for 2 &lt; &rho; &lt; 4):</span>
+          <div class="step-line">Only the inner sheet at <span class="math">&rho;</div>
+          <div class="step-line">= 2</span> is enclosed: <span class="math">I<sub>enc</sub> = K<sub>z</sub>(2&pi;&rho;) = 20(4&pi;) = 80&pi;</div>
+          <div class="step-line">A</span>. Therefore <span class="math"><span class="vec">H</span> = (80&pi;</div>
+          <div class="step-line">/ 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub> = (40/&rho;)<span class="hat">a</span><sub>&phi;</sub> A/m</span>.</div>
+          <div class="step-line">At <span class="math">&rho;</div>
+          <div class="step-line step-eq">= 3</span>, <svg class="math-svg" role="img" aria-label="Hφ = (40)/(3) = 13.33 A/m" width="160" height="38" viewBox="0 0 160 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Hφ =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">40</text><line x1="39.6" y1="20" x2="68.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3</text><text x="74.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 13.33 A/m</text></svg>.</div>
         </div>
-        <div class="step-item"><span class="step-label">1.</span> Ampere's law (<span class="math">2&lt;&rho;&lt;4</span>): <span class="math">I<sub>enc</sub> = 20(4&pi;) = 80&pi; A</span> &rArr; <span class="math"><span class="vec">H</span> = (40/&rho;)<span class="hat">a</span><sub>&phi;</sub> A/m</span>.</div>
-        <div class="step-item"><span class="step-label">(a)</span> <span class="math">&minus;(1/&rho;)&part;V<sub>m</sub>/&part;&phi; = 40/&rho;</span> &rArr; <strong><span class="math">V<sub>m</sub> = &minus;40&phi; A</span></strong> (<span class="math">&minus;&pi; &lt; &phi; &lt; &pi;</span>).</div>
-        <div class="step-item"><span class="step-label">(b)</span> <span class="math">&minus;&part;A<sub>z</sub>/&part;&rho; = 40&mu;<sub>0</sub>/&rho;</span> &rArr; <strong><span class="math"><span class="vec">A</span> = &minus;50.27 ln(&rho;/3)<span class="hat">a</span><sub>z</sub> &mu;Wb/m</span></strong>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (a — Magnetic Scalar Potential V_m):</span>
+          <div class="step-line">In a current-free region, <span class="math"><span class="vec">H</span> = &minus;&nabla;V<sub>m</sub></span> gives <span class="math">&minus;(1/&rho;)&part;V<sub>m</sub>/&part;&phi;</div>
+          <div class="step-line">= 40/&rho;</span>, so <span class="math">V<sub>m</sub> = &minus;40&phi;</div>
+          <div class="step-line">+ C</span>. Setting <span class="math">V<sub>m</sub> = 0</span> at <span class="math">&phi;</div>
+          <div class="step-line">= 0</span> gives <strong><span class="math">V<sub>m</sub> = &minus;40&phi;</div>
+          <div class="step-line">A</span></strong> (<span class="math">&minus;&pi;</div>
+          <div class="step-line">&lt; &phi; &lt; &pi;</span>), so at <span class="math">&phi;</div>
+          <div class="step-line">= &pi;/2</span>: <span class="math">V<sub>m</sub> = &minus;20&pi;</div>
+          <div class="step-line">= <strong>&minus;62.83 A</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Magnetic Vector Potential A):</span>
+          <div class="step-line">From <span class="math"><span class="vec">B</span> = &nabla;&times;<span class="vec">A</span></span>, <span class="math">&minus;&part;A<sub>z</sub>/&part;&rho;</div>
+          <div class="step-line">= 40&mu;<sub>0</sub>/&rho;</span>.</div>
+          <div class="step-line">Integrating with <span class="math">A<sub>z</sub> = 0</span> at <span class="math">&rho;</div>
+          <div class="step-line">= 3</span> yields <span class="math"><span class="vec">A</span> = &minus;40&mu;<sub>0</sub> ln(&rho;/3)<span class="hat">a</span><sub>z</sub></span>, where the coefficient is <span class="math">40(4&pi;&times;10<sup>&minus;7</sup>) = <strong>50.27 &mu;Wb/m</strong></span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 9: Final 61 Q5(a) / Q18 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge loc">Also in: Final 61 Q5(a) (Lesson 9)</span>
         <span class="badge p2">Drill 9 &middot; Priority 2</span>
         <span class="badge">Final 61 Q5(a) &amp; Finals 58–59 (Q18)</span>
       </div>
       <p>A rectangular wire loop of width <span class="math">w</span> and length <span class="math">L</span> lies coplanar at distance <span class="math">h</span> from a long straight wire carrying steady current <span class="math">I</span>. Derive <span class="math">&Phi;</span>, then evaluate for Final 61 dimensions (<span class="math">h = 1 cm, w = 10 cm, L = 100 cm, I = 10 A</span>).</p>
 
-      <div class="num-check" data-num-check data-answer="4.796" data-tol="0.02">
+      <div class="num-check" data-num-check data-answer="4.796" data-tol="2">
         <label>Magnetic flux <span class="math">&Phi;</span> at <span class="math">I = 10 A</span> (&mu;Wb):</label>
         <input type="text" placeholder="Enter value">
-        <button type="button" class="btn sm check-btn">Check</button>
-        <span class="feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Set Up Flux Integral):</span>
+          <div class="step-line">A long straight wire carrying <span class="math">I</span> creates a perpendicular field <span class="math">B(x) = &mu;<sub>0</sub>I / (2&pi;x)</span> at distance <span class="math">x</span>.</div>
+          <div class="step-line">Divide the coplanar loop into thin strips of width <span class="math">dx</span> and length <span class="math">L</span> (<span class="math">dS = L dx</span>) from <span class="math">x = h</span> to <span class="math">h + w</span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Derivation:</span> <span class="math">&Phi; = &int;<sub>h</sub><sup>h+w</sup> <span class="frac"><span class="num">&mu;<sub>0</sub>I</span><span class="den">2&pi;x</span></span> L dx = <strong><span class="frac"><span class="num">&mu;<sub>0</sub>IL</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">h + w</span><span class="den">h</span></span>) Wb</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Numerical:</span> <span class="math">&Phi; = (2&times;10<sup>&minus;7</sup>)(10)(1.0) ln(11) = <strong>4.796 &mu;Wb</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Integrate Symbolically):</span>
+          <div class="step-line">Evaluate <span class="math">&Phi;</div>
+          <div class="step-line">= &int;<sub>h</sub><sup>h+w</sup> (&mu;<sub>0</sub>I / 2&pi;x) L dx = (&mu;<sub>0</sub>IL / 2&pi;)[ln x]<sub>h</sub><sup>h+w</sup></span>, giving the classic closed-form expression <strong><span class="math">&Phi;</div>
+          <div class="step-line">= (&mu;<sub>0</sub>IL / 2&pi;) ln((h + w)/h) Wb</span></strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Substitute Final 61 Dimensions):</span>
+          <div class="step-line">Convert to meters (<span class="math">h = 0.01 m, w = 0.10 m, L = 1.0 m</span>) with <span class="math">I = 10 A</span>: <span class="math">(h + w)/h = 11</span> and <span class="math">ln(11) = 2.3979</span>.</div>
+          <div class="step-line">Thus <span class="math">&Phi;</div>
+          <div class="step-line">= (2&times;10<sup>&minus;7</sup>)(10)(1.0)(2.3979) = <strong>4.796 &mu;Wb</strong></span>.</div>
+        </div>
       </div>
     </article>
   </section>
 
-  <!-- ==================== FLASHCARDS ==================== -->
-  <section id="flashcards">
-    <h2>3. Closed-Book Formula Flashcards (Ch. 7.3–7.5)</h2>
-    <div data-flashcards>
-      <div class="fc-toolbar">
-        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
-        <div style="display:flex; gap:0.4rem;">
-          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
-          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
-        </div>
-      </div>
-      <div class="fc-grid">
-        <div class="fc-card"><div><div class="fc-front">Ampere's Circuital Law</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&oint; <span class="vec">H</span>&middot;d<span class="vec">L</span> = I<sub>enc</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Infinite Current Sheet H</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = &frac12; <span class="vec">K</span> &times; <span class="hat">a</span><sub>n</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Toroid Field B (inside)</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">B</span> = <span class="frac"><span class="num">&mu;<sub>0</sub>NI</span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&phi;</sub></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Stokes' Theorem</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">&oint; <span class="vec">H</span>&middot;d<span class="vec">L</span> = &iint; (&nabla;&times;<span class="vec">H</span>)&middot;d<span class="vec">S</span> = I</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Scalar Magnetic Potential</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">H</span> = &minus;&nabla;V<sub>m</sub></span> (only where <span class="math"><span class="vec">J</span> = 0</span>)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Vector Magnetic Potential</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math"><span class="vec">B</span> = &nabla;&times;<span class="vec">A</span></span> (&mu;Wb/m)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-      </div>
-    </div>
-  </section>
-
   <footer class="lesson-footer">
     <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Chapter 7 PDF, Sections 7.3–7.5, Q10–Q18 / A10–A18 (Sheet 7 P6–P10, Final 61 Q5a &amp; Q6a–b, Finals 58/59).</p>
-    <p><a href="0004-biot-savart.html">&larr; Lesson 4</a> &middot; <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0006-magnetic-forces-inductance-circuits.html">Lesson 6: Forces, Inductance &amp; Magnetic Circuits &rarr;</a></p>
   </footer>
 </main>
 

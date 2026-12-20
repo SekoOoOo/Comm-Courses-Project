@@ -8,33 +8,16 @@
 </head>
 <body>
 
-<nav class="topbar no-print">
-  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 2 of 7</div>
-  <div class="topbar-nav">
-    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
-    <a href="0001-capacitance-energy-multidielectrics.html">L1</a>
-    <a href="0002-coaxial-spherical-capacitors.html" class="active">L2</a>
-    <a href="0003-poisson-laplace.html">L3</a>
-    <a href="0004-biot-savart.html">L4</a>
-    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
-    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
-    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
-    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
-    <a href="0009-exam-final-61.html">Final 61</a>
-    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
-    <button type="button" onclick="window.print()">Print</button>
-  </div>
-</nav>
+<nav class="topbar no-print" data-topbar></nav>
 
 <main class="page">
   <header class="hero">
-    <p class="kicker">Chapter 6 &middot; Section 6.4 &middot; 100% Written-Exam Format (Zero MCQs)</p>
+    <p class="kicker">Chapter 6 &middot; Section 6.4</p>
     <h1>Coaxial, Spherical &amp; Wedge-Plate Capacitors</h1>
-    <p class="subtitle">Full coverage of all 7 Chapter 6.4 exam problems (Q8–Q14): partial/layered series shells, parallel azimuthal wedges, the 4-region grounded coax (Final 61 Q2A), peak field <span class="math">E<sub>max</sub></span>, and the wedge-plate proof.</p>
     <div class="meta-row">
-      <span class="badge p1">Sheet 6: P4 &amp; P5</span>
-      <span class="badge p2">Final 61: Q2(A)</span>
-      <span class="badge ok">All 7 Ch. 6.4 Problems Included</span>
+      <span class="badge p1">3 Sheet problems</span>
+      <span class="badge p2">3 Exam problems</span>
+      <span class="badge ok">1 Lecture example problem</span>
     </div>
   </header>
 
@@ -50,15 +33,21 @@
           <span class="math"><span class="frac"><span class="num">C</span><span class="den">L</span></span> = <span class="frac"><span class="num">2&pi;&epsilon;</span><span class="den">ln(b/a)</span></span></span>
         </div>
         <div class="steps-container" data-steps>
-          <div class="steps-controls">
-            <button type="button" class="btn sm step-next">Show Derivation Step</button>
-            <button type="button" class="btn sm secondary step-all">Reveal All</button>
-            <button type="button" class="btn sm secondary step-reset">Reset</button>
-          </div>
-          <div class="step-item"><span class="step-label">1.</span> Put <span class="math">&rho;<sub>L</sub> = Q/L</span> on inner cylinder (<span class="math">&rho;=a</span>) and <span class="math">&minus;&rho;<sub>L</sub></span> on outer (<span class="math">&rho;=b</span>).</div>
-          <div class="step-item"><span class="step-label">2.</span> Gauss's law gives <span class="math"><span class="vec">D</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span> and <span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span>.</div>
-          <div class="step-item"><span class="step-label">3.</span> Integrate from <span class="math">b</span> to <span class="math">a</span>: <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> E<sub>&rho;</sub> d&rho; = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
-          <div class="step-item"><span class="step-label">4.</span> <span class="math">C = Q/V<sub>ab</sub> = (&rho;<sub>L</sub>L)/V<sub>ab</sub> = <strong>2&pi;&epsilon;L / ln(b/a)</strong></span>. Peak field <span class="math">E<sub>max</sub></span> is always at <span class="math">&rho; = a</span>.</div>
+          <div class="step-item"><span class="step-label">1.</span>
+          <div class="step-line">Put <svg class="math-svg" role="img" aria-label="ρL = (Q)/(L)" width="63" height="38" viewBox="0 0 63 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ρL =</text><text x="50.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Q</text><line x1="39.6" y1="20" x2="61.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="50.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">L</text></svg> on inner cylinder (<span class="math">&rho;=a</span>) and <svg class="math-svg" role="img" aria-label="(−ρL&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ρL&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> on outer (<span class="math">&rho;=b</span>).</div>
+        </div>
+          <div class="step-item"><span class="step-label">2.</span>
+          <div class="step-line">Gauss's law gives <span class="math"><span class="vec">D</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span> and <span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub></span>.</div>
+        </div>
+          <div class="step-item"><span class="step-label">3.</span>
+          <div class="step-line">Integrate from <span class="math">b</span> to <span class="math">a</span>: <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> E<sub>&rho;</sub> d&rho;</div>
+          <div class="step-line">= <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&epsilon;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
+        </div>
+          <div class="step-item"><span class="step-label">4.</span>
+          <div class="step-line"><span class="math">C = Q/V<sub>ab</sub> = (&rho;<sub>L</sub>L)/V<sub>ab</sub> = <strong>2&pi;&epsilon;L / ln(b/a)</strong></span>.</div>
+          <div class="step-line step-eq">Peak field <svg class="math-svg" role="img" aria-label="(Emax&lt;)/(sub&gt;)" width="55" height="38" viewBox="0 0 55 38" xmlns="http://www.w3.org/2000/svg"><text x="27.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Emax&lt;</text><line x1="2.0" y1="20" x2="53.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="27.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> is always at <span class="math">&rho;</div>
+          <div class="step-line">= a</span>.</div>
+        </div>
         </div>
       </div>
 
@@ -69,22 +58,29 @@
           <span class="math">C<sub>iso</sub> = 4&pi;&epsilon;a</span>
         </div>
         <div class="steps-container" data-steps>
-          <div class="steps-controls">
-            <button type="button" class="btn sm step-next">Show Derivation Step</button>
-            <button type="button" class="btn sm secondary step-all">Reveal All</button>
-            <button type="button" class="btn sm secondary step-reset">Reset</button>
-          </div>
-          <div class="step-item"><span class="step-label">1.</span> Put <span class="math">+Q</span> on inner sphere (<span class="math">r=a</span>) and <span class="math">&minus;Q</span> on outer (<span class="math">r=b</span>).</div>
-          <div class="step-item"><span class="step-label">2.</span> Gauss's law gives <span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">Q</span><span class="den">4&pi;&epsilon;r<sup>2</sup></span></span><span class="hat">a</span><sub>r</sub></span>.</div>
-          <div class="step-item"><span class="step-label">3.</span> Integrate from <span class="math">b</span> to <span class="math">a</span>: <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> E<sub>r</sub> dr = <span class="frac"><span class="num">Q</span><span class="den">4&pi;&epsilon;</span></span>(<span class="frac"><span class="num">1</span><span class="den">a</span></span> &minus; <span class="frac"><span class="num">1</span><span class="den">b</span></span>)</span>.</div>
-          <div class="step-item"><span class="step-label">4.</span> <span class="math">C = Q/V<sub>ab</sub> = <strong>4&pi;&epsilon; / (1/a &minus; 1/b)</strong></span>. Peak field <span class="math">E<sub>max</sub> = <span class="frac"><span class="num">V</span><span class="den">a(1 &minus; a/b)</span></span></span> at <span class="math">r = a</span>.</div>
+          <div class="step-item"><span class="step-label">1.</span>
+          <div class="step-line">Put <span class="math">+Q</span> on inner sphere (<span class="math">r=a</span>) and <span class="math">&minus;Q</span> on outer (<span class="math">r=b</span>).</div>
+        </div>
+          <div class="step-item"><span class="step-label">2.</span>
+          <div class="step-line">Gauss's law gives <span class="math"><span class="vec">E</span> = <span class="frac"><span class="num">Q</span><span class="den">4&pi;&epsilon;r<sup>2</sup></span></span><span class="hat">a</span><sub>r</sub></span>.</div>
+        </div>
+          <div class="step-item"><span class="step-label">3.</span>
+          <div class="step-line">Integrate from <span class="math">b</span> to <span class="math">a</span>: <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> E<sub>r</sub> dr = <span class="frac"><span class="num">Q</span><span class="den">4&pi;&epsilon;</span></span>(<span class="frac"><span class="num">1</span><span class="den">a</span></span> &minus;</div>
+          <div class="step-line"><span class="frac"><span class="num">1</span><span class="den">b</span></span>)</span>.</div>
+        </div>
+          <div class="step-item"><span class="step-label">4.</span>
+          <div class="step-line"><span class="math">C = Q/V<sub>ab</sub> = <strong>4&pi;&epsilon;</div>
+          <div class="step-line">/ (1/a &minus; 1/b)</strong></span>.</div>
+          <div class="step-line">Peak field <span class="math">E<sub>max</sub> = <span class="frac"><span class="num">V</span><span class="den">a(1 &minus;</div>
+          <div class="step-line">a/b)</span></span></span> at <span class="math">r = a</span>.</div>
+        </div>
         </div>
       </div>
     </div>
 
     <div class="callout amber">
       <div class="callout-title">Series vs. Parallel for Curved Capacitors</div>
-      <p style="margin:0.15rem 0 0; font-size:0.94rem;">
+      <p>
         <strong>Concentric radial layers</strong> (different radii <span class="math">a &lt; c &lt; b</span>) share the same radial flux <span class="math">Q</span> &rarr; <strong>SERIES</strong> (<span class="math">1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub></span>).<br>
         <strong>Azimuthal wedges</strong> (different <span class="math">&phi;</span> ranges, e.g. <span class="math">0 &lt; &phi; &lt; &pi;/2</span> and <span class="math">&pi;/2 &lt; &phi; &lt; 2&pi;</span>) share the same <span class="math">V<sub>ab</sub></span> &rarr; <strong>PARALLEL</strong> (scale each shell by <span class="math">&Delta;&phi; / 2&pi;</span> and add).
       </p>
@@ -96,8 +92,9 @@
     <h2>2. All 7 Chapter 6.4 Written-Exam Drills (Q8–Q14)</h2>
 
     <!-- DRILL 1: Sheet 6, P4 (Q8) -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 1 (Q8) &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 4</span>
       </div>
@@ -109,39 +106,45 @@
         <label>(a) C_eq (inner diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="3.317" data-unit="cm">
         <label>(b) Inner radius c:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">cm</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="100.7" data-unit="pF">
         <label>(b) C_eq (outer diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Coaxial Shells in Series):</span>
+          <div class="step-line">Because the dielectric fills <span class="math">2 &lt;</div>
+          <div class="step-line">&rho; &lt; 3 cm</span> and air fills <span class="math">3 &lt;</div>
+          <div class="step-line">&rho; &lt; 4 cm</span>, the boundary is a constant-<span class="math">&rho;</span> cylinder perpendicular to the radial field <span class="math"><span class="vec">E</span> = E<sub>&rho;</sub><span class="hat">a</span><sub>&rho;</sub></span>.</div>
+          <div class="step-line">Thus the two layers are in <strong>series</strong>: <span class="math">C<sub>1</sub> = 2&pi;&epsilon;<sub>0</sub>(4)(1)/ln(3/2) = 548.8 pF</span> and <span class="math">C<sub>2</sub> = 2&pi;&epsilon;<sub>0</sub>(1)(1)/ln(4/3) = 193.4 pF</span>, giving <span class="math">C<sub>eq</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>) = <strong>143.0 pF</strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Part (a):</span> Inner dielectric (<span class="math">2&ndash;3 cm</span>) in series with air (<span class="math">3&ndash;4 cm</span>): <span class="math">C<sub>1</sub> = 2&pi;&epsilon;<sub>0</sub>(4)(1)/ln(3/2) = 548.8 pF</span>, <span class="math">C<sub>2</sub> = 2&pi;&epsilon;<sub>0</sub>(1)(1)/ln(4/3) = 193.4 pF</span> &rarr; <span class="math">C<sub>eq</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>) = <strong>143.0 pF</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Part (b) radius c:</span> Equate cross-sectional areas: <span class="math">&pi;(4<sup>2</sup>&minus;c<sup>2</sup>)L = &pi;(3<sup>2</sup>&minus;2<sup>2</sup>)L</span> &rarr; <span class="math">16 &minus; c<sup>2</sup> = 5</span> &rarr; <span class="math">c = &radic;11 = <strong>3.317 cm</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Part (b) C_eq:</span> Air (<span class="math">2&ndash;3.317 cm</span>): <span class="math">C<sub>1</sub> = 2&pi;&epsilon;<sub>0</sub>/ln(3.317/2) = 110.0 pF</span>; Dielectric (<span class="math">3.317&ndash;4 cm</span>): <span class="math">C<sub>2</sub> = 2&pi;&epsilon;<sub>0</sub>(4)/ln(4/3.317) = 1188 pF</span> &rarr; <span class="math">C<sub>eq</sub> = <strong>100.7 pF</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Solve for Inner Radius c by Equal Volume):</span>
+          <div class="step-line">The dielectric volume in part (a) is <span class="math">V = &pi;(3<sup>2</sup> &minus;</div>
+          <div class="step-line">2<sup>2</sup>)L = 5&pi;L</span> (cm<sup>2</sup>&middot;m).</div>
+          <div class="step-line">Moving the same volume to the outer wall (<span class="math">d = 4 cm</span>) requires <span class="math">&pi;(4<sup>2</sup> &minus;</div>
+          <div class="step-line">c<sup>2</sup>)L = 5&pi;L</span> &rarr;</div>
+          <div class="step-line"><span class="math">16 &minus;</div>
+          <div class="step-line">c<sup>2</sup> = 5</span> &rarr;</div>
+          <div class="step-line"><span class="math">c = &radic;11 = <strong>3.317 cm</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Compute New Series C_eq &amp; Compare):</span>
+          <div class="step-line">Now air occupies the high-field inner region (<span class="math">2&ndash;3.317 cm</span>): <span class="math">C<sub>1</sub> = 2&pi;&epsilon;<sub>0</sub>/ln(3.317/2) = 110.0 pF</span>, and dielectric occupies the low-field outer region (<span class="math">3.317&ndash;4 cm</span>): <span class="math">C<sub>2</sub> = 2&pi;&epsilon;<sub>0</sub>(4)/ln(4/3.317) = 1188 pF</span>.</div>
+          <div class="step-line">Combining in series gives <svg class="math-svg" role="img" aria-label="Ceq = (100.7 pF&lt;)/(strong&gt;)" width="130" height="38" viewBox="0 0 130 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Ceq =</text><text x="87.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">100.7 pF&lt;</text><line x1="47.0" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="87.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">strong&gt;</text></svg> (smaller than part (a) because placing high-&epsilon;<sub>r</sub> near the inner conductor reduces the peak electric field most effectively).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 2: Sheet 6, P5 (Q9) -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 2 (Q9) &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 5</span>
       </div>
@@ -151,31 +154,42 @@
         <label>(a) Full dielectric C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="41.72" data-unit="pF">
         <label>(b) Wedge total C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Geometry Factor &amp; Full Dielectric C):</span>
+          <div class="step-line">Convert radii to meters (<span class="math">a = 0.03 m, b = 0.06 m</span>) and compute the spherical geometry factor <span class="math">1/a &minus;</div>
+          <div class="step-line">1/b = 1/0.03 &minus; 1/0.06 = 33.333 &minus;</div>
+          <div class="step-line">16.667 = 16.667 m<sup>&minus;1</sup></span>.</div>
+          <div class="step-line">Using <span class="math">C = 4&pi;&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>/(1/a &minus;</div>
+          <div class="step-line">1/b)</span> with <span class="math">&epsilon;<sub>r</sub> = 8</span> gives <span class="math">C = 4&pi;(8.854&times;10<sup>&minus;12</sup>)(8)/16.667 = <strong>53.41 pF</strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a):</span> <span class="math">1/0.03 &minus; 1/0.06 = 16.667 m<sup>&minus;1</sup></span>. <span class="math">C = 4&pi;&epsilon;<sub>0</sub>(8)/16.667 = <strong>53.41 pF</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(b) Parallel wedges:</span> 1/4 sphere air: <span class="math">C<sub>1</sub> = &frac14; &middot; 4&pi;&epsilon;<sub>0</sub>(1)/16.667 = 1.669 pF</span>; 3/4 sphere dielectric: <span class="math">C<sub>2</sub> = &frac34; &middot; 53.41 = 40.05 pF</span> &rarr; <span class="math">C = C<sub>1</sub>+C<sub>2</sub> = <strong>41.72 pF</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Azimuthal Wedges Act in Parallel):</span>
+          <div class="step-line">The boundaries at <span class="math">&phi;</div>
+          <div class="step-line">= 0</span> and <span class="math">&phi;</div>
+          <div class="step-line">= &pi;/2</span> are parallel to the radial electric field <span class="math"><span class="vec">E</span> = E<sub>r</sub><span class="hat">a</span><sub>r</sub></span>, so both wedges share the same voltage <span class="math">V</span> and add in <strong>parallel</strong>.</div>
+          <div class="step-line">The air wedge spans <span class="math">&Delta;&phi;</div>
+          <div class="step-line step-eq">= &pi;/2</span> (fraction <svg class="math-svg" role="img" aria-label="(1)/(4)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4</text></svg> of the sphere): <span class="math">C<sub>1</sub> = &frac14;</div>
+          <div class="step-line">&middot; 4&pi;&epsilon;<sub>0</sub>(1)/16.667 = 1.669 pF</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Combine &amp; Sanity Check):</span>
+          <div class="step-line step-eq">The remaining <svg class="math-svg" role="img" aria-label="(3)/(4)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4</text></svg> of the sphere holds <span class="math">&epsilon;<sub>r</sub> = 8</span>: <span class="math">C<sub>2</sub> = &frac34;</div>
+          <div class="step-line">&middot; 53.41 = 40.05 pF</span>.</div>
+          <div class="step-line">Adding gives <span class="math">C<sub>total</sub> = C<sub>1</sub> + C<sub>2</sub> = 1.669 + 40.05 = <strong>41.72 pF</strong></span> (between the full-air value 6.68 pF and the full-dielectric value 53.41 pF, as expected).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 3: Final 61 Q2(A) (Q10) -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge loc">Also in: Final 61 Q2(A) (Lesson 9)</span>
         <span class="badge p2">Drill 3 (Q10) &middot; Priority 2</span>
         <span class="badge">Batch 61 &middot; Final 61, Question 2(A)</span>
       </div>
@@ -187,32 +201,42 @@
         <label>(b) Voltage V_ab:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">V</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="86.41" data-unit="pF/m">
         <label>(c) Capacitance C/L:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF/m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Gauss's Law in All 4 Regions):</span>
+          <div class="step-line">Draw a coaxial Gaussian cylinder of radius <span class="math">&rho;</span> and length <span class="math">L</span> (<span class="math">Q<sub>enc</sub> = D<sub>&rho;</sub> &middot;</div>
+          <div class="step-line">2&pi;&rho;L</span>). For <span class="math">&rho;</div>
+          <div class="step-line">&lt; a</span>: <span class="math"><span class="vec">E</span> = <span class="vec">D</span> = 0</span> (inside inner conductor).</div>
+          <div class="step-line">For <span class="math">a &lt;</div>
+          <div class="step-line">&rho; &lt; b</span>: <span class="math"><span class="vec">D</span> = (&rho;<sub>L</sub>/2&pi;&rho;)<span class="hat">a</span><sub>&rho;</sub> = <strong>7.958/&rho;</div>
+          <div class="step-line">nC/m<sup>2</sup></strong></span> and <span class="math"><span class="vec">E</span> = <span class="vec">D</span>/(&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>) = <strong>359.5/&rho;</div>
+          <div class="step-line">V/m</strong></span>. For <span class="math">b &lt;</div>
+          <div class="step-line">&rho; &lt; c</span> and <span class="math">&rho;</div>
+          <div class="step-line">&gt; c</span>: <span class="math"><span class="vec">E</span> = <span class="vec">D</span> = 0</span> due to induced <svg class="math-svg" role="img" aria-label="(−ρL&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ρL&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> on the grounded outer shield.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a) All 4 regions:</span> <span class="math">&rho; &lt; a</span>: <span class="math"><span class="vec">E</span>=<span class="vec">D</span>=0</span> (inside conductor). <span class="math">a &lt; &rho; &lt; b</span>: <span class="math"><span class="vec">D</span> = <span class="frac"><span class="num">&rho;<sub>L</sub></span><span class="den">2&pi;&rho;</span></span><span class="hat">a</span><sub>&rho;</sub> = <strong>7.958/&rho; nC/m<sup>2</sup></strong></span>, <span class="math"><span class="vec">E</span> = <span class="vec">D</span>/(&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>) = <strong>359.5/&rho; V/m</strong></span>. <span class="math">b &lt; &rho; &lt; c</span>: <span class="math"><span class="vec">E</span>=<span class="vec">D</span>=0</span> (induced <span class="math">&minus;&rho;<sub>L</sub></span> at <span class="math">&rho;=b</span>). <span class="math">&rho; &gt; c</span>: <span class="math"><span class="vec">E</span>=<span class="vec">D</span>=0</span> (grounded outer shield).</div>
-        <div class="step-item"><span class="step-label">(b) Voltage:</span> <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> (359.5/&rho;) d&rho; = 359.5 ln(5/1) = <strong>578.6 V</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(c) C/L:</span> <span class="math">C/L = &rho;<sub>L</sub>/V<sub>ab</sub> = 2&pi;&epsilon;<sub>0</sub>(2.5)/ln(5) = <strong>86.41 pF/m</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Potential Difference V_ab):</span>
+          <div class="step-line">Integrate <span class="math"><span class="vec">E</span></span> from the outer conductor (<span class="math">&rho;</div>
+          <div class="step-line">= b = 5 mm</span>) to the inner conductor (<span class="math">&rho;</div>
+          <div class="step-line">= a = 1 mm</span>): <span class="math">V<sub>ab</sub> = &minus;&int;<sub>b</sub><sup>a</sup> (359.5/&rho;) d&rho;</div>
+          <div class="step-line">= 359.5 ln(b/a) = 359.5 ln(5/1) = 359.5(1.6094) = <strong>578.6 V</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Capacitance per Unit Length):</span>
+          <div class="step-line">Divide charge per unit length by voltage: <span class="math">C/L = &rho;<sub>L</sub> / V<sub>ab</sub> = (50 &times;</div>
+          <div class="step-line">10<sup>&minus;9</sup>) / 578.6 = <strong>86.41 pF/m</strong></span>.</div>
+          <div class="step-line">Double-check with the closed-form formula: <span class="math">2&pi;&epsilon;<sub>0</sub>(2.5)/ln(5) = 86.41 pF/m</span> (exact match!).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 4: Finals 59 & 58 Q3 (Q11) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 4 (Q11) &middot; Archive</span>
         <span class="badge">Finals 59 &amp; 58, Q3</span>
       </div>
@@ -221,22 +245,34 @@
         <label>Total capacitance C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Identify Parallel Geometry &amp; Factor):</span>
+          <div class="step-line">Convert radii to meters (<span class="math">a = 0.04 m, b = 0.09 m</span>).</div>
+          <div class="step-line">Because the interface at <span class="math">&phi;</div>
+          <div class="step-line">= &pi;/2</span> is parallel to the radial electric field, the two spherical wedges share the same voltage <span class="math">V</span> and act in <strong>parallel</strong>.</div>
+          <div class="step-line">Compute <span class="math">1/a &minus;</div>
+          <div class="step-line">1/b = 1/0.04 &minus; 1/0.09 = 25 &minus;</div>
+          <div class="step-line">11.111 = 13.889 m<sup>&minus;1</sup></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Solution:</span> <span class="math">1/0.04 &minus; 1/0.09 = 13.889 m<sup>&minus;1</sup></span>. Parallel wedges: <span class="math">C<sub>1</sub> = &frac14; &middot; 4&pi;&epsilon;<sub>0</sub>(2)/13.889 = 4.005 pF</span>, <span class="math">C<sub>2</sub> = &frac34; &middot; 4&pi;&epsilon;<sub>0</sub>(5)/13.889 = 30.04 pF</span> &rarr; <span class="math">C = <strong>34.05 pF</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Compute Each Wedge Capacitance):</span>
+          <div class="step-line">Region 1 covers <span class="math">&Delta;&phi;</div>
+          <div class="step-line step-eq">= &pi;/2</span> (<svg class="math-svg" role="img" aria-label="(1)/(4)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4</text></svg> of the sphere) with <span class="math">&epsilon;<sub>r1</sub> = 2</span>: <span class="math">C<sub>1</sub> = &frac14;</div>
+          <div class="step-line">&middot; 4&pi;&epsilon;<sub>0</sub>(2)/13.889 = 4.005 pF</span>.</div>
+          <div class="step-line">Region 2 covers <span class="math">&Delta;&phi;</div>
+          <div class="step-line step-eq">= 3&pi;/2</span> (<svg class="math-svg" role="img" aria-label="(3)/(4)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4</text></svg> of the sphere) with <span class="math">&epsilon;<sub>r2</sub> = 5</span>: <span class="math">C<sub>2</sub> = &frac34;</div>
+          <div class="step-line">&middot; 4&pi;&epsilon;<sub>0</sub>(5)/13.889 = 30.04 pF</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Sum in Parallel):</span>
+          <div class="step-line">Add the two parallel branches directly: <span class="math">C = C<sub>1</sub> + C<sub>2</sub> = 4.005 + 30.04 = <strong>34.05 pF</strong></span>.</div>
+          <div class="step-line">Sanity check: effective permittivity is <span class="math">&frac14;(2) + &frac34;(5) = 4.25</span>, which gives <span class="math">4&pi;&epsilon;<sub>0</sub>(4.25)/13.889 = 34.05 pF</span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 5: Final 59 Re & 58 Credit Q2(b) (Q12) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 5 (Q12) &middot; Archive</span>
         <span class="badge">Final 59 Re &amp; 58 Credit, Q2(b)</span>
       </div>
@@ -245,22 +281,28 @@
         <label>Series equivalent C_eq:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Identify Series Geometry):</span>
+          <div class="step-line">The boundary at <span class="math">r = 7 cm</span> is a concentric sphere perpendicular to the radial field <span class="math"><span class="vec">E</span> = E<sub>r</sub><span class="hat">a</span><sub>r</sub></span>.</div>
+          <div class="step-line">Both shells carry the same total charge <span class="math">Q</span> (and flux <svg class="math-svg" role="img" aria-label="(Dr&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Dr&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> is continuous), so they act in <strong>series</strong>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Solution:</span> Concentric shells = <strong>series</strong>: <span class="math">C<sub>1</sub> = 4&pi;&epsilon;<sub>0</sub>(2)/(1/0.04 &minus; 1/0.07) = 20.77 pF</span>, <span class="math">C<sub>2</sub> = 4&pi;&epsilon;<sub>0</sub>(5)/(1/0.07 &minus; 1/0.09) = 175.2 pF</span> &rarr; <span class="math">C<sub>eq</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>) = <strong>18.57 pF</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Compute Each Shell Capacitance):</span>
+          <div class="step-line">Inner shell (<span class="math">4&ndash;7 cm, &epsilon;<sub>r1</sub> = 2</span>): <span class="math">C<sub>1</sub> = 4&pi;&epsilon;<sub>0</sub>(2)/(1/0.04 &minus;</div>
+          <div class="step-line">1/0.07) = 2.225&times;10<sup>&minus;10</sup>/10.714 = 20.77 pF</span>.</div>
+          <div class="step-line">Outer shell (<span class="math">7&ndash;9 cm, &epsilon;<sub>r2</sub> = 5</span>): <span class="math">C<sub>2</sub> = 4&pi;&epsilon;<sub>0</sub>(5)/(1/0.07 &minus;</div>
+          <div class="step-line">1/0.09) = 5.563&times;10<sup>&minus;10</sup>/3.175 = 175.2 pF</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Combine in Series &amp; Contrast with Q11):</span>
+          <div class="step-line">Use <span class="math">C<sub>eq</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub> + C<sub>2</sub>) = (20.77)(175.2)/(196.0) = <strong>18.57 pF</strong></span>.</div>
+          <div class="step-line">Notice how concentric layers give a <em>much smaller</em> capacitance than the same radii arranged as azimuthal wedges in Drill 4 (34.05 pF).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 6: Archive Sheet P6 & P7 (Q13) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 6 (Q13) &middot; Archive</span>
         <span class="badge">Sheet P6 &amp; P7</span>
       </div>
@@ -270,80 +312,78 @@
         <label>(A) C per km:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF/km</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="92.72" data-unit="pF">
         <label>(B-i) Capacitance C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="416.7" data-unit="kV/m">
         <label>(B-ii) Peak field E_max:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">kV/m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (A — Coaxial Cable C per km):</span>
+          <div class="step-line">Convert diameters to radii: <span class="math">a = 2.5 mm</span> and <span class="math">b = 7.5 mm</span>, so <span class="math">b/a = 3</span>.</div>
+          <div class="step-line">For air (<span class="math">&epsilon;<sub>r</sub> = 1</span>): <span class="math">C/L = 2&pi;&epsilon;<sub>0</sub>/ln(3) = (5.563 &times;</div>
+          <div class="step-line">10<sup>&minus;11</sup>)/1.0986 = 50.64 pF/m</span>.</div>
+          <div class="step-line">Multiply by <span class="math">1000 m/km</span> to get <span class="math"><strong>50.64 nF/km</strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(A):</span> <span class="math">b/a = 7.5 mm / 2.5 mm = 3</span>. <span class="math">C/L = 2&pi;&epsilon;<sub>0</sub>/ln(3) = 50.64 pF/m = <strong>50.64 nF/km</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(B):</span> <span class="math">C = 4&pi;&epsilon;<sub>0</sub>(5)/(1/0.10 &minus; 1/0.25) = <strong>92.72 pF</strong></span>. Peak field at <span class="math">r = a</span>: <span class="math">E<sub>max</sub> = V / [a(1&minus;a/b)] = 25000 / [0.10(0.6)] = <strong>416.7 kV/m</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (B-i — Spherical Capacitance):</span>
+          <div class="step-line">With <span class="math">a = 0.10 m, b = 0.25 m, &epsilon;<sub>r</sub> = 5</span>, compute <span class="math">1/a &minus;</div>
+          <div class="step-line">1/b = 10 &minus; 4 = 6 m<sup>&minus;1</sup></span>.</div>
+          <div class="step-line">Then <span class="math">C = 4&pi;&epsilon;<sub>0</sub>(5)/6 = (5.563 &times;</div>
+          <div class="step-line">10<sup>&minus;10</sup>)/6 = <strong>92.72 pF</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (B-ii — Maximum Electric Field):</span>
+          <div class="step-line">In a spherical capacitor, <span class="math">E(r) &propto;</div>
+          <div class="step-line">1/r<sup>2</sup></span>, so the peak field always occurs at the inner sphere (<span class="math">r = a</span>): <span class="math">E<sub>max</sub> = V / [a(1 &minus;</div>
+          <div class="step-line">a/b)] = 25000 / [0.10(1 &minus;</div>
+          <div class="step-line">0.4)] = 25000 / 0.06 = <strong>416.7 kV/m</strong></span>.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 7: Radial Wedge-Plate Proof (Q14) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Derivation Drill 7 (Q14)</span>
         <span class="badge">Closed-Book Written Proof</span>
       </div>
       <p><strong>Exam Prompt:</strong> Two flat conducting plates of height <span class="math">h</span> lie along radial planes separated by angle <span class="math">&alpha;</span>, extending radially from <span class="math">r = a</span> to <span class="math">r = b</span> in dielectric <span class="math">&epsilon;</span>. Prove <span class="math">C = (<span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span>) ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</p>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Field Direction from Symmetry):</span>
+          <div class="step-line">Place the two conducting plates at <span class="math">&phi;</div>
+          <div class="step-line">= 0</span> and <span class="math">&phi;</div>
+          <div class="step-line">= &alpha;</span> in cylindrical coordinates (ignoring fringing).</div>
+          <div class="step-line">By symmetry, the electric field is purely azimuthal: <span class="math"><span class="vec">E</span> = E<sub>&phi;</sub>(r)<span class="hat">a</span><sub>&phi;</sub></span>, and a circular arc path has differential <span class="math">d<span class="vec">L</span> = r d&phi;<span class="hat">a</span><sub>&phi;</sub></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">1. Field direction:</span> By symmetry between <span class="math">&phi;=0</span> and <span class="math">&phi;=&alpha;</span>, <span class="math"><span class="vec">E</span> = E<sub>&phi;</sub><span class="hat">a</span><sub>&phi;</sub></span> with <span class="math">d<span class="vec">L</span> = r d&phi;<span class="hat">a</span><sub>&phi;</sub></span>.</div>
-        <div class="step-item"><span class="step-label">2. Relate E to V:</span> <span class="math">V = &int;<sub>0</sub><sup>&alpha;</sup> E<sub>&phi;</sub> r d&phi; = E<sub>&phi;</sub>r&alpha;</span> &rarr; <span class="math">E<sub>&phi;</sub> = <span class="frac"><span class="num">V</span><span class="den">r&alpha;</span></span></span>.</div>
-        <div class="step-item"><span class="step-label">3. Total charge Q:</span> <span class="math">D<sub>&phi;</sub> = &epsilon;V/(r&alpha;)</span>; integrate over <span class="math">a&le;r&le;b, 0&le;z&le;h</span>: <span class="math">Q = &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&epsilon;V</span><span class="den">r&alpha;</span></span> dr dz = <span class="frac"><span class="num">&epsilon;Vh</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
-        <div class="step-item"><span class="step-label">4. Capacitance:</span> <span class="math">C = Q/V = <strong><span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Relate E_&phi; to Voltage V):</span>
+          <div class="step-line">Integrate along a constant-<span class="math">r</span> arc between the two plates: <span class="math">V = &int;<sub>0</sub><sup>&alpha;</sup> E<sub>&phi;</sub> r d&phi;</div>
+          <div class="step-line">= E<sub>&phi;</sub> r &alpha;</span>.</div>
+          <div class="step-line">Solving for the field yields <span class="math">E<sub>&phi;</sub> = <span class="frac"><span class="num">V</span><span class="den">r&alpha;</span></span></span>, which decays as <svg class="math-svg" role="img" aria-label="(1)/(r)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">r</text></svg> (strongest near the inner edge <span class="math">r = a</span>).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Find Surface Charge Density &amp; Total Q):</span>
+          <div class="step-line">On the plate at <span class="math">&phi;</div>
+          <div class="step-line">= 0</span>, <span class="math">&rho;<sub>s</sub> = D<sub>&phi;</sub> = &epsilon;E<sub>&phi;</sub> = &epsilon;V/(r&alpha;)</span>.</div>
+          <div class="step-line">Integrate over the rectangular plate area (<span class="math">a &le;</div>
+          <div class="step-line">r &le; b, 0 &le; z &le;</div>
+          <div class="step-line">h</span>): <span class="math">Q = &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&epsilon;V</span><span class="den">r&alpha;</span></span> dr dz = <span class="frac"><span class="num">&epsilon;Vh</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 4 (Divide Q/V &amp; Check Limiting Case):</span>
+          <div class="step-line">Dividing out <span class="math">V</span> gives the closed-form result <span class="math">C = Q/V = <strong><span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</strong></span>.</div>
+          <div class="step-line">Note that as <span class="math">&alpha;</span> gets very small and <span class="math">b &minus;</div>
+          <div class="step-line">a = w</span> is small, <span class="math">ln(b/a) &approx;</div>
+          <div class="step-line">w/a</span> and <span class="math">C &approx;</div>
+          <div class="step-line">&epsilon;(wh)/(a&alpha;) = &epsilon;A/d</span>, recovering the parallel-plate formula!</div>
+        </div>
       </div>
     </article>
   </section>
 
-  <!-- ==================== FLASHCARDS ==================== -->
-  <section id="flashcards">
-    <h2>3. Closed-Book Formula Flashcards (Ch. 6.4)</h2>
-    <div data-flashcards>
-      <div class="fc-toolbar">
-        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
-        <div style="display:flex; gap:0.4rem;">
-          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
-          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
-        </div>
-      </div>
-      <div class="fc-grid">
-        <div class="fc-card"><div><div class="fc-front">Coaxial Capacitor C</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">2&pi;&epsilon;L</span><span class="den">ln(b/a)</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Spherical Capacitor C</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">4&pi;&epsilon;</span><span class="den">1/a &minus; 1/b</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Isolated Sphere C</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">C = 4&pi;&epsilon;a</span> (<span class="math">b &rarr; &infin;</span>)</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Peak Field E_max (Spherical)</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back">At <strong>r = a</strong>: <span class="math">E<sub>max</sub> = <span class="frac"><span class="num">V</span><span class="den">a(1 &minus; a/b)</span></span></span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Concentric vs. Azimuthal Wedges</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back">Concentric radii = <strong>Series</strong> (same Q).<br>Azimuthal &phi; wedges = <strong>Parallel</strong> (scale by &Delta;&phi;/2&pi;).</div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-        <div class="fc-card"><div><div class="fc-front">Radial Wedge-Plate C</div><div class="fc-hint">Click to reveal</div></div><div class="fc-back"><span class="math">C = <span class="frac"><span class="num">&epsilon;h</span><span class="den">&alpha;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span></div><div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div></div>
-      </div>
-    </div>
-  </section>
-
   <footer class="lesson-footer">
     <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Chapter 6 PDF, Section 6.4, Q8–Q14 / A8–A14 (Sheet 6 P4–P5, Final 61 Q2A, Finals 58/59).</p>
-    <p><a href="0001-capacitance-energy-multidielectrics.html">&larr; Lesson 1</a> &middot; <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0003-poisson-laplace.html">Lesson 3: Poisson's &amp; Laplace's Equations &rarr;</a></p>
   </footer>
 </main>
 

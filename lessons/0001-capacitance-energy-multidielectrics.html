@@ -8,40 +8,22 @@
 </head>
 <body>
 
-<nav class="topbar no-print">
-  <div class="topbar-brand">EM Exam Sprint &middot; Lesson 1 of 7</div>
-  <div class="topbar-nav">
-    <a href="../reference/master-cheat-sheet.html">Cheat Sheet</a>
-    <a href="0001-capacitance-energy-multidielectrics.html" class="active">L1</a>
-    <a href="0002-coaxial-spherical-capacitors.html">L2</a>
-    <a href="0003-poisson-laplace.html">L3</a>
-    <a href="0004-biot-savart.html">L4</a>
-    <a href="0005-ampere-curl-flux-potentials.html">L5</a>
-    <a href="0006-magnetic-forces-inductance-circuits.html">L6</a>
-    <a href="0007-faraday-motional-emf-maxwell.html">L7</a>
-    <a href="0008-ch2-5-rapid-refresher.html">Ch. 2–5</a>
-    <a href="0009-exam-final-61.html">Final 61</a>
-    <a href="0010-exam-mid-62-61.html">Mids 62/61</a>
-    <button type="button" onclick="window.print()">Print</button>
-  </div>
-</nav>
+<nav class="topbar no-print" data-topbar></nav>
 
 <main class="page">
   <header class="hero">
     <p class="kicker">Chapter 6 &middot; Sections 6.1 – 6.3 &middot; Priority 1 &amp; 2 Drills</p>
     <h1>Capacitance, Stored Energy &amp; Multi-Dielectrics</h1>
-    <p class="subtitle">Connect your Chapter 3–5 boundary conditions to parallel-plate capacitance, battery scaling rules, and series/parallel dielectric slabs — all through interactive exam drills.</p>
     <div class="meta-row">
-      <span class="badge p1">Sheet 6: P1, P2, P3, P6</span>
-      <span class="badge p2">Final 61: Q1(B)</span>
-      <span class="badge ok">Est. Time: 45–60 min</span>
+      <span class="badge p1">5 Sheet problems</span>
+      <span class="badge p2">1 Exam problem</span>
     </div>
   </header>
 
   <div class="callout">
     <div class="callout-title">Bridge from Chapters 3–5 (What You Already Know)</div>
-    <p style="margin:0.2rem 0 0;">Nothing in Ch. 6.1–6.3 is brand-new math. You are just combining four tools you already have:</p>
-    <ul style="margin:0.35rem 0 0; padding-left:1.2rem; font-size:0.93rem;">
+    <p>Nothing in Ch. 6.1–6.3 is brand-new math. You are just combining four tools you already have:</p>
+    <ul>
       <li><strong>Ch. 3 (Gauss):</strong> <span class="math">Q = &oint;<sub>S</sub> &epsilon;<span class="vec">E</span> &middot; d<span class="vec">S</span></span> and for a conductor <span class="math">D<sub>N</sub> = &rho;<sub>s</sub></span>.</li>
       <li><strong>Ch. 4 (Potential &amp; Energy):</strong> <span class="math">V<sub>0</sub> = &minus;&int;<sub>&minus;</sub><sup>+</sup> <span class="vec">E</span> &middot; d<span class="vec">L</span></span> and <span class="math">W<sub>E</sub> = &frac12;&int;&epsilon;E<sup>2</sup>dv</span>.</li>
       <li><strong>Ch. 5 (Boundaries):</strong> <span class="math">E<sub>t1</sub> = E<sub>t2</sub></span> (gives <em>parallel</em> capacitors), <span class="math">D<sub>N1</sub> = D<sub>N2</sub></span> (gives <em>series</em> capacitors), and inside any metal <span class="math"><span class="vec">E</span> = 0</span>.</li>
@@ -55,7 +37,7 @@
     <div class="grid-2">
       <div class="card">
         <h3>The 4-Step Capacitance Recipe</h3>
-        <ol style="margin:0.3rem 0 0; padding-left:1.2rem; font-size:0.94rem;">
+        <ol>
           <li>Put <span class="math">+Q</span> on one conductor and <span class="math">&minus;Q</span> on the other.</li>
           <li>Find <span class="math"><span class="vec">D</span></span> and <span class="math"><span class="vec">E</span> = <span class="vec">D</span>/&epsilon;</span> using Gauss's law.</li>
           <li>Integrate from negative (&minus;) to positive (+): <span class="math">V<sub>0</sub> = &minus;&int;<sub>&minus;</sub><sup>+</sup> <span class="vec">E</span> &middot; d<span class="vec">L</span></span>.</li>
@@ -101,7 +83,7 @@
 
     <div class="callout amber">
       <div class="callout-title">The Golden Battery Rule</div>
-      <p style="margin:0.15rem 0 0; font-size:0.94rem;">
+      <p>
         <strong>Battery CONNECTED</strong> &rarr; <span class="math">V<sub>0</sub></span> is clamped constant. Pick <span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup></span> (scales with <span class="math">C</span>).<br>
         <strong>Battery DISCONNECTED</strong> &rarr; <span class="math">Q</span> is trapped constant. Pick <span class="math">W<sub>E</sub> = Q<sup>2</sup>/(2C)</span> (scales as <span class="math">1/C</span>).
       </p>
@@ -109,7 +91,7 @@
 
     <!-- Interactive Battery & Dielectric Simulator -->
     <div class="sim-box" id="battery-sim">
-      <h3 style="margin-top:0; color:var(--navy);">Interactive Simulator: Battery &amp; Dielectric Scaling</h3>
+      <h3>Interactive Simulator: Battery &amp; Dielectric Scaling</h3>
       <div class="sim-controls">
         <div class="sim-toggle" role="group" aria-label="Battery state">
           <button type="button" id="sim-conn" class="is-selected">Battery Connected (V&#8320; fixed)</button>
@@ -123,7 +105,7 @@
         </select>
       </div>
       <div class="sim-tiles" id="sim-tiles"></div>
-      <p id="sim-note" style="margin:0.5rem 0 0; font-size:0.9rem; color:var(--ink-muted);"></p>
+      <p id="sim-note"></p>
     </div>
   </section>
 
@@ -173,8 +155,9 @@
     <p class="subtitle">Type your answer to check it automatically (within &plusmn;2%), then click <strong>Show Next Step</strong> to verify your derivation.</p>
 
     <!-- DRILL 1: Sheet 6, P1 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 1 &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 1</span>
       </div>
@@ -184,103 +167,110 @@
         <label>(a) Capacitance C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="2000" data-unit="V/m">
         <label>(b) Field E (with diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">V/m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="212.5" data-unit="nC/m²">
         <label>(b) Flux density D:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nC/m<sup>2</sup></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="21.25" data-unit="pC">
         <label>(b) Charge Q (with diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pC</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="63.75" data-unit="pJ">
         <label>(b) Energy W_E (with diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pJ</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="1.771" data-unit="pC">
         <label>(c) Charge Q (no diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pC</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="5.312" data-unit="pJ">
         <label>(c) Energy W_E (no diel.):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pJ</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Convert to SI &amp; Identify Regime):</span>
+          <div class="step-line">Convert plate area and separation to meters: <span class="math">S = 100 mm<sup>2</sup> = 100 &times;</div>
+          <div class="step-line">10<sup>&minus;6</sup> = 10<sup>&minus;4</sup> m<sup>2</sup></span>, <span class="math">d = 3 mm = 3 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup> m</span>, and <span class="math">&epsilon;<sub>0</sub> = 8.854 &times;</div>
+          <div class="step-line">10<sup>&minus;12</sup> F/m</span>.</div>
+          <div class="step-line">Because the 6 V battery stays connected while the slab is withdrawn, voltage <svg class="math-svg" role="img" aria-label="(V0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">V0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> is clamped constant.</div>
         </div>
-        <div class="step-item"><span class="step-label">Step 1 (Units):</span> <span class="math">S = 100 mm<sup>2</sup> = 10<sup>&minus;4</sup> m<sup>2</sup></span>, <span class="math">d = 3 &times; 10<sup>&minus;3</sup> m</span>.</div>
-        <div class="step-item"><span class="step-label">Step 2 (a):</span> <span class="math">C = (8.854&times;10<sup>&minus;12</sup>)(12)(10<sup>&minus;4</sup>) / (3&times;10<sup>&minus;3</sup>) = <strong>3.542 pF</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Step 3 (b):</span> <span class="math">E = V<sub>0</sub>/d = 6 / 0.003 = <strong>2000 V/m</strong></span>; <span class="math">D = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>E = <strong>212.5 nC/m<sup>2</sup></strong></span>; <span class="math">Q = CV<sub>0</sub> = <strong>21.25 pC</strong></span>; <span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup> = <strong>63.75 pJ</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Step 4 (c):</span> Battery stays connected &rarr; <span class="math">V<sub>0</sub> = 6 V</span> and <span class="math">E = 2000 V/m</span> stay fixed, while <span class="math">C, D, Q, W<sub>E</sub></span> divide by 12: <span class="math">D = 17.71 nC/m<sup>2</sup></span>, <span class="math">Q = <strong>1.771 pC</strong></span>, <span class="math">W<sub>E</sub> = <strong>5.312 pJ</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Step 5 (d — Memorize!):</span> Missing charge (<strong>19.48 pC</strong>) flowed <em>back into the battery</em> (recharging it against its EMF). Missing energy (<strong>58.44 pJ</strong>) returned to the battery as electrical work, together with the mechanical work done pulling the dielectric out against the attractive fringing field.</div>
+        <div class="step-item"><span class="step-label">Step 2 (a — Initial Capacitance):</span>
+          <div class="step-line">Use the parallel-plate formula <span class="math">C = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>S / d</span> with <span class="math">&epsilon;<sub>r</sub> = 12</span>: <span class="math">C = (8.854 &times;</div>
+          <div class="step-line">10<sup>&minus;12</sup>)(12)(10<sup>&minus;4</sup>) / (3 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup>) = 1.0625 &times;</div>
+          <div class="step-line">10<sup>&minus;14</sup> / (3 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup>) = <strong>3.542 pF</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Field, Flux, Charge &amp; Energy with Dielectric):</span>
+          <div class="step-line">First find the uniform electric field <span class="math">E = V<sub>0</sub>/d = 6 / 0.003 = <strong>2000 V/m</strong></span>.</div>
+          <div class="step-line">Then <span class="math">D = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>E = (8.854 &times;</div>
+          <div class="step-line">10<sup>&minus;12</sup>)(12)(2000) = <strong>212.5 nC/m<sup>2</sup></strong></span>, <span class="math">Q = CV<sub>0</sub> = (3.542 pF)(6 V) = <strong>21.25 pC</strong></span>, and <span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup> = &frac12;(3.542 pF)(36) = <strong>63.75 pJ</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 4 (c — After Removing Dielectric, Battery Connected):</span>
+          <div class="step-line">With <svg class="math-svg" role="img" aria-label="(εr&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">εr&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> dropping from 12 to 1 while <span class="math">V<sub>0</sub> = 6 V</span> stays fixed, <span class="math">E = V<sub>0</sub>/d = 2000 V/m</span> is unchanged, whereas <svg class="math-svg" role="img" aria-label="(C, D, Q, WE&lt;)/(sub&gt;)" width="107" height="38" viewBox="0 0 107 38" xmlns="http://www.w3.org/2000/svg"><text x="53.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">C, D, Q, WE&lt;</text><line x1="2.0" y1="20" x2="104.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="53.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> all divide by 12: <span class="math">C = 0.2951 pF</span>, <span class="math">D = 17.71 nC/m<sup>2</sup></span>, <svg class="math-svg" role="img" aria-label="Q = (21.25)/(12) = 1.771 pC" width="168" height="38" viewBox="0 0 168 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Q =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">21.25</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">12</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 1.771 pC</text></svg>, <svg class="math-svg" role="img" aria-label="WE = (63.75)/(12) = 5.312 pJ" width="175" height="38" viewBox="0 0 175 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">WE =</text><text x="65.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">63.75</text><line x1="39.6" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="65.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">12</text><text x="96.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.312 pJ</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 5 (d — Physical Check &amp; Where Charge/Energy Went):</span>
+          <div class="step-line">The missing charge (<span class="math">21.25 &minus;</div>
+          <div class="step-line">1.771 = <strong>19.48 pC</strong></span>) flowed <em>back into the battery</em> (recharging it against its EMF).</div>
+          <div class="step-line">The missing stored energy (<span class="math">63.75 &minus;</div>
+          <div class="step-line">5.312 = <strong>58.44 pJ</strong></span>) returned to the battery as electrical work, together with the mechanical work done pulling the dielectric out against the attractive fringing field.</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 2: Sheet 6, P2 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 2 &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 2</span>
       </div>
       <p>An air-filled parallel-plate capacitor (<span class="math">d, A</span>) stays <strong>connected</strong> to a battery at <span class="math">V<sub>0</sub></span> while the plates are moved apart to <span class="math">10d</span>. What factor multiplies each of the 7 quantities?</p>
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Identify the Clamped Variable):</span>
+          <div class="step-line">Because the capacitor remains <strong>connected</strong> to the battery during the plate separation (<span class="math">d &rarr;</div>
+          <div class="step-line step-eq">10d</span>), the voltage <svg class="math-svg" role="img" aria-label="(V0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">V0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> is forced to stay constant (factor = <strong>1</strong>).</div>
+          <div class="step-line">Meanwhile, geometry alone fixes capacitance: <span class="math">C = &epsilon;<sub>0</sub>A/d</span> scales by <strong>1/10</strong>.</div>
         </div>
-        <div class="step-item">
-          <span class="step-label">Connected (Exam Answer):</span>
+        <div class="step-item"><span class="step-label">Step 2 (Derive All 7 Scaling Factors — Connected):</span>
+          <div class="step-line">Using the clamped <svg class="math-svg" role="img" aria-label="(V0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">V0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, <span class="math">E = V<sub>0</sub>/d</span> drops by <strong>1/10</strong>, so <svg class="math-svg" role="img" aria-label="D = (ε0&lt;)/(sub&gt;E)" width="86" height="38" viewBox="0 0 86 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">D =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ε0&lt;</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;E</text></svg>, <span class="math">&rho;<sub>s</sub> = D</span>, and <svg class="math-svg" role="img" aria-label="Q = (CV0&lt;)/(sub&gt;)" width="78" height="38" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Q =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">CV0&lt;</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> all drop by <strong>1/10</strong>.</div>
+          <div class="step-line">Finally, <span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup></span> also scales by <strong>1/10</strong>.
           <div class="table-scroll">
             <table>
-              <thead><tr><th><span class="math">V<sub>0</sub></span></th><th><span class="math">C = &epsilon;<sub>0</sub>A/d</span></th><th><span class="math">E = V<sub>0</sub>/d</span></th><th><span class="math">D = &epsilon;<sub>0</sub>E</span></th><th><span class="math">Q = CV<sub>0</sub></span></th><th><span class="math">&rho;<sub>s</sub> = D</span></th><th><span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup></span></th></tr></thead>
+              <thead><tr><th><svg class="math-svg" role="img" aria-label="(V0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">V0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg></th><th><span class="math">C = &epsilon;<sub>0</sub>A/d</span></th><th><span class="math">E = V<sub>0</sub>/d</span></th><th><svg class="math-svg" role="img" aria-label="D = (ε0&lt;)/(sub&gt;E)" width="86" height="38" viewBox="0 0 86 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">D =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ε0&lt;</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;E</text></svg></th><th><svg class="math-svg" role="img" aria-label="Q = (CV0&lt;)/(sub&gt;)" width="78" height="38" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Q =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">CV0&lt;</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg></th><th><span class="math">&rho;<sub>s</sub> = D</span></th><th><span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup></span></th></tr></thead>
               <tbody><tr><td><strong>1</strong></td><td><strong>1/10</strong></td><td><strong>1/10</strong></td><td><strong>1/10</strong></td><td><strong>1/10</strong></td><td><strong>1/10</strong></td><td><strong>1/10</strong></td></tr></tbody>
-            </table>
-          </div>
+            </table></div>
         </div>
-        <div class="step-item">
-          <span class="step-label">Contrast — What if Battery Was Disconnected?</span>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Contrast — If Disconnected Instead):</span>
+          <div class="step-line">If the battery were disconnected first, charge <span class="math">Q</span> would be trapped (factor = <strong>1</strong>), keeping <span class="math">&rho;<sub>s</sub> = Q/A</span>, <span class="math">D</span>, and <span class="math">E</span> constant while <span class="math">V<sub>0</sub> = Q/C</span> and <span class="math">W<sub>E</sub> = Q<sup>2</sup>/(2C)</span> jump by <strong>10&times;</strong> from mechanical pull work.
           <div class="table-scroll">
             <table>
-              <thead><tr><th><span class="math">Q</span></th><th><span class="math">&rho;<sub>s</sub></span></th><th><span class="math">D</span></th><th><span class="math">E</span></th><th><span class="math">C</span></th><th><span class="math">V<sub>0</sub> = Q/C</span></th><th><span class="math">W<sub>E</sub> = Q<sup>2</sup>/(2C)</span></th></tr></thead>
+              <thead><tr><th><span class="math">Q</span></th><th><svg class="math-svg" role="img" aria-label="(ρs&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρs&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg></th><th><span class="math">D</span></th><th><span class="math">E</span></th><th><span class="math">C</span></th><th><span class="math">V<sub>0</sub> = Q/C</span></th><th><span class="math">W<sub>E</sub> = Q<sup>2</sup>/(2C)</span></th></tr></thead>
               <tbody><tr><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1/10</strong></td><td><strong>10</strong></td><td><strong>10</strong></td></tr></tbody>
-            </table>
-          </div>
+            </table></div>
+        </div>
         </div>
       </div>
     </article>
 
     <!-- DRILL 3: Sheet 6, P3 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 3 &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 3</span>
       </div>
@@ -290,48 +280,50 @@
         <label>(a) Region 3 is air:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF/m<sup>2</sup></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="5.208" data-unit="nF/m²">
         <label>(b) &epsilon;_r3 = &epsilon;_r1 = 2.5:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF/m<sup>2</sup></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="6.324" data-unit="nF/m²">
         <label>(c) &epsilon;_r3 = &epsilon;_r2 = 4:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF/m<sup>2</sup></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="9.838" data-unit="nF/m²">
         <label>(d) Region 3 is silver:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF/m<sup>2</sup></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Master Series Formula):</span>
+          <div class="step-line">Layers stacked parallel to the conducting plates share the same flux density <span class="math">D</span> and therefore act as capacitors in <strong>series</strong>: <span class="math">1/c = &Sigma;(d<sub>i</sub>/&epsilon;<sub>0</sub>&epsilon;<sub>ri</sub>) = (10<sup>&minus;3</sup>/&epsilon;<sub>0</sub>)[1/2.5 + 2/4 + 2/&epsilon;<sub>r3</sub>] = (10<sup>&minus;3</sup>/&epsilon;<sub>0</sub>)[0.4 + 0.5 + 2/&epsilon;<sub>r3</sub>]</span>, so <span class="math">c = 8.854 / (0.9 + 2/&epsilon;<sub>r3</sub>) nF/m<sup>2</sup></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Master Formula:</span> Stacked &parallel; to plates = <strong>series</strong>: <span class="math"><span class="frac"><span class="num">1</span><span class="den">c</span></span> = <span class="frac"><span class="num">10<sup>&minus;3</sup></span><span class="den">&epsilon;<sub>0</sub></span></span>[<span class="frac"><span class="num">1</span><span class="den">2.5</span></span> + <span class="frac"><span class="num">2</span><span class="den">4</span></span> + <span class="frac"><span class="num">2</span><span class="den">&epsilon;<sub>r3</sub></span></span>] = <span class="frac"><span class="num">10<sup>&minus;3</sup></span><span class="den">&epsilon;<sub>0</sub></span></span>[0.4 + 0.5 + <span class="frac"><span class="num">2</span><span class="den">&epsilon;<sub>r3</sub></span></span>]</span>.</div>
-        <div class="step-item"><span class="step-label">(a) Air (&epsilon;_r3 = 1):</span> Bracket = <span class="math">0.4 + 0.5 + 2.0 = 2.9</span> &rarr; <span class="math">c = 8.854 / 2.9 = <strong>3.053 nF/m<sup>2</sup></strong></span>.</div>
-        <div class="step-item"><span class="step-label">(b) &epsilon;_r3 = 2.5:</span> Bracket = <span class="math">0.4 + 0.5 + 0.8 = 1.7</span> &rarr; <span class="math">c = 8.854 / 1.7 = <strong>5.208 nF/m<sup>2</sup></strong></span>.</div>
-        <div class="step-item"><span class="step-label">(c) &epsilon;_r3 = 4:</span> Bracket = <span class="math">0.4 + 0.5 + 0.5 = 1.4</span> &rarr; <span class="math">c = 8.854 / 1.4 = <strong>6.324 nF/m<sup>2</sup></strong></span>.</div>
-        <div class="step-item"><span class="step-label">(d) Silver (metal):</span> Silver extends the top plate to <span class="math">y = 3 mm</span>, dropping the 3rd term! Bracket = <span class="math">0.9</span> &rarr; <span class="math">c = 8.854 / 0.9 = <strong>9.838 nF/m<sup>2</sup></strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (a — Region 3 is Air, &epsilon;_r3 = 1):</span>
+          <div class="step-line">Substitute <span class="math">&epsilon;<sub>r3</sub> = 1</span> into the denominator bracket: <span class="math">0.4 + 0.5 + 2/1 = 2.9</span>.</div>
+          <div class="step-line">Dividing gives <svg class="math-svg" role="img" aria-label="c = (8.854)/(2.9) = 3.053 nF/m2" width="190" height="38" viewBox="0 0 190 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">c =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8.854</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2.9</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 3.053 nF/m2</text></svg> (smallest capacitance because air has the lowest permittivity).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Region 3 Matches Region 1, &epsilon;_r3 = 2.5):</span>
+          <div class="step-line">Substitute <span class="math">&epsilon;<sub>r3</sub> = 2.5</span>: the third term becomes <span class="math">2/2.5 = 0.8</span>, so the bracket is <span class="math">0.4 + 0.5 + 0.8 = 1.7</span>.</div>
+          <div class="step-line step-eq">Thus <svg class="math-svg" role="img" aria-label="c = (8.854)/(1.7) = 5.208 nF/m2" width="190" height="38" viewBox="0 0 190 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">c =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8.854</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.7</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.208 nF/m2</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 4 (c — Region 3 Matches Region 2, &epsilon;_r3 = 4):</span>
+          <div class="step-line">Substitute <span class="math">&epsilon;<sub>r3</sub> = 4</span>: the third term is <span class="math">2/4 = 0.5</span>, so the bracket is <span class="math">0.4 + 0.5 + 0.5 = 1.4</span>.</div>
+          <div class="step-line step-eq">Thus <svg class="math-svg" role="img" aria-label="c = (8.854)/(1.4) = 6.324 nF/m2" width="190" height="38" viewBox="0 0 190 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">c =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8.854</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.4</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 6.324 nF/m2</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 5 (d — Region 3 is Silver, Exam Trap!):</span>
+          <div class="step-line">Silver is a conductor (<span class="math">&epsilon;<sub>r3</sub> &rarr;</div>
+          <div class="step-line">&infin;</span>), so it effectively moves the top plate down to <span class="math">y = 3 mm</span> and drops the 3rd term completely! The bracket reduces to <span class="math">0.4 + 0.5 = 0.9</span>, giving <svg class="math-svg" role="img" aria-label="c = (8.854)/(0.9) = 9.838 nF/m2" width="190" height="38" viewBox="0 0 190 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">c =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8.854</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.9</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 9.838 nF/m2</text></svg> (highest capacitance because total dielectric gap shrank).</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 4: Sheet 6, P6 -->
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge star">&#9733; Starred (2&times;)</span>
         <span class="badge p1">Drill 4 &middot; Priority 1</span>
         <span class="badge">Batch 62 &middot; Sheet 6, Problem 6</span>
       </div>
@@ -341,31 +333,41 @@
         <label>Method 1 (Series stack):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="1.063" data-unit="pF">
         <label>Method 2 (Parallel side-by-side):</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Geometry of Both Assemblies):</span>
+          <div class="step-line">The plates have area <span class="math">A = 0.03 &times;</div>
+          <div class="step-line">0.06 = 1.8 &times; 10<sup>&minus;3</sup> m<sup>2</sup></span> and total gap <span class="math">d = 0.03 m</span>.</div>
+          <div class="step-line">Each slab measures <span class="math">1 &times;</div>
+          <div class="step-line">3 &times; 6 cm</span>, so they can be stacked flat (<strong>series</strong>, interfaces parallel to plates) or stood on edge side-by-side (<strong>parallel</strong>, interfaces perpendicular to plates).</div>
         </div>
-        <div class="step-item"><span class="step-label">Series (flat stack):</span> Each slab has <span class="math">d<sub>i</sub> = 0.01 m</span>, <span class="math">A = 3&times;6 cm<sup>2</sup> = 1.8&times;10<sup>&minus;3</sup> m<sup>2</sup></span>. <span class="math">1/C = (0.01/&epsilon;<sub>0</sub>A)(1 + 1/2 + 1/3) = (0.01/&epsilon;<sub>0</sub>A)(11/6)</span> &rarr; <span class="math">C<sub>ser</sub> = <strong>0.8693 pF</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Parallel (on edge):</span> Each slab spans <span class="math">d = 0.03 m</span> with <span class="math">A<sub>i</sub> = 1&times;6 cm<sup>2</sup> = 6&times;10<sup>&minus;4</sup> m<sup>2</sup></span>. <span class="math">C<sub>par</sub> = (&epsilon;<sub>0</sub>A<sub>i</sub>/0.03)(1 + 2 + 3) = <strong>1.063 pF</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Method 1 — Series Stack):</span>
+          <div class="step-line">Each slab has thickness <span class="math">d<sub>i</sub> = 0.01 m</span> and full area <span class="math">A = 1.8 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup> m<sup>2</sup></span>.</div>
+          <div class="step-line">Add reciprocals: <span class="math">1/C<sub>ser</sub> = (0.01 / (&epsilon;<sub>0</sub>A))(1/1 + 1/2 + 1/3) = (0.01 / 1.5937 &times;</div>
+          <div class="step-line step-eq">10<sup>&minus;14</sup>)(11/6)</span>, giving <svg class="math-svg" role="img" aria-label="Cser = ((6)/(11)(1.5937 pF)) = 0.8693 pF" width="264" height="38" viewBox="0 0 264 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Cser =</text><text x="113.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">(6</text><line x1="54.4" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="113.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">11)(1.5937 pF)</text><text x="178.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.8693 pF</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Method 2 — Parallel Side-by-Side):</span>
+          <div class="step-line">Each slab spans the full gap <span class="math">d = 0.03 m</span> with one-third of the plate area <span class="math">A<sub>i</sub> = 0.01 &times;</div>
+          <div class="step-line">0.06 = 6 &times; 10<sup>&minus;4</sup> m<sup>2</sup></span>.</div>
+          <div class="step-line">Add capacitances directly: <span class="math">C<sub>par</sub> = (&epsilon;<sub>0</sub>A<sub>i</sub>/0.03)(1 + 2 + 3) = (1.7708 &times;</div>
+          <div class="step-line">10<sup>&minus;13</sup>)(6) = <strong>1.063 pF</strong></span>.</div>
+          <div class="step-line">Note that <span class="math">C<sub>par</sub> &gt;</div>
+          <div class="step-line">C<sub>ser</sub></span> always holds by AM&ndash;HM inequality!</div>
+        </div>
       </div>
     </article>
 
     <!-- DRILL 5: Batch 61 Final Q1(B) -->
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
+        <span class="badge loc">Also in: Final 61 Q1(B) (Lesson 9)</span>
         <span class="badge p2">Drill 5 &middot; Priority 2</span>
         <span class="badge">Batch 61 &middot; Final 61, Question 1(B)</span>
       </div>
@@ -375,81 +377,42 @@
         <label>(a) Equivalent C_eq:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">pF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="1.328" data-unit="µJ">
         <label>(b) Stored energy W_E:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">&mu;J</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="50" data-unit="kV/m">
         <label>(c) Field E&#8321; = E&#8322;:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">kV/m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (a — Identify Parallel Halves &amp; Compute C_eq):</span>
+          <div class="step-line">The dielectric boundary at <span class="math">x = 5 cm</span> is perpendicular to the plates, so both halves share the same voltage <span class="math">V = 150 V</span> and act in <strong>parallel</strong>.</div>
+          <div class="step-line">Each half has area <span class="math">A<sub>1</sub> = A<sub>2</sub> = 0.05 &times;</div>
+          <div class="step-line">0.10 = 5 &times; 10<sup>&minus;3</sup> m<sup>2</sup></span> and <span class="math">d = 3 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup> m</span>.</div>
+          <div class="step-line">Thus <span class="math">C<sub>1</sub> = (8.854&times;10<sup>&minus;12</sup>)(3)(5&times;10<sup>&minus;3</sup>)/0.003 = 44.27 pF</span> and <span class="math">C<sub>2</sub> = (8.854&times;10<sup>&minus;12</sup>)(5)(5&times;10<sup>&minus;3</sup>)/0.003 = 73.78 pF</span>, giving <span class="math">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = <strong>118.05 pF</strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">(a) Parallel C:</span> Interface at <span class="math">x=5 cm</span> is &perp; plates. Each half has <span class="math">A<sub>1</sub>=A<sub>2</sub>=0.05&times;0.10 = 5&times;10<sup>&minus;3</sup> m<sup>2</sup></span>. <span class="math">C<sub>1</sub>=44.27 pF</span>, <span class="math">C<sub>2</sub>=73.78 pF</span> &rarr; <span class="math">C<sub>eq</sub> = <strong>118.05 pF</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(b) Stored Energy:</span> <span class="math">W<sub>E</sub> = &frac12;C<sub>eq</sub>V<sup>2</sup> = &frac12;(118.05&times;10<sup>&minus;12</sup>)(150<sup>2</sup>) = <strong>1.328 &mu;J</strong></span>.</div>
-        <div class="step-item"><span class="step-label">(c) Electric Field:</span> Both halves share <span class="math">V</span> and <span class="math">d</span>: <span class="math">E<sub>1</sub> = E<sub>2</sub> = 150 / 0.003 = <strong>50 kV/m</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Total Stored Electrostatic Energy):</span>
+          <div class="step-line">Substitute <svg class="math-svg" role="img" aria-label="(Ceq&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Ceq&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> and <span class="math">V = 150 V</span> into <span class="math">W<sub>E</sub> = &frac12;C<sub>eq</sub>V<sup>2</sup></span>: <span class="math">W<sub>E</sub> = &frac12;(118.05 &times;</div>
+          <div class="step-line">10<sup>&minus;12</sup>)(22500) = 1.328 &times;</div>
+          <div class="step-line">10<sup>&minus;6</sup> J = <strong>1.328 &mu;J</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — Electric Field in Both Halves):</span>
+          <div class="step-line">By boundary condition <svg class="math-svg" role="img" aria-label="Et1 = (Et2&lt;)/(sub&gt;)" width="93" height="38" viewBox="0 0 93 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Et1 =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Et2&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> (since the interface is parallel to the field), both regions have the exact same uniform field: <span class="math">E<sub>1</sub> = E<sub>2</sub> = V/d = 150 / 0.003 = <strong>50 kV/m</strong></span>.</div>
+          <div class="step-line">Note that <span class="math">D<sub>1</sub> &ne;</div>
+          <div class="step-line">D<sub>2</sub></span> because <span class="math">&epsilon;<sub>r1</sub> &ne;</div>
+          <div class="step-line">&epsilon;<sub>r2</sub></span>.</div>
+        </div>
       </div>
     </article>
-  </section>
-
-  <!-- ==================== WRITTEN DERIVATION & EXTRA DRILLS ==================== -->
-  <section id="written-drills">
-    <h2>4. Written-Exam Derivation &amp; Extra Problem Drills (Zero MCQs)</h2>
-    <p class="subtitle">Matches your actual Final exam style: derive from scratch on paper, then reveal one step at a time to grade yourself.</p>
-
+  
     <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
-        <span class="badge p1">Derivation Drill A</span>
-        <span class="badge">Closed-Book Written Proof</span>
-      </div>
-      <p><strong>Exam Prompt:</strong> Derive the capacitance <span class="math">C = &epsilon;S / d</span> and stored electrostatic energy <span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup></span> for a parallel-plate capacitor of area <span class="math">S</span>, separation <span class="math">d</span>, and dielectric <span class="math">&epsilon;</span>.</p>
-      <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
-        </div>
-        <div class="step-item"><span class="step-label">Step 1 (Assume charge):</span> Place <span class="math">+&rho;<sub>s</sub></span> on lower plate (<span class="math">z=0</span>) and <span class="math">&minus;&rho;<sub>s</sub></span> on upper plate (<span class="math">z=d</span>), so <span class="math">Q = &rho;<sub>s</sub>S</span>.</div>
-        <div class="step-item"><span class="step-label">Step 2 (Field via Gauss):</span> Neglecting fringing, <span class="math"><span class="vec">D</span> = &rho;<sub>s</sub><span class="hat">a</span><sub>z</sub></span> and <span class="math"><span class="vec">E</span> = (&rho;<sub>s</sub>/&epsilon;)<span class="hat">a</span><sub>z</sub></span>.</div>
-        <div class="step-item"><span class="step-label">Step 3 (Potential difference):</span> Integrate from upper (&minus;) to lower (+): <span class="math">V<sub>0</sub> = &minus;&int;<sub>d</sub><sup>0</sup> (&rho;<sub>s</sub>/&epsilon;) dz = &rho;<sub>s</sub>d / &epsilon;</span>.</div>
-        <div class="step-item"><span class="step-label">Step 4 (Capacitance):</span> <span class="math">C = Q / V<sub>0</sub> = (&rho;<sub>s</sub>S) / (&rho;<sub>s</sub>d/&epsilon;) = <strong>&epsilon;S / d</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Step 5 (Stored Energy):</span> <span class="math">W<sub>E</sub> = &frac12;&int;<sub>vol</sub> &epsilon;E<sup>2</sup> dv = &frac12;&epsilon;(&rho;<sub>s</sub>/&epsilon;)<sup>2</sup>(Sd) = &frac12;(&epsilon;S/d)(&rho;<sub>s</sub>d/&epsilon;)<sup>2</sup> = <strong>&frac12;CV<sub>0</sub><sup>2</sup></strong></span>.</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
-        <span class="badge p1">Derivation Drill B</span>
-        <span class="badge">Closed-Book Written Proof</span>
-      </div>
-      <p><strong>Exam Prompt:</strong> Using Ch. 5 dielectric boundary conditions, prove why side-by-side slabs add in <strong>parallel</strong> (<span class="math">C<sub>eq</sub> = C<sub>1</sub>+C<sub>2</sub></span>) while stacked slabs add in <strong>series</strong> (<span class="math">1/C<sub>eq</sub> = 1/C<sub>1</sub>+1/C<sub>2</sub></span>).</p>
-      <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
-        </div>
-        <div class="step-item"><span class="step-label">Parallel (boundary &perp; plates):</span> Field is tangential to interface &rarr; <span class="math">E<sub>t1</sub> = E<sub>t2</sub> = V/d</span>. Total charge splits: <span class="math">Q = Q<sub>1</sub>+Q<sub>2</sub> = C<sub>1</sub>V + C<sub>2</sub>V</span> &rarr; <span class="math">C<sub>eq</sub> = Q/V = <strong>C<sub>1</sub> + C<sub>2</sub></strong></span>.</div>
-        <div class="step-item"><span class="step-label">Series (boundary &parallel; plates):</span> Field is normal to interface &rarr; <span class="math">D<sub>N1</sub> = D<sub>N2</sub> = &rho;<sub>s</sub> = Q/A</span> (same <span class="math">Q</span>). Voltages add: <span class="math">V = V<sub>1</sub>+V<sub>2</sub> = Q/C<sub>1</sub> + Q/C<sub>2</sub></span> &rarr; <span class="math">1/C<sub>eq</sub> = V/Q = <strong>1/C<sub>1</sub> + 1/C<sub>2</sub></strong></span>.</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="meta-row" style="margin-top:0; margin-bottom:0.5rem;">
+      <div class="meta-row">
         <span class="badge">Drill 6 &middot; Complete Ch. 6.2–6.3 Coverage</span>
         <span class="badge">Archive Sheet P3 &amp; P5 (Q3 &amp; Q7)</span>
       </div>
@@ -460,221 +423,52 @@
         <label>Part I — C:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">nF</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="250" data-unit="kV/m">
         <label>Part I — |E|:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">kV/m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="3.98" data-unit="">
         <label>Part II(a) — &epsilon;_r1:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit"></span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
       <div class="num-check" data-num-check data-answer="1.714" data-unit="m">
         <label>Part II(b) — width w&#8321;:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">m</span>
-        <button type="button" class="btn sm num-btn">Check</button>
-        <span class="num-feedback"></span>
       </div>
 
       <div class="steps-container" data-steps>
-        <div class="steps-controls">
-          <button type="button" class="btn sm step-next">Show Next Step</button>
-          <button type="button" class="btn sm secondary step-all">Reveal All</button>
-          <button type="button" class="btn sm secondary step-reset">Reset</button>
+        <div class="step-item"><span class="step-label">Step 1 (Part I — Single-Dielectric Capacitor):</span>
+          <div class="step-line">With <span class="math">A = 1.0 &times;</div>
+          <div class="step-line">1.0 = 1 m<sup>2</sup></span>, <span class="math">d = 2 &times;</div>
+          <div class="step-line">10<sup>&minus;3</sup> m</span>, and <span class="math">&epsilon;<sub>r</sub> = 3.5</span>: <span class="math">C = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>A/d = (8.854&times;10<sup>&minus;12</sup>)(3.5)(1)/0.002 = <strong>15.49 nF</strong></span>.</div>
+          <div class="step-line">Then <span class="math">Q = CV = (15.49 nF)(500 V) = <strong>7.747 &mu;C</strong></span>, <svg class="math-svg" role="img" aria-label="|D| = (Q)/(A) = 7.747 μC/m2" width="175" height="38" viewBox="0 0 175 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">|D| =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Q</text><line x1="47.0" y1="20" x2="68.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">A</text><text x="74.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 7.747 μC/m2</text></svg>, and <span class="math">|E| = V/d = 500 / 0.002 = <strong>250 kV/m</strong></span>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Part I:</span> <span class="math">A = 1 m<sup>2</sup></span>, <span class="math">C = 8.854&times;10<sup>&minus;12</sup>(3.5)(1)/0.002 = <strong>15.49 nF</strong></span>; <span class="math">Q = CV = <strong>7.747 &mu;C</strong></span>; <span class="math">|D| = Q/A = <strong>7.747 &mu;C/m<sup>2</sup></strong></span>; <span class="math">|E| = 500/0.002 = <strong>250 kV/m</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Part II(a):</span> <span class="math">A<sub>1</sub> = 2.4 m<sup>2</sup>, A<sub>2</sub> = 1.6 m<sup>2</sup></span>. From <span class="math">C = (&epsilon;<sub>0</sub>/d)(&epsilon;<sub>r1</sub>A<sub>1</sub> + &epsilon;<sub>r2</sub>A<sub>2</sub>)</span>: <span class="math">2.4&epsilon;<sub>r1</sub> + 4.0 = 13.553</span> &rarr; <span class="math">&epsilon;<sub>r1</sub> = <strong>3.98</strong></span>.</div>
-        <div class="step-item"><span class="step-label">Part II(b):</span> <span class="math">C<sub>1</sub> = 2C<sub>2</sub></span> &rarr; <span class="math">&epsilon;<sub>r1</sub>(2w<sub>1</sub>) = 2(3&epsilon;<sub>r1</sub>)(2w<sub>2</sub>)</span> &rarr; <span class="math">w<sub>1</sub> = 6w<sub>2</sub></span>. With <span class="math">w<sub>1</sub>+w<sub>2</sub>=2 m</span>: <span class="math">w<sub>1</sub> = 12/7 = <strong>1.714 m</strong></span>, <span class="math">w<sub>2</sub> = <strong>0.286 m</strong></span>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (Part II(a) — Solve for &epsilon;_r1):</span>
+          <div class="step-line">Side-by-side slabs act in parallel with areas <span class="math">A<sub>1</sub> = 2 &times;</div>
+          <div class="step-line">1.2 = 2.4 m<sup>2</sup></span> and <span class="math">A<sub>2</sub> = 2 &times;</div>
+          <div class="step-line">0.8 = 1.6 m<sup>2</sup></span>.</div>
+          <div class="step-line">From <span class="math">C = (&epsilon;<sub>0</sub>/d)(&epsilon;<sub>r1</sub>A<sub>1</sub> + &epsilon;<sub>r2</sub>A<sub>2</sub>)</span>, multiply by <span class="math">d/&epsilon;<sub>0</sub></span>: <span class="math">2.4&epsilon;<sub>r1</sub> + 2.5(1.6) = (60&times;10<sup>&minus;9</sup>)(0.002)/(8.854&times;10<sup>&minus;12</sup>) = 13.553</span>, so <span class="math">2.4&epsilon;<sub>r1</sub> = 9.553</span> &rarr;</div>
+          <div class="step-line step-eq"><svg class="math-svg" role="img" aria-label="εr1 = (3.98&lt;)/(strong&gt;)" width="115" height="38" viewBox="0 0 115 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">εr1 =</text><text x="79.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3.98&lt;</text><line x1="47.0" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="79.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">strong&gt;</text></svg>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Part II(b) — Ratio of Widths):</span>
+          <div class="step-line">Set <svg class="math-svg" role="img" aria-label="C1 = (2C2&lt;)/(sub&gt;)" width="86" height="38" viewBox="0 0 86 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">C1 =</text><text x="61.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2C2&lt;</text><line x1="39.6" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="61.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> using the same plate length <span class="math">2 m</span> and gap <span class="math">d</span>: <span class="math">&epsilon;<sub>r1</sub>(2w<sub>1</sub>) = 2(3&epsilon;<sub>r1</sub>)(2w<sub>2</sub>)</span>.</div>
+          <div class="step-line step-eq">Cancel <svg class="math-svg" role="img" aria-label="(2εr1&lt;)/(sub&gt;)" width="55" height="38" viewBox="0 0 55 38" xmlns="http://www.w3.org/2000/svg"><text x="27.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2εr1&lt;</text><line x1="2.0" y1="20" x2="53.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="27.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> to get <svg class="math-svg" role="img" aria-label="w1 = (6w2&lt;)/(sub&gt;)" width="86" height="38" viewBox="0 0 86 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">w1 =</text><text x="61.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">6w2&lt;</text><line x1="39.6" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="61.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>.</div>
+          <div class="step-line">Together with <span class="math">w<sub>1</sub> + w<sub>2</sub> = 2 m</span>, we obtain <span class="math">7w<sub>2</sub> = 2</span> &rarr;</div>
+          <div class="step-line step-eq"><span class="math">w<sub>2</sub> = 0.286 m</span> and <svg class="math-svg" role="img" aria-label="w1 = (12)/(7) = 1.714 m" width="145" height="38" viewBox="0 0 145 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">w1 =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">12</text><line x1="39.6" y1="20" x2="68.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">7</text><text x="74.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 1.714 m</text></svg>.</div>
+        </div>
       </div>
     </article>
   </section>
 
-  <!-- ==================== FLASHCARDS ==================== -->
-  <section id="flashcards">
-    <h2>5. Closed-Book Formula Flashcards</h2>
-    <div data-flashcards>
-      <div class="fc-toolbar">
-        <span class="fc-status" style="font-weight:700; color:var(--navy);">Got: 0 | Missed: 0 / 6</span>
-        <div style="display:flex; gap:0.4rem;">
-          <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
-          <button type="button" class="btn sm secondary fc-reset">Reset Deck</button>
-        </div>
-      </div>
-
-      <div class="fc-grid">
-        <div class="fc-card">
-          <div><div class="fc-front">Parallel-Plate Capacitance</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back"><span class="math">C = <span class="frac"><span class="num">&epsilon;S</span><span class="den">d</span></span> = <span class="frac"><span class="num">&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>S</span><span class="den">d</span></span></span> (Farads)</div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-
-        <div class="fc-card">
-          <div><div class="fc-front">3 Equivalent Forms of W_E</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back"><span class="math">W<sub>E</sub> = &frac12;CV<sub>0</sub><sup>2</sup> = &frac12;QV<sub>0</sub> = <span class="frac"><span class="num">Q<sup>2</sup></span><span class="den">2C</span></span></span></div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-
-        <div class="fc-card">
-          <div><div class="fc-front">Battery Connected vs. Disconnected</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back">Connected &rarr; <strong>V<sub>0</sub> fixed</strong> (<span class="math">W &prop; C</span>).<br>Disconnected &rarr; <strong>Q fixed</strong> (<span class="math">W &prop; 1/C</span>).</div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-
-        <div class="fc-card">
-          <div><div class="fc-front">Series Multi-Dielectric (Stacked)</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back"><span class="math"><span class="frac"><span class="num">1</span><span class="den">C<sub>eq</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">&epsilon;<sub>0</sub>A</span></span>(<span class="frac"><span class="num">d<sub>1</sub></span><span class="den">&epsilon;<sub>r1</sub></span></span> + <span class="frac"><span class="num">d<sub>2</sub></span><span class="den">&epsilon;<sub>r2</sub></span></span> + &hellip;)</span></div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-
-        <div class="fc-card">
-          <div><div class="fc-front">Parallel Multi-Dielectric (Side-by-Side)</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back"><span class="math">C<sub>eq</sub> = <span class="frac"><span class="num">&epsilon;<sub>0</sub></span><span class="den">d</span></span>(&epsilon;<sub>r1</sub>A<sub>1</sub> + &epsilon;<sub>r2</sub>A<sub>2</sub> + &hellip;)</span></div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-
-        <div class="fc-card">
-          <div><div class="fc-front">Metal Slab Inside a Stacked Capacitor</div><div class="fc-hint">Click to reveal</div></div>
-          <div class="fc-back">Conductor has <strong>E = 0</strong> inside, so drop its <span class="math">d<sub>i</sub>/&epsilon;<sub>ri</sub></span> term completely.</div>
-          <div class="fc-actions"><button type="button" class="btn sm fc-got">Got It</button><button type="button" class="btn sm amber fc-miss">Missed It</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer class="lesson-footer">
     <p><strong>Primary Source:</strong> Dr. Amr Wageeh (Batch 62) Chapter 6 PDF, Sections 6.1–6.3, Sheet 6 P1–P3 &amp; P6, Final 61 Q1(B). Optional: Hayt &amp; Buck (8th Ed.), Ch. 6.1–6.3.</p>
-    <p>Quick Reference: <a href="../reference/master-cheat-sheet.html">Master Cheat Sheet</a> &middot; <a href="0002-coaxial-spherical-capacitors.html"><strong>Next: Lesson 2 — Coaxial &amp; Spherical Capacitors (Ch. 6.4) &rarr;</strong></a></p>
   </footer>
 </main>
 
 <script src="../assets/drills.js"></script>
-<script>
-  (function () {
-    "use strict";
-    var connected = true;
-    var connBtn = document.getElementById("sim-conn");
-    var discBtn = document.getElementById("sim-disc");
-    var actionSel = document.getElementById("sim-action");
-    var tilesEl = document.getElementById("sim-tiles");
-    var noteEl = document.getElementById("sim-note");
-
-    var data = {
-      pull12: {
-        conn: [
-          { sym: "V₀", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "÷ 12", cls: "down" },
-          { sym: "E", val: "1× (same)", cls: "" },
-          { sym: "D", val: "÷ 12", cls: "down" },
-          { sym: "Q", val: "÷ 12", cls: "down" },
-          { sym: "W_E", val: "÷ 12", cls: "down" }
-        ],
-        connNote: "Battery keeps V₀ constant, so E = V₀/d stays fixed. Missing charge flows back into the battery; missing energy returns to the battery + mechanical pull work.",
-        disc: [
-          { sym: "Q", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "÷ 12", cls: "down" },
-          { sym: "D", val: "1× (same)", cls: "" },
-          { sym: "E", val: "× 12", cls: "up" },
-          { sym: "V₀", val: "× 12", cls: "up" },
-          { sym: "W_E", val: "× 12", cls: "up" }
-        ],
-        discNote: "Charge Q is trapped, so D = Q/A stays fixed. Removing the dielectric forces E, V₀, and W_E = Q²/(2C) UP by 12× (supplied by your mechanical pull work)."
-      },
-      sep10: {
-        conn: [
-          { sym: "V₀", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "÷ 10", cls: "down" },
-          { sym: "E", val: "÷ 10", cls: "down" },
-          { sym: "D", val: "÷ 10", cls: "down" },
-          { sym: "Q", val: "÷ 10", cls: "down" },
-          { sym: "W_E", val: "÷ 10", cls: "down" }
-        ],
-        connNote: "Exact setup of Sheet 6 Problem 2! V₀ stays fixed; every other quantity drops by a factor of 10.",
-        disc: [
-          { sym: "Q", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "÷ 10", cls: "down" },
-          { sym: "D", val: "1× (same)", cls: "" },
-          { sym: "E", val: "1× (same)", cls: "" },
-          { sym: "V₀", val: "× 10", cls: "up" },
-          { sym: "W_E", val: "× 10", cls: "up" }
-        ],
-        discNote: "Parallel-plate field E = ρ_s/ε₀ is independent of d! With Q fixed, E and D stay constant while V₀ and W_E increase 10×."
-      },
-      ins4: {
-        conn: [
-          { sym: "V₀", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "× 4", cls: "up" },
-          { sym: "E", val: "1× (same)", cls: "" },
-          { sym: "D", val: "× 4", cls: "up" },
-          { sym: "Q", val: "× 4", cls: "up" },
-          { sym: "W_E", val: "× 4", cls: "up" }
-        ],
-        connNote: "Battery supplies extra charge (4×) to keep V₀ fixed, increasing stored energy 4×.",
-        disc: [
-          { sym: "Q", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "× 4", cls: "up" },
-          { sym: "D", val: "1× (same)", cls: "" },
-          { sym: "E", val: "÷ 4", cls: "down" },
-          { sym: "V₀", val: "÷ 4", cls: "down" },
-          { sym: "W_E", val: "÷ 4", cls: "down" }
-        ],
-        discNote: "Trapped Q keeps D fixed, so E, V₀, and W_E all drop by a factor of 4 (field pulls the dielectric in)."
-      },
-      halve: {
-        conn: [
-          { sym: "V₀", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "× 2", cls: "up" },
-          { sym: "E", val: "× 2", cls: "up" },
-          { sym: "D", val: "× 2", cls: "up" },
-          { sym: "Q", val: "× 2", cls: "up" },
-          { sym: "W_E", val: "× 2", cls: "up" }
-        ],
-        connNote: "Halving d doubles C, which doubles E, D, Q, and W_E while V₀ stays clamped.",
-        disc: [
-          { sym: "Q", val: "1× (fixed)", cls: "" },
-          { sym: "C", val: "× 2", cls: "up" },
-          { sym: "D", val: "1× (same)", cls: "" },
-          { sym: "E", val: "1× (same)", cls: "" },
-          { sym: "V₀", val: "÷ 2", cls: "down" },
-          { sym: "W_E", val: "÷ 2", cls: "down" }
-        ],
-        discNote: "With Q trapped, E and D remain unchanged while V₀ and W_E drop in half."
-      }
-    };
-
-    function render() {
-      var entry = data[actionSel.value];
-      var items = connected ? entry.conn : entry.disc;
-      tilesEl.innerHTML = items.map(function (t) {
-        return '<div class="sim-tile ' + t.cls + '"><div class="sym">' + t.sym +
-               '</div><div class="val">' + t.val + '</div></div>';
-      }).join("");
-      noteEl.textContent = connected ? entry.connNote : entry.discNote;
-    }
-
-    connBtn.addEventListener("click", function () {
-      connected = true;
-      connBtn.classList.add("is-selected");
-      discBtn.classList.remove("is-selected");
-      render();
-    });
-    discBtn.addEventListener("click", function () {
-      connected = false;
-      discBtn.classList.add("is-selected");
-      connBtn.classList.remove("is-selected");
-      render();
-    });
-    actionSel.addEventListener("change", render);
-    render();
-  })();
-</script>
 </body>
 </html>
