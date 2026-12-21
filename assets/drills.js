@@ -16,6 +16,9 @@
       title: "Fields Theory (Electromagnetics)",
       subtitle: "Ch. 6–9 · Batch 62 · Electrostatics, Magnetostatics & Maxwell",
       brand: "EM Exam Sprint · Ch. 6–9",
+      hubBrand: "EM Exam Sprint · Course Hub",
+      expectedFlashcardChapters: ["ch25", "ch6", "ch7", "ch8", "ch9"],
+      requireStarredOnCoreLessons: true,
       cheatSheet: {
         file: "master-cheat-sheet.html",
         navLabel: "Cheat Sheet",
@@ -53,6 +56,8 @@
       title: "Telecommunication Systems",
       subtitle: "Part I & Part II · RF, TV, MPEG & Error Control",
       brand: "Telecom Exam Sprint",
+      expectedFlashcardChapters: ["part1-rf", "part1-net", "part1-traffic", "part2-tv", "part2-coding"],
+      requireStarredOnCoreLessons: true,
       cheatSheet: {
         file: "master-cheat-sheet.html",
         navLabel: "Cheat Sheet",
@@ -93,8 +98,28 @@
 
   var COURSE_TOPOLOGY = COURSES_REGISTRY[0];
 
-  var FC_STORAGE_KEY = "em_cheatsheet_fc_v1";
   var DARK_STORAGE_KEY = "em_dark_mode";
+
+  var SiteRoutes = {
+    toDashboard: function (pageKind) {
+      if (pageKind === "hub") return "../../index.html";
+      if (pageKind === "lesson" || pageKind === "reference") return "../../../index.html";
+      return "index.html";
+    },
+    toHub: function (pageKind) {
+      if (pageKind === "lesson" || pageKind === "reference") return "../index.html";
+      return "index.html";
+    },
+    toCourseHub: function (slug) {
+      return "courses/" + slug + "/index.html";
+    },
+    toAsset: function (pageKind, assetName) {
+      if (pageKind === "dashboard") return "assets/" + assetName;
+      if (pageKind === "hub") return "../../assets/" + assetName;
+      if (pageKind === "lesson" || pageKind === "reference") return "../../../assets/" + assetName;
+      return "assets/" + assetName;
+    }
+  };
 
   function pct(num, den) {
     if (!den) return 0;
@@ -691,7 +716,7 @@
       var isCheatSheet = currentFile === topo.cheatSheet.file;
       var currentMeta = findLessonMeta(currentFile);
       var brand = isHub
-        ? "EM Exam Sprint · Course Hub"
+        ? (topo.hubBrand || ((topo.brand || topo.title || "Course") + " · Course Hub"))
         : (isCheatSheet
           ? topo.cheatSheet.brand
           : (currentMeta ? currentMeta.brand : topo.cheatSheet.brand));
@@ -744,7 +769,8 @@
         else lessonDropdown.push(dItem);
       }
       var adj = isHub ? { prev: null, next: null } : getAdjacentPages(currentFile);
-      var dashboardHref = isHub ? "../../index.html" : "../../../index.html";
+      var pageKind = isHub ? "hub" : (isCheatSheet ? "reference" : "lesson");
+      var dashboardHref = SiteRoutes.toDashboard(pageKind);
       return {
         brand: brand,
         brandHref: resolvePageHref(currentFile, "index.html"),
@@ -964,7 +990,7 @@
           code: c.code || "",
           title: c.title || c.slug,
           subtitle: c.subtitle || "",
-          href: "courses/" + c.slug + "/index.html",
+          href: SiteRoutes.toCourseHub(c.slug),
           allLessonsPct: stats.allLessonsPct,
           revisionPct: stats.revisionPct,
           masteredCount: masteredCount,
@@ -989,6 +1015,7 @@
     module.exports = {
       COURSES_REGISTRY: COURSES_REGISTRY,
       COURSE_TOPOLOGY: COURSE_TOPOLOGY,
+      SiteRoutes: SiteRoutes,
       createCourseEngine: createCourseEngine,
       buildDashboardModel: buildDashboardModel
     };
@@ -1067,6 +1094,16 @@
     });
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
+      var navScope = (wrap.closest && wrap.closest("nav")) || wrap.parentNode;
+      if (navScope) {
+        navScope.querySelectorAll(".topbar-dropdown.is-open").forEach(function (other) {
+          if (other !== wrap) {
+            other.classList.remove("is-open");
+            var otherBtn = other.querySelector(".topbar-dropdown-btn");
+            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
       var open = wrap.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
@@ -1411,6 +1448,8 @@
       panel.id = "course-progress-panel";
       panel.className = "progress-panel no-print";
       hero.parentNode.insertBefore(panel, hero.nextSibling);
+    } else {
+      panel.classList.add("progress-panel");
     }
 
     var bars = engine.buildProgressPanelModel(file);
@@ -1428,68 +1467,6 @@
 
     updateTopbarMastery(engine);
     updateTopbarProgressBar(engine, file);
-  }
-
-  function initTopbarProgressObserver(nav, panel) {
-    if (!panel || !nav || panel.dataset.topbarObserved === "1") return;
-    panel.dataset.topbarObserved = "1";
-
-    var getOffset = function () { return nav.offsetHeight || 56; };
-    var setVisible = function (visible) {
-      var bar = document.getElementById("topbar-progress");
-      if (bar) bar.classList.toggle("is-visible", visible);
-    };
-
-    if (typeof IntersectionObserver !== "undefined") {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          setVisible(!entry.isIntersecting);
-        });
-      }, {
-        rootMargin: "-" + getOffset() + "px 0px 0px 0px",
-        threshold: 0
-      });
-      observer.observe(panel);
-    } else {
-      var onScroll = function () {
-        setVisible(panel.getBoundingClientRect().bottom <= getOffset());
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
-  }
-
-  function updateTopbarProgressBar(engine, file) {
-    var nav = document.querySelector("nav.topbar");
-    if (!nav) return;
-
-    var model = engine.buildTopbarProgressModel(file);
-    var existing = document.getElementById("topbar-progress");
-    if (!model) {
-      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-      return;
-    }
-
-    var bar = existing;
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "topbar-progress";
-      bar.className = "topbar-progress no-print";
-      bar.setAttribute("role", "progressbar");
-      bar.setAttribute("aria-valuemin", "0");
-      bar.setAttribute("aria-valuemax", "100");
-      nav.appendChild(bar);
-    }
-
-    bar.setAttribute("aria-valuenow", String(model.pct));
-    bar.setAttribute("aria-label", model.label);
-    bar.title = model.label + ": " + model.summaryText;
-    bar.innerHTML =
-      '<div class="prog-fill-star" style="width:' + model.starPct.toFixed(1) + '%"></div>' +
-      '<div class="prog-fill-reg" style="width:' + model.regPct.toFixed(1) + '%"></div>';
-
-    var panel = document.getElementById("course-progress-panel");
-    initTopbarProgressObserver(nav, panel);
   }
 
   function initExamTimer(engine, file) {
@@ -2121,9 +2098,13 @@
       '</a>';
     }
 
+    var coreHeading = hub.coreLessons.length >= 2
+      ? "Core Lessons (" + hub.coreLessons[0].navLabel + "–" + hub.coreLessons[hub.coreLessons.length - 1].navLabel + ")"
+      : "Core Lessons";
+
     host.innerHTML =
       continueHtml +
-      '<h2 class="hub-section-title">Core Lessons (L1–L7)</h2>' +
+      '<h2 class="hub-section-title">' + coreHeading + '</h2>' +
       '<div class="hub-grid">' + hub.coreLessons.map(renderCard).join("") + '</div>' +
       '<h2 class="hub-section-title">Revision &amp; Timed Exams</h2>' +
       '<div class="hub-grid">' + hub.revisionItems.map(renderCard).join("") + '</div>';

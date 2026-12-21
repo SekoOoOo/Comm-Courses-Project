@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const {
   COURSE_TOPOLOGY,
   COURSES_REGISTRY,
+  SiteRoutes,
   createCourseEngine,
   buildDashboardModel
 } = require("../assets/drills.js");
@@ -706,4 +707,59 @@ test("buildTopbarModel exposes unified dashboardHref, prev/next, Lessons dropdow
   assert.equal(fromCS.cheatSheetLink.isActive, true);
   assert.equal(fromCS.prev, null);
   assert.equal(fromCS.next.href, "../lessons/0001-capacitance-energy-multidielectrics.html");
+});
+
+test("Telecom Hub topbar brand is derived from topology, never hardcoded to EM Exam Sprint", () => {
+  const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
+  assert.ok(telecom, "telecommunication course must exist");
+  const engine = createCourseEngine(createMemoryStorage(), telecom);
+  const fromHub = engine.buildTopbarModel("index.html");
+  assert.equal(fromHub.brand, "Telecom Exam Sprint · Course Hub");
+  assert.ok(!fromHub.brand.includes("EM Exam Sprint"));
+});
+
+test("SiteRoutes returns exact relative paths for all 4 page kinds", () => {
+  assert.equal(SiteRoutes.toDashboard("dashboard"), "index.html");
+  assert.equal(SiteRoutes.toDashboard("hub"), "../../index.html");
+  assert.equal(SiteRoutes.toDashboard("lesson"), "../../../index.html");
+  assert.equal(SiteRoutes.toDashboard("reference"), "../../../index.html");
+
+  assert.equal(SiteRoutes.toHub("hub"), "index.html");
+  assert.equal(SiteRoutes.toHub("lesson"), "../index.html");
+  assert.equal(SiteRoutes.toHub("reference"), "../index.html");
+
+  assert.equal(SiteRoutes.toCourseHub("telecommunication"), "courses/telecommunication/index.html");
+
+  assert.equal(SiteRoutes.toAsset("dashboard", "drills.js"), "assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("hub", "drills.js"), "../../assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("lesson", "drills.js"), "../../../assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("reference", "drills.js"), "../../../assets/drills.js");
+});
+
+test("Telecommunication end-to-end link resolution for 13 lessons, Cheat Sheet, Hub, and Dashboard", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.resolve(__dirname, "..");
+  const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
+  assert.equal(telecom.lessons.length, 13);
+
+  const engine = createCourseEngine(createMemoryStorage(), telecom);
+  const checkFromPage = (pageFile, dirRel) => {
+    const model = engine.buildTopbarModel(pageFile);
+    const checkHref = (href, label) => {
+      const target = path.resolve(root, dirRel, href);
+      assert.ok(fs.existsSync(target), `Missing target for ${label} from ${pageFile}: ${href} -> ${target}`);
+    };
+    checkHref(model.dashboardHref, "dashboard");
+    checkHref(model.hubLink.href, "hub");
+    checkHref(model.cheatSheetLink.href, "cheatSheet");
+    model.lessonDropdown.forEach((item) => checkHref(item.href, `lesson:${item.label}`));
+    model.examDropdown.forEach((item) => checkHref(item.href, `exam:${item.label}`));
+    if (model.prev) checkHref(model.prev.href, "prev");
+    if (model.next) checkHref(model.next.href, "next");
+  };
+
+  checkFromPage("index.html", "courses/telecommunication");
+  checkFromPage(telecom.cheatSheet.file, "courses/telecommunication/reference");
+  telecom.lessons.forEach((l) => checkFromPage(l.file, "courses/telecommunication/lessons"));
 });

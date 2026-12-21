@@ -2,8 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { COURSES_REGISTRY } = require('../assets/drills.js');
 
-const LESSONS_DIR = path.join(__dirname, '..', 'lessons');
+const ROOT = path.join(__dirname, '..');
 
 function decodeEntities(str) {
   return str
@@ -208,13 +209,47 @@ function processFile(filePath) {
   return { count, svgCount };
 }
 
-const files = fs.readdirSync(LESSONS_DIR).filter((f) => f.endsWith('.html')).sort();
-let totalSteps = 0;
-let totalSvgs = 0;
-for (const f of files) {
-  const res = processFile(path.join(LESSONS_DIR, f));
-  totalSteps += res.count;
-  totalSvgs += res.svgCount;
-  console.log(`${f}: ${res.count} steps, ${res.svgCount} inline math SVGs`);
+function resolveLessonDirs(argv) {
+  const idx = argv.indexOf('--course');
+  let courses = COURSES_REGISTRY.filter((c) => c.status === 'active');
+  if (idx !== -1 && argv[idx + 1]) {
+    const slug = argv[idx + 1];
+    courses = courses.filter((c) => c.slug === slug);
+    if (courses.length === 0) {
+      throw new Error(`Unknown or inactive course slug: ${slug}`);
+    }
+  }
+  return courses.map((c) => ({
+    slug: c.slug,
+    dir: path.join(ROOT, 'courses', c.slug, 'lessons'),
+  }));
 }
-console.log(`TOTAL: ${totalSteps} steps formatted, ${totalSvgs} inline math SVGs inserted.`);
+
+function main(argv = process.argv.slice(2)) {
+  const targets = resolveLessonDirs(argv);
+  let totalSteps = 0;
+  let totalSvgs = 0;
+  for (const { slug, dir } of targets) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
+    for (const f of files) {
+      const res = processFile(path.join(dir, f));
+      totalSteps += res.count;
+      totalSvgs += res.svgCount;
+      console.log(`${slug}/${f}: ${res.count} steps, ${res.svgCount} inline math SVGs`);
+    }
+  }
+  console.log(`TOTAL: ${totalSteps} steps formatted, ${totalSvgs} inline math SVGs inserted.`);
+}
+
+module.exports = {
+  buildFractionSvg,
+  upgradeMathSpan,
+  splitIntoLines,
+  formatStepItem,
+  resolveLessonDirs,
+};
+
+if (require.main === module) {
+  main();
+}

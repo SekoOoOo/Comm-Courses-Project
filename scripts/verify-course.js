@@ -3,7 +3,8 @@
 
 const fs = require("fs");
 const path = require("path");
-const { COURSES_REGISTRY } = require("../assets/drills.js");
+const { COURSES_REGISTRY, SiteRoutes } = require("../assets/drills.js");
+const { inspectCourseHtml } = require("./lib/course-html-inspector.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const errors = [];
@@ -28,20 +29,24 @@ if (!fs.existsSync(dashPath)) {
   errors.push("index.html: missing Main Dashboard at repository root");
 } else {
   const dashHtml = fs.readFileSync(dashPath, "utf8");
+  const dashPage = inspectCourseHtml(dashHtml);
   for (const needle of [
     'data-page="dashboard"',
     '<nav class="topbar" data-topbar></nav>',
     '<div id="main-dashboard" data-dashboard></div>',
-    'assets/favicon.svg',
-    'assets/course.css',
-    'assets/drills.js',
+    SiteRoutes.toAsset("dashboard", "favicon.svg"),
+    SiteRoutes.toAsset("dashboard", "course.css"),
+    SiteRoutes.toAsset("dashboard", "drills.js"),
   ]) {
     if (!dashHtml.includes(needle)) {
       errors.push(`index.html: missing required marker ${needle}`);
     }
   }
-  if (/<(script|link)\b[^>]*https?:\/\//i.test(dashHtml)) {
-    errors.push("index.html: must not reference external http/https scripts or stylesheets");
+  if (dashPage.externalUrls.length > 0) {
+    errors.push(`index.html: must not reference external http/https URLs (${dashPage.externalUrls.join(", ")})`);
+  }
+  if (dashPage.progressPanel.exists && !dashPage.progressPanel.hasProgressPanelClass) {
+    errors.push(`index.html: #course-progress-panel must include class "progress-panel"`);
   }
 }
 
@@ -136,20 +141,24 @@ for (const course of activeCourses) {
     errors.push(`${hubRel}: missing Course Hub page`);
   } else {
     const hubHtml = read(hubRel);
+    const hubPage = inspectCourseHtml(hubHtml);
     for (const needle of [
       `data-course="${slug}"`,
       '<nav class="topbar" data-topbar></nav>',
       '<div id="course-hub" data-hub></div>',
-      '../../assets/favicon.svg',
-      '../../assets/course.css',
-      '../../assets/drills.js',
+      SiteRoutes.toAsset("hub", "favicon.svg"),
+      SiteRoutes.toAsset("hub", "course.css"),
+      SiteRoutes.toAsset("hub", "drills.js"),
     ]) {
       if (!hubHtml.includes(needle)) {
         errors.push(`${hubRel}: missing required marker ${needle}`);
       }
     }
-    if (/<(script|link)\b[^>]*https?:\/\//i.test(hubHtml)) {
-      errors.push(`${hubRel}: must not reference external http/https scripts or stylesheets`);
+    if (hubPage.externalUrls.length > 0) {
+      errors.push(`${hubRel}: must not reference external http/https URLs (${hubPage.externalUrls.join(", ")})`);
+    }
+    if (hubPage.progressPanel.exists && !hubPage.progressPanel.hasProgressPanelClass) {
+      errors.push(`${hubRel}: #course-progress-panel must include class "progress-panel"`);
     }
   }
 
@@ -161,20 +170,20 @@ for (const course of activeCourses) {
       continue;
     }
     const html = read(rel);
-    const cards = html.match(/<article class="card[^"]*"[^>]*>/g) || [];
-    const starred = cards.filter((c) => c.includes('data-star="true"')).length;
+    const page = inspectCourseHtml(html);
+    const cards = page.cards;
+    const starred = cards.filter((c) => c.isStar).length;
     const regular = cards.length - starred;
     if (regular !== meta.regular || starred !== meta.starred) {
       errors.push(
         `${rel}: topology (${meta.regular} reg, ${meta.starred} star) != HTML (${regular} reg, ${starred} star)`
       );
     }
-    if (slug === "fields-theory") {
-      const num = parseInt(meta.file.slice(0, 4), 10);
-      if (num >= 1 && num <= 7 && starred < 1) {
-        errors.push(`${rel}: normal lesson (1-7) must have at least 1 starred card`);
+    if (course.requireStarredOnCoreLessons) {
+      if (!meta.isExam && !meta.isRefresher && starred < 1) {
+        errors.push(`${rel}: core lesson must have at least 1 starred card`);
       }
-      if (num >= 8 && num <= 10 && (starred > 0 || html.includes("badge star"))) {
+      if ((meta.isExam || meta.isRefresher) && (starred > 0 || html.includes("badge star"))) {
         errors.push(`${rel}: refresher/exam page must have 0 starred cards`);
       }
     }
@@ -188,19 +197,17 @@ for (const course of activeCourses) {
       let markSum = 0;
       const validLabels = new Set(course.lessons.map((l) => l.navLabel));
       cards.forEach((c, idx) => {
-        if (!/id="[^"]+"/.test(c)) errors.push(`${rel} card #${idx}: missing id`);
-        if (!/data-q="[^"]+"/.test(c)) errors.push(`${rel} card #${idx}: missing data-q`);
-        const mAttr = c.match(/data-marks="([^"]*)"/);
-        if (!mAttr || Number.isNaN(parseFloat(mAttr[1]))) {
+        if (!c.id) errors.push(`${rel} card #${idx}: missing id`);
+        if (!c.dataQ) errors.push(`${rel} card #${idx}: missing data-q`);
+        if (c.dataMarks === null || Number.isNaN(parseFloat(c.dataMarks))) {
           errors.push(`${rel} card #${idx}: missing or non-numeric data-marks`);
         } else {
-          markSum += parseFloat(mAttr[1]);
+          markSum += parseFloat(c.dataMarks);
         }
-        const rAttr = c.match(/data-refs="([^"]*)"/);
-        if (!rAttr || !rAttr[1].trim()) {
+        if (!c.dataRefs || !c.dataRefs.trim()) {
           errors.push(`${rel} card #${idx}: missing data-refs`);
         } else {
-          for (const k of rAttr[1].split(",").map((s) => s.trim()).filter(Boolean)) {
+          for (const k of c.dataRefs.split(",").map((s) => s.trim()).filter(Boolean)) {
             if (!validLabels.has(k)) {
               errors.push(`${rel} card #${idx}: unknown data-refs key ${JSON.stringify(k)}`);
             }
@@ -219,7 +226,8 @@ for (const course of activeCourses) {
     errors.push(`Missing cheat sheet: ${csRel}`);
   } else {
     const csHtml = read(csRel);
-    const fcIds = [...csHtml.matchAll(/data-fc-id="([^"]+)"/g)].map((m) => m[1]);
+    const csPage = inspectCourseHtml(csHtml);
+    const fcIds = csPage.flashcards.map((fc) => fc.id);
     totalFlashcardsVerified += fcIds.length;
     if (fcIds.length !== course.cheatSheet.flashcards) {
       errors.push(
@@ -229,11 +237,7 @@ for (const course of activeCourses) {
     if (new Set(fcIds).size !== fcIds.length) {
       errors.push(`${csRel}: duplicate data-fc-id detected`);
     }
-    const starredFcIds = [
-      ...csHtml.matchAll(
-        /<div class="fc-card[^"]*"[^>]*data-fc-id="([^"]+)"[^>]*data-star="true"|<div class="fc-card[^"]*"[^>]*data-star="true"[^>]*data-fc-id="([^"]+)"/g
-      ),
-    ].map((m) => m[1] || m[2]);
+    const starredFcIds = csPage.flashcards.filter((fc) => fc.isStar).map((fc) => fc.id);
     const expectedStarFc = course.cheatSheet.starredFlashcardIds || [];
     const gotSet = new Set(starredFcIds);
     const expSet = new Set(expectedStarFc);
@@ -245,15 +249,14 @@ for (const course of activeCourses) {
     if (!csHtml.includes('class="cheat-toc no-print"')) {
       errors.push(`${csRel}: missing .cheat-toc quick-jump navigation`);
     }
-    if (slug === "fields-theory") {
-      for (const ch of ["ch25", "ch6", "ch7", "ch8", "ch9"]) {
-        if (!csHtml.includes(`data-chapter="${ch}"`)) {
-          errors.push(`${csRel}: missing .fc-group[data-chapter="${ch}"]`);
-        }
+    const expectedChapters = course.expectedFlashcardChapters || [];
+    for (const ch of expectedChapters) {
+      if (!csPage.flashcardChapters.includes(ch)) {
+        errors.push(`${csRel}: missing .fc-group[data-chapter="${ch}"]`);
       }
-      if (/Zero External Dependencies|Batch 62 Notation/.test(csHtml)) {
-        errors.push(`${csRel}: old hero badges still present`);
-      }
+    }
+    if (/Zero External Dependencies|Batch 62 Notation/.test(csHtml)) {
+      errors.push(`${csRel}: old hero badges still present`);
     }
     const firstSec = csHtml.match(/<section\b[^>]*>/);
     if (!firstSec || !firstSec[0].includes('id="flashcards"')) {
@@ -264,17 +267,23 @@ for (const course of activeCourses) {
   // 3. Common HTML invariants across lessons + reference
   for (const rel of allHtml) {
     const html = read(rel);
-    if (!html.includes(`data-course="${slug}"`)) {
+    const page = inspectCourseHtml(html);
+    if (page.bodyCourse !== slug) {
       errors.push(`${rel}: missing data-course="${slug}" on <body>`);
     }
-    if (!html.includes("../../../assets/course.css") || !html.includes("../../../assets/drills.js")) {
+    const cssHref = SiteRoutes.toAsset("lesson", "course.css");
+    const jsHref = SiteRoutes.toAsset("lesson", "drills.js");
+    if (!page.assetHrefs.includes(cssHref) || !page.assetHrefs.includes(jsHref)) {
       errors.push(`${rel}: missing ../../../assets/ relative links`);
+    }
+    if (page.progressPanel.exists && !page.progressPanel.hasProgressPanelClass) {
+      errors.push(`${rel}: #course-progress-panel must include class "progress-panel"`);
     }
     if (!html.includes('<nav class="topbar no-print" data-topbar></nav>')) {
       errors.push(`${rel}: missing canonical <nav class="topbar no-print" data-topbar></nav>`);
     }
-    if (/<(script|link)\b[^>]*https?:\/\//i.test(html)) {
-      errors.push(`${rel}: must not reference external http/https scripts or stylesheets`);
+    if (page.externalUrls.length > 0) {
+      errors.push(`${rel}: must not reference external http/https URLs (${page.externalUrls.join(", ")})`);
     }
     const noSvg = html.replace(/<svg\b[\s\S]*?<\/svg>/g, "");
     if (/\sstyle="/.test(noSvg)) {
@@ -402,8 +411,7 @@ for (const course of activeCourses) {
     const rel = path.join(lessonDir, meta.file);
     if (!fs.existsSync(path.join(ROOT, rel))) continue;
     const html = read(rel);
-    const num = parseInt(meta.file.slice(0, 4), 10);
-    const isRefresher = slug === "fields-theory" && num === 8;
+    const isRefresher = Boolean(meta.isRefresher);
 
     const cardBlocks = html.match(/<article class="card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || [];
     cardBlocks.forEach((card, idx) => {
