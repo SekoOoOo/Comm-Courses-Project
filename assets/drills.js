@@ -7,36 +7,63 @@
 (function (root) {
   "use strict";
 
-  var COURSE_TOPOLOGY = {
-    cheatSheet: {
-      file: "master-cheat-sheet.html",
-      navLabel: "Cheat Sheet",
+  var COURSES_REGISTRY = [
+    {
+      slug: "fields-theory",
+      status: "active",
+      storagePrefix: "em",
+      code: "ELC34xx",
+      title: "Fields Theory (Electromagnetics)",
+      subtitle: "Ch. 6–9 · Batch 62 · Electrostatics, Magnetostatics & Maxwell",
       brand: "EM Exam Sprint · Ch. 6–9",
-      title: "Master Cheat Sheet",
-      subtitle: "Ch. 2–9 formulas & 48 interactive flashcards",
-      flashcards: 48,
-      starredFlashcardIds: [
-        "ch25-01", "ch25-02", "ch25-03", "ch25-04", "ch25-05",
-        "ch6-03",  "ch6-04",  "ch6-05",  "ch6-06",  "ch6-07", "ch6-08",
-        "ch6-10",  "ch6-11",  "ch6-12",  "ch6-13",  "ch6-15", "ch6-16", "ch6-17",
-        "ch7-01",  "ch7-02",  "ch7-03",  "ch7-04",  "ch7-05", "ch7-06", "ch7-08", "ch7-09",
-        "ch8-01",  "ch8-02",  "ch8-04",  "ch8-05",
-        "ch9-01",  "ch9-02",  "ch9-04",  "ch9-05"
+      cheatSheet: {
+        file: "master-cheat-sheet.html",
+        navLabel: "Cheat Sheet",
+        brand: "EM Exam Sprint · Ch. 6–9",
+        title: "Master Cheat Sheet",
+        subtitle: "Ch. 2–9 formulas & 48 interactive flashcards",
+        flashcards: 48,
+        starredFlashcardIds: [
+          "ch25-01", "ch25-02", "ch25-03", "ch25-04", "ch25-05",
+          "ch6-03",  "ch6-04",  "ch6-05",  "ch6-06",  "ch6-07", "ch6-08",
+          "ch6-10",  "ch6-11",  "ch6-12",  "ch6-13",  "ch6-15", "ch6-16", "ch6-17",
+          "ch7-01",  "ch7-02",  "ch7-03",  "ch7-04",  "ch7-05", "ch7-06", "ch7-08", "ch7-09",
+          "ch8-01",  "ch8-02",  "ch8-04",  "ch8-05",
+          "ch9-01",  "ch9-02",  "ch9-04",  "ch9-05"
+        ]
+      },
+      lessons: [
+        { file: "0001-capacitance-energy-multidielectrics.html", navLabel: "L1",         brand: "EM Exam Sprint · Lesson 1 of 7",     title: "Capacitance, Energy & Multi-Dielectrics", subtitle: "Ch. 6.1–6.3 · Battery rules, series/parallel slabs", regular: 2, starred: 4, isExam: false },
+        { file: "0002-coaxial-spherical-capacitors.html",        navLabel: "L2",         brand: "EM Exam Sprint · Lesson 2 of 7",     title: "Coaxial & Spherical Capacitors", subtitle: "Ch. 6.4 · Cylindrical, spherical & wedge geometries", regular: 4, starred: 3, isExam: false },
+        { file: "0003-poisson-laplace.html",                     navLabel: "L3",         brand: "EM Exam Sprint · Lesson 3 of 7",     title: "Poisson & Laplace Equations", subtitle: "Ch. 6.5 · ∇V, ∇²V in 3 coordinate systems", regular: 2, starred: 3, isExam: false },
+        { file: "0004-biot-savart.html",                         navLabel: "L4",         brand: "EM Exam Sprint · Lesson 4 of 7",     title: "Biot–Savart Law", subtitle: "Ch. 7.1–7.2 · Filaments, loops, Helmholtz & disks", regular: 5, starred: 4, isExam: false },
+        { file: "0005-ampere-curl-flux-potentials.html",         navLabel: "L5",         brand: "EM Exam Sprint · Lesson 5 of 7",     title: "Ampère’s Law, Curl, Flux & Potentials", subtitle: "Ch. 7.3–7.5 · Coax, toroids, curl J & wire-loop flux", regular: 5, starred: 4, isExam: false },
+        { file: "0006-magnetic-forces-inductance-circuits.html", navLabel: "L6",         brand: "EM Exam Sprint · Lesson 6 of 7",     title: "Magnetic Forces, Inductance & Circuits", subtitle: "Ch. 8 · Lorentz force, L, M & air-gap reluctance", regular: 2, starred: 3, isExam: false },
+        { file: "0007-faraday-motional-emf-maxwell.html",        navLabel: "L7",         brand: "EM Exam Sprint · Lesson 7 of 7",     title: "Faraday, Motional EMF & Maxwell", subtitle: "Ch. 9 · Transformer/motional emf & displacement current", regular: 1, starred: 3, isExam: false },
+        { file: "0008-ch2-5-rapid-refresher.html",               navLabel: "Ch. 2–5",    brand: "EM Exam Sprint · Ch. 2–5 Refresher", title: "Ch. 2–5 Rapid Refresher", subtitle: "Part I essentials · Superposition, Gauss & boundaries", regular: 4, starred: 0, isExam: false, isRefresher: true },
+        { file: "0009-exam-final-61.html",                       navLabel: "Final 61",   brand: "EM Exam Sprint · Final 61",          title: "Final Exam 61 (Timed)", subtitle: "100 marks · 180 min · Full Part I & Part II", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
+        { file: "0010-exam-mid-62-61.html",                      navLabel: "Mids 62/61", brand: "EM Exam Sprint · Mids 62/61",        title: "Midterms 62 & 61 (Timed)", subtitle: "65 marks · 120 min · Electrostatics practice", regular: 6, starred: 0, isExam: true, totalMarks: 65,  durationMinutes: 120 }
       ]
     },
-    lessons: [
-      { file: "0001-capacitance-energy-multidielectrics.html", navLabel: "L1",         brand: "EM Exam Sprint · Lesson 1 of 7",     title: "Capacitance, Energy & Multi-Dielectrics", subtitle: "Ch. 6.1–6.3 · Battery rules, series/parallel slabs", regular: 2, starred: 4, isExam: false },
-      { file: "0002-coaxial-spherical-capacitors.html",        navLabel: "L2",         brand: "EM Exam Sprint · Lesson 2 of 7",     title: "Coaxial & Spherical Capacitors", subtitle: "Ch. 6.4 · Cylindrical, spherical & wedge geometries", regular: 4, starred: 3, isExam: false },
-      { file: "0003-poisson-laplace.html",                     navLabel: "L3",         brand: "EM Exam Sprint · Lesson 3 of 7",     title: "Poisson & Laplace Equations", subtitle: "Ch. 6.5 · ∇V, ∇²V in 3 coordinate systems", regular: 2, starred: 3, isExam: false },
-      { file: "0004-biot-savart.html",                         navLabel: "L4",         brand: "EM Exam Sprint · Lesson 4 of 7",     title: "Biot–Savart Law", subtitle: "Ch. 7.1–7.2 · Filaments, loops, Helmholtz & disks", regular: 5, starred: 4, isExam: false },
-      { file: "0005-ampere-curl-flux-potentials.html",         navLabel: "L5",         brand: "EM Exam Sprint · Lesson 5 of 7",     title: "Ampère’s Law, Curl, Flux & Potentials", subtitle: "Ch. 7.3–7.5 · Coax, toroids, curl J & wire-loop flux", regular: 5, starred: 4, isExam: false },
-      { file: "0006-magnetic-forces-inductance-circuits.html", navLabel: "L6",         brand: "EM Exam Sprint · Lesson 6 of 7",     title: "Magnetic Forces, Inductance & Circuits", subtitle: "Ch. 8 · Lorentz force, L, M & air-gap reluctance", regular: 2, starred: 3, isExam: false },
-      { file: "0007-faraday-motional-emf-maxwell.html",        navLabel: "L7",         brand: "EM Exam Sprint · Lesson 7 of 7",     title: "Faraday, Motional EMF & Maxwell", subtitle: "Ch. 9 · Transformer/motional emf & displacement current", regular: 1, starred: 3, isExam: false },
-      { file: "0008-ch2-5-rapid-refresher.html",               navLabel: "Ch. 2–5",    brand: "EM Exam Sprint · Ch. 2–5 Refresher", title: "Ch. 2–5 Rapid Refresher", subtitle: "Part I essentials · Superposition, Gauss & boundaries", regular: 4, starred: 0, isExam: false, isRefresher: true },
-      { file: "0009-exam-final-61.html",                       navLabel: "Final 61",   brand: "EM Exam Sprint · Final 61",          title: "Final Exam 61 (Timed)", subtitle: "100 marks · 180 min · Full Part I & Part II", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
-      { file: "0010-exam-mid-62-61.html",                      navLabel: "Mids 62/61", brand: "EM Exam Sprint · Mids 62/61",        title: "Midterms 62 & 61 (Timed)", subtitle: "65 marks · 120 min · Electrostatics practice", regular: 6, starred: 0, isExam: true, totalMarks: 65,  durationMinutes: 120 }
-    ]
-  };
+    {
+      slug: "telecommunication",
+      status: "coming_soon",
+      storagePrefix: "telecom",
+      code: "ELC3407",
+      title: "Telecommunication Systems",
+      subtitle: "Part I & Part II · RF, TV, MPEG & Error Control",
+      brand: "Telecom Exam Sprint",
+      cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", brand: "Telecom Exam Sprint", title: "Master Cheat Sheet", subtitle: "Part I & Part II formulas & flashcards", flashcards: 0, starredFlashcardIds: [] },
+      lessons: []
+    },
+    { slug: "antenna", status: "coming_soon", storagePrefix: "antenna", code: "", title: "Antenna", subtitle: "Coming soon", brand: "Antenna", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "control-systems", status: "coming_soon", storagePrefix: "ctrl", code: "", title: "Control Systems", subtitle: "Coming soon", brand: "Control Systems", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "digital-electronics", status: "coming_soon", storagePrefix: "de", code: "", title: "Digital Electronics", subtitle: "Coming soon", brand: "Digital Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "opto-electronics", status: "coming_soon", storagePrefix: "opto", code: "", title: "Opto-Electronics", subtitle: "Coming soon", brand: "Opto-Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "project-management", status: "coming_soon", storagePrefix: "pm", code: "", title: "Project Management", subtitle: "Coming soon", brand: "Project Management", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] }
+  ];
+
+  var COURSE_TOPOLOGY = COURSES_REGISTRY[0];
 
   var FC_STORAGE_KEY = "em_cheatsheet_fc_v1";
   var DARK_STORAGE_KEY = "em_dark_mode";
@@ -51,6 +78,10 @@
      ------------------------------------------------------------------------ */
   function createCourseEngine(storageAdapter, topology) {
     var topo = topology || COURSE_TOPOLOGY;
+    var prefix = topo.storagePrefix || "em";
+    var solvedPrefix = prefix + "_solved_v2::";
+    var fcStorageKey = prefix + "_cheatsheet_fc_v1";
+    var timerPrefix = prefix + "_exam_timer_v1::";
     var store = storageAdapter || {
       getItem: function () { return null; },
       setItem: function () {}
@@ -101,12 +132,12 @@
     }
 
     function loadLessonState(file, legacyPathname) {
-      var v2Key = "em_solved_v2::" + file;
+      var v2Key = solvedPrefix + file;
       var data = readJSON(v2Key, null);
       if (data && typeof data === "object" && Array.isArray(data.solvedIds)) {
         return data;
       }
-      if (legacyPathname) {
+      if (prefix === "em" && legacyPathname) {
         var legacy = readJSON("em_solved::" + legacyPathname, null);
         if (legacy && typeof legacy === "object") {
           var ids = Object.keys(legacy).filter(function (k) { return !!legacy[k]; });
@@ -160,7 +191,7 @@
         earnedMarks: earnedMarks,
         totalMarks: totalMarks
       };
-      writeJSON("em_solved_v2::" + file, state);
+      writeJSON(solvedPrefix + file, state);
       return state;
     }
 
@@ -328,7 +359,7 @@
     }
 
     function loadFlashcardState() {
-      var data = readJSON(FC_STORAGE_KEY, null);
+      var data = readJSON(fcStorageKey, null);
       return (data && typeof data === "object") ? data : {};
     }
 
@@ -339,7 +370,7 @@
       } else {
         delete fcState[id];
       }
-      writeJSON(FC_STORAGE_KEY, fcState);
+      writeJSON(fcStorageKey, fcState);
       return fcState;
     }
 
@@ -351,7 +382,7 @@
     }
 
     function resetFlashcardState() {
-      writeJSON(FC_STORAGE_KEY, {});
+      writeJSON(fcStorageKey, {});
       return {};
     }
 
@@ -669,9 +700,33 @@
         });
       }
       if (!cheatInserted) links.push(cheatLink);
+      var lessonDropdown = [];
+      var examDropdown = [];
+      for (var d = 0; d < topo.lessons.length; d++) {
+        var lm = topo.lessons[d];
+        var dItem = {
+          file: lm.file,
+          label: lm.navLabel,
+          title: lm.title || lm.navLabel,
+          href: resolvePageHref(currentFile, lm.file),
+          isActive: lm.file === currentFile,
+          isMastered: !!mastered[lm.file]
+        };
+        if (lm.isExam) examDropdown.push(dItem);
+        else lessonDropdown.push(dItem);
+      }
+      var adj = isHub ? { prev: null, next: null } : getAdjacentPages(currentFile);
+      var dashboardHref = isHub ? "../../index.html" : "../../../index.html";
       return {
         brand: brand,
         brandHref: resolvePageHref(currentFile, "index.html"),
+        dashboardHref: dashboardHref,
+        hubLink: links[0],
+        cheatSheetLink: cheatLink,
+        lessonDropdown: lessonDropdown,
+        examDropdown: examDropdown,
+        prev: adj.prev,
+        next: adj.next,
         links: links
       };
     }
@@ -752,7 +807,7 @@
     function loadExamTimer(file) {
       var meta = findLessonMeta(file);
       var defaultSec = (meta && meta.durationMinutes) ? meta.durationMinutes * 60 : 0;
-      var data = readJSON("em_exam_timer_v1::" + file, null);
+      var data = readJSON(timerPrefix + file, null);
       if (data && typeof data === "object" && typeof data.remainingSec === "number") {
         return {
           remainingSec: Math.max(0, data.remainingSec),
@@ -764,7 +819,7 @@
     }
 
     function saveExamTimer(file, state) {
-      writeJSON("em_exam_timer_v1::" + file, {
+      writeJSON(timerPrefix + file, {
         remainingSec: Math.max(0, Math.floor(Number(state.remainingSec || 0))),
         running: !!state.running,
         updatedAt: Number(state.updatedAt || 0)
@@ -864,13 +919,50 @@
     };
   }
 
+  function buildDashboardModel(storageAdapter, coursesRegistry) {
+    var registry = coursesRegistry || COURSES_REGISTRY;
+    var active = [];
+    var comingSoon = [];
+    for (var i = 0; i < registry.length; i++) {
+      var c = registry[i];
+      if (c.status === "active") {
+        var eng = createCourseEngine(storageAdapter, c);
+        var stats = eng.computeProgressStats();
+        var mastered = eng.getMasteredFiles(85);
+        var totalMasterable = (c.lessons ? c.lessons.length : 0) + (c.cheatSheet ? 1 : 0);
+        var masteredCount = Object.keys(mastered).length;
+        active.push({
+          slug: c.slug,
+          code: c.code || "",
+          title: c.title || c.slug,
+          subtitle: c.subtitle || "",
+          href: "courses/" + c.slug + "/index.html",
+          allLessonsPct: stats.allLessonsPct,
+          revisionPct: stats.revisionPct,
+          masteredCount: masteredCount,
+          totalMasterable: totalMasterable
+        });
+      } else {
+        comingSoon.push({
+          slug: c.slug,
+          code: c.code || "",
+          title: c.title || c.slug,
+          subtitle: c.subtitle || "Coming soon"
+        });
+      }
+    }
+    return { active: active, comingSoon: comingSoon };
+  }
+
   /* ------------------------------------------------------------------------
      Node.js / CommonJS export
      ------------------------------------------------------------------------ */
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
+      COURSES_REGISTRY: COURSES_REGISTRY,
       COURSE_TOPOLOGY: COURSE_TOPOLOGY,
-      createCourseEngine: createCourseEngine
+      createCourseEngine: createCourseEngine,
+      buildDashboardModel: buildDashboardModel
     };
   }
 
@@ -923,32 +1015,135 @@
     });
   }
 
+  function buildDropdownEl(label, items) {
+    var wrap = document.createElement("div");
+    wrap.className = "topbar-dropdown";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "topbar-dropdown-btn";
+    btn.setAttribute("aria-haspopup", "true");
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = label + " ▾";
+    var menu = document.createElement("div");
+    menu.className = "topbar-dropdown-menu";
+    menu.setAttribute("role", "menu");
+    items.forEach(function (item) {
+      var a = document.createElement("a");
+      a.href = item.href;
+      a.setAttribute("role", "menuitem");
+      a.setAttribute("data-nav-file", item.file);
+      a.textContent = item.label + (item.title && item.title !== item.label ? " · " + item.title : "");
+      if (item.isActive) a.classList.add("is-active");
+      if (item.isMastered) a.classList.add("is-mastered");
+      menu.appendChild(a);
+    });
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    return wrap;
+  }
+
   function mountTopbar(engine, file) {
     var navHost = document.querySelector("nav.topbar[data-topbar]");
     if (!navHost) return;
 
+    var isDashboard = document.body && document.body.getAttribute("data-page") === "dashboard";
+    if (isDashboard) {
+      var dBrand = document.createElement("span");
+      dBrand.className = "topbar-brand";
+      dBrand.textContent = "3rd Year · Before-Exam Courses";
+
+      var dNav = document.createElement("div");
+      dNav.className = "topbar-nav";
+      var dActions = document.createElement("div");
+      dActions.className = "topbar-actions";
+
+      var dDarkBtn = document.createElement("button");
+      dDarkBtn.type = "button";
+      dDarkBtn.id = "dark-mode-toggle";
+      dDarkBtn.className = "topbar-icon-btn";
+      dDarkBtn.addEventListener("click", function () {
+        var next = !document.body.classList.contains("dark-mode");
+        applyDarkMode(next);
+        engine.setDarkMode(next);
+      });
+      dActions.appendChild(dDarkBtn);
+      dNav.appendChild(dActions);
+
+      navHost.innerHTML = "";
+      navHost.appendChild(dBrand);
+      navHost.appendChild(dNav);
+      applyDarkMode(engine.getDarkMode());
+      return;
+    }
+
     var model = engine.buildTopbarModel(file);
 
-    var brand = document.createElement("div");
+    var leftWrap = document.createElement("div");
+    leftWrap.className = "topbar-left";
+
+    var backLink = document.createElement("a");
+    backLink.className = "topbar-back";
+    backLink.href = model.dashboardHref || "index.html";
+    backLink.setAttribute("aria-label", "Back to Main Dashboard");
+    backLink.setAttribute("title", "Back to Main Dashboard");
+    backLink.textContent = "←";
+    leftWrap.appendChild(backLink);
+
+    var brand = document.createElement("span");
     brand.className = "topbar-brand";
-    var brandLink = document.createElement("a");
-    brandLink.className = "topbar-brand-link";
-    brandLink.href = model.brandHref || "index.html";
-    brandLink.textContent = model.brand;
-    brand.appendChild(brandLink);
+    brand.textContent = model.brand;
+    leftWrap.appendChild(brand);
 
     var linksWrap = document.createElement("div");
     linksWrap.className = "topbar-nav";
 
-    model.links.forEach(function (item) {
-      var a = document.createElement("a");
-      a.href = item.href;
-      a.textContent = item.label;
-      a.setAttribute("data-nav-file", item.file);
-      if (item.isActive) a.classList.add("active");
-      if (item.isMastered) a.classList.add("is-mastered");
-      linksWrap.appendChild(a);
-    });
+    if (model.hubLink) {
+      var hubA = document.createElement("a");
+      hubA.href = model.hubLink.href;
+      hubA.textContent = "Hub";
+      hubA.setAttribute("data-nav-file", model.hubLink.file);
+      if (model.hubLink.isActive) hubA.classList.add("active");
+      linksWrap.appendChild(hubA);
+    }
+
+    if (model.prev) {
+      var prevA = document.createElement("a");
+      prevA.href = model.prev.href;
+      prevA.textContent = "← Prev";
+      prevA.title = model.prev.label;
+      linksWrap.appendChild(prevA);
+    }
+
+    if (model.next) {
+      var nextA = document.createElement("a");
+      nextA.href = model.next.href;
+      nextA.textContent = "Next →";
+      nextA.title = model.next.label;
+      linksWrap.appendChild(nextA);
+    }
+
+    if (model.lessonDropdown && model.lessonDropdown.length) {
+      linksWrap.appendChild(buildDropdownEl("Lessons", model.lessonDropdown));
+    }
+
+    if (model.examDropdown && model.examDropdown.length) {
+      linksWrap.appendChild(buildDropdownEl("Exams", model.examDropdown));
+    }
+
+    if (model.cheatSheetLink) {
+      var csA = document.createElement("a");
+      csA.href = model.cheatSheetLink.href;
+      csA.textContent = model.cheatSheetLink.label || "Cheat Sheet";
+      csA.setAttribute("data-nav-file", model.cheatSheetLink.file);
+      if (model.cheatSheetLink.isActive) csA.classList.add("active");
+      if (model.cheatSheetLink.isMastered) csA.classList.add("is-mastered");
+      linksWrap.appendChild(csA);
+    }
 
     var actionsWrap = document.createElement("div");
     actionsWrap.className = "topbar-actions";
@@ -978,8 +1173,16 @@
     linksWrap.appendChild(actionsWrap);
 
     navHost.innerHTML = "";
-    navHost.appendChild(brand);
+    navHost.appendChild(leftWrap);
     navHost.appendChild(linksWrap);
+
+    document.addEventListener("click", function () {
+      navHost.querySelectorAll(".topbar-dropdown.is-open").forEach(function (dd) {
+        dd.classList.remove("is-open");
+        var b = dd.querySelector(".topbar-dropdown-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+    });
 
     applyDarkMode(engine.getDarkMode());
     updateTopbarMastery(engine);
@@ -1786,10 +1989,62 @@
     main.appendChild(nav);
   }
 
+  function findCourseBySlug(slug) {
+    for (var i = 0; i < COURSES_REGISTRY.length; i++) {
+      if (COURSES_REGISTRY[i].slug === slug) return COURSES_REGISTRY[i];
+    }
+    return COURSE_TOPOLOGY;
+  }
+
+  function renderMainDashboard(container, model) {
+    if (!container || !model) return;
+    var activeHtml = (model.active || []).map(function (c) {
+      return '<a class="dash-card" href="' + c.href + '">' +
+        '<div class="dash-card-head">' +
+          '<span class="dash-card-title">' + c.title + '</span>' +
+          (c.code ? '<span class="badge">' + c.code + '</span>' : '') +
+        '</div>' +
+        '<div class="dash-card-sub">' + c.subtitle + '</div>' +
+        '<div class="dash-stats">' +
+          '<span>Lessons <strong>' + c.allLessonsPct + '%</strong></span>' +
+          '<span>Revision <strong>' + c.revisionPct + '%</strong></span>' +
+          '<span>Mastered <strong>' + c.masteredCount + '/' + c.totalMasterable + '</strong></span>' +
+        '</div>' +
+        '<div class="prog-track">' +
+          '<div class="prog-fill prog-fill-all-lessons" style="width:' + c.allLessonsPct + '%"></div>' +
+        '</div>' +
+      '</a>';
+    }).join("");
+
+    var comingHtml = (model.comingSoon || []).map(function (c) {
+      return '<div class="dash-card is-coming-soon" aria-disabled="true">' +
+        '<div class="dash-card-head">' +
+          '<span class="dash-card-title">' + c.title + '</span>' +
+          '<span class="badge">Coming Soon</span>' +
+        '</div>' +
+        '<div class="dash-card-sub">' + c.subtitle + '</div>' +
+      '</div>';
+    }).join("");
+
+    container.innerHTML =
+      '<div class="dash-grid">' + activeHtml + comingHtml + '</div>';
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    var engine = createCourseEngine(createBrowserStorageAdapter(), COURSE_TOPOLOGY);
+    var storage = createBrowserStorageAdapter();
+    var isDashboard = document.body && document.body.getAttribute("data-page") === "dashboard";
+    var courseSlug = document.body ? document.body.getAttribute("data-course") : "";
+    var activeTopology = courseSlug ? findCourseBySlug(courseSlug) : COURSE_TOPOLOGY;
+    var engine = createCourseEngine(storage, activeTopology);
     var file = currentFileName();
     mountTopbar(engine, file);
+    if (isDashboard) {
+      var dashHost = document.querySelector("[data-dashboard]");
+      if (dashHost) {
+        renderMainDashboard(dashHost, buildDashboardModel(storage, COURSES_REGISTRY));
+      }
+      return;
+    }
     initNumericChecks(engine);
     initSteps();
     var cardData = extractCardSpecs();

@@ -2,7 +2,12 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { COURSE_TOPOLOGY, createCourseEngine } = require("../assets/drills.js");
+const {
+  COURSE_TOPOLOGY,
+  COURSES_REGISTRY,
+  createCourseEngine,
+  buildDashboardModel
+} = require("../assets/drills.js");
 
 function createMemoryStorage(seed = {}) {
   const map = new Map(Object.entries(seed));
@@ -548,4 +553,157 @@ test("Hub page: resolvePageHref, buildTopbarModel, buildProgressPanelModel, and 
   assert.equal(hub.revisionItems.length, 4);
   assert.equal(hub.revisionItems[0].href, "reference/master-cheat-sheet.html");
   assert.equal(hub.nextRecommended.file, "0002-coaxial-spherical-capacitors.html");
+});
+
+test("COURSES_REGISTRY exports active Fields Theory, Telecom placeholder, and 5 Coming Soon subjects", () => {
+  assert.ok(Array.isArray(COURSES_REGISTRY));
+  assert.equal(COURSES_REGISTRY.length, 7);
+
+  const bySlug = Object.fromEntries(COURSES_REGISTRY.map((c) => [c.slug, c]));
+  assert.equal(bySlug["fields-theory"].status, "active");
+  assert.equal(bySlug["fields-theory"].storagePrefix, "em");
+  assert.equal(bySlug["fields-theory"], COURSE_TOPOLOGY);
+
+  assert.equal(bySlug["telecommunication"].status, "coming_soon");
+  assert.equal(bySlug["telecommunication"].storagePrefix, "telecom");
+  assert.equal(bySlug["telecommunication"].code, "ELC3407");
+
+  const comingSoonSlugs = [
+    "antenna",
+    "control-systems",
+    "digital-electronics",
+    "opto-electronics",
+    "project-management"
+  ];
+  for (const s of comingSoonSlugs) {
+    assert.equal(bySlug[s].status, "coming_soon", `${s} should be coming_soon`);
+  }
+});
+
+test("createCourseEngine isolates solved, flashcard, and timer keys by storagePrefix while sharing em_dark_mode", () => {
+  const store = createMemoryStorage();
+  const emTopo = {
+    slug: "fields-theory",
+    storagePrefix: "em",
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2 },
+    lessons: [{ file: "l1.html", regular: 2, starred: 0, isExam: false }]
+  };
+  const telTopo = {
+    slug: "telecommunication",
+    storagePrefix: "telecom",
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2 },
+    lessons: [{ file: "l1.html", regular: 2, starred: 0, isExam: false }]
+  };
+
+  const em = createCourseEngine(store, emTopo);
+  const tel = createCourseEngine(store, telTopo);
+
+  em.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true });
+  tel.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true, "1": true });
+  em.setFlashcardState("c1", "got");
+  tel.setFlashcardState("c1", "missed");
+
+  assert.deepEqual(em.loadLessonState("l1.html").solvedIds, ["0"]);
+  assert.deepEqual(tel.loadLessonState("l1.html").solvedIds, ["0", "1"]);
+  assert.equal(em.loadFlashcardState().c1, "got");
+  assert.equal(tel.loadFlashcardState().c1, "missed");
+
+  assert.ok(store.getItem("em_solved_v2::l1.html"));
+  assert.ok(store.getItem("telecom_solved_v2::l1.html"));
+  assert.ok(store.getItem("em_cheatsheet_fc_v1"));
+  assert.ok(store.getItem("telecom_cheatsheet_fc_v1"));
+
+  // Dark mode is shared globally via em_dark_mode
+  tel.setDarkMode(true);
+  assert.equal(em.getDarkMode(), true);
+  assert.equal(store.getItem("em_dark_mode"), "1");
+});
+
+test("buildDashboardModel returns active cards with live stats and comingSoon cards", () => {
+  const store = createMemoryStorage();
+  const registry = [
+    {
+      slug: "fields-theory",
+      status: "active",
+      storagePrefix: "em",
+      code: "ELC34xx",
+      title: "Fields Theory (Electromagnetics)",
+      subtitle: "Ch. 6–9",
+      brand: "EM",
+      cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2, starredFlashcardIds: [] },
+      lessons: [
+        { file: "l1.html", regular: 2, starred: 0, isExam: false },
+        { file: "e1.html", regular: 2, starred: 0, isExam: true }
+      ]
+    },
+    {
+      slug: "antenna",
+      status: "coming_soon",
+      storagePrefix: "antenna",
+      code: "",
+      title: "Antenna",
+      subtitle: "Coming soon",
+      brand: "Antenna",
+      cheatSheet: { file: "master-cheat-sheet.html", flashcards: 0, starredFlashcardIds: [] },
+      lessons: []
+    }
+  ];
+
+  const em = createCourseEngine(store, registry[0]);
+  em.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true, "1": true });
+  em.setFlashcardState("c1", "got");
+  em.setFlashcardState("c2", "got");
+
+  const model = buildDashboardModel(store, registry);
+  assert.equal(model.active.length, 1);
+  assert.equal(model.comingSoon.length, 1);
+
+  const card = model.active[0];
+  assert.equal(card.slug, "fields-theory");
+  assert.equal(card.code, "ELC34xx");
+  assert.equal(card.title, "Fields Theory (Electromagnetics)");
+  assert.equal(card.subtitle, "Ch. 6–9");
+  assert.equal(card.href, "courses/fields-theory/index.html");
+  assert.equal(card.allLessonsPct, 100);
+  assert.equal(card.revisionPct, 50); // Cheat Sheet 100%, E1 0% -> 50%
+  assert.equal(card.masteredCount, 2); // l1 + cheatSheet mastered
+  assert.equal(card.totalMasterable, 3); // l1 + e1 + cheatSheet
+
+  assert.equal(model.comingSoon[0].slug, "antenna");
+  assert.equal(model.comingSoon[0].title, "Antenna");
+});
+
+test("buildTopbarModel exposes unified dashboardHref, prev/next, Lessons dropdown, Exams dropdown, and Cheat Sheet link", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // Mark L1 100% solved
+  engine.saveLessonState("0001-capacitance-energy-multidielectrics.html", [
+    { id: "0", isStar: true }, { id: "1", isStar: true },
+    { id: "2", isStar: true }, { id: "3", isStar: true },
+    { id: "4", isStar: false }, { id: "5", isStar: false },
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true });
+
+  const fromHub = engine.buildTopbarModel("index.html");
+  assert.equal(fromHub.dashboardHref, "../../index.html");
+  assert.equal(fromHub.hubLink.isActive, true);
+  assert.equal(fromHub.lessonDropdown.length, 8); // L1–L7 + Ch. 2–5 refresher
+  assert.equal(fromHub.lessonDropdown[0].isMastered, true);
+  assert.equal(fromHub.examDropdown.length, 2); // Final 61 + Mids 62/61
+  assert.equal(fromHub.cheatSheetLink.href, "reference/master-cheat-sheet.html");
+  assert.equal(fromHub.prev, null);
+  assert.equal(fromHub.next, null);
+
+  const fromL1 = engine.buildTopbarModel("0001-capacitance-energy-multidielectrics.html");
+  assert.equal(fromL1.dashboardHref, "../../../index.html");
+  assert.equal(fromL1.lessonDropdown[0].isActive, true);
+  assert.equal(fromL1.lessonDropdown[0].isMastered, true);
+  assert.equal(fromL1.prev.href, "../reference/master-cheat-sheet.html");
+  assert.equal(fromL1.next.href, "0002-coaxial-spherical-capacitors.html");
+
+  const fromCS = engine.buildTopbarModel("master-cheat-sheet.html");
+  assert.equal(fromCS.dashboardHref, "../../../index.html");
+  assert.equal(fromCS.cheatSheetLink.isActive, true);
+  assert.equal(fromCS.prev, null);
+  assert.equal(fromCS.next.href, "../lessons/0001-capacitance-energy-multidielectrics.html");
 });
