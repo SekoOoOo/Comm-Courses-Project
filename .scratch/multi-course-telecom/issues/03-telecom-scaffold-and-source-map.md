@@ -4,9 +4,9 @@
 
 **Blocked by:** 02: Migrate Fields Theory to courses/fields-theory and launch Main Dashboard
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Comprehensive source notes saved to scratch covering Part I, Part II, Sheets 1–3, and every distinct Midterm/Final exam
-- [ ] `courses/telecommunication/index.html` (Hub) and `courses/telecommunication/reference/master-cheat-sheet.html` shell created with `data-course="telecommunication"`
-- [ ] `telecommunication` marked `status: "active"` in `COURSES_REGISTRY` with `storagePrefix: "telecom"` so it appears as a clickable card on the Main Dashboard
-- [ ] `npm test` passes with 0 errors
+- [x] Comprehensive source notes saved to scratch covering Part I, Part II, Sheets 1–3, and every distinct Midterm/Final exam
+- [x] `courses/telecommunication/index.html` (Hub) and `courses/telecommunication/reference/master-cheat-sheet.html` shell created with `data-course="telecommunication"`
+- [x] `telecommunication` marked `status: "active"` in `COURSES_REGISTRY` with `storagePrefix: "telecom"` so it appears as a clickable card on the Main Dashboard
+- [x] `npm test` passes with 0 errors

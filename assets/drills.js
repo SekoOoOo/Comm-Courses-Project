@@ -47,13 +47,13 @@
     },
     {
       slug: "telecommunication",
-      status: "coming_soon",
+      status: "active",
       storagePrefix: "telecom",
       code: "ELC3407",
       title: "Telecommunication Systems",
       subtitle: "Part I & Part II · RF, TV, MPEG & Error Control",
       brand: "Telecom Exam Sprint",
-      cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", brand: "Telecom Exam Sprint", title: "Master Cheat Sheet", subtitle: "Part I & Part II formulas & flashcards", flashcards: 0, starredFlashcardIds: [] },
+      cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", brand: "Telecom Exam Sprint", title: "Master Cheat Sheet", subtitle: "Part I & II formulas, standards & flashcards", flashcards: 0, starredFlashcardIds: [] },
       lessons: []
     },
     { slug: "antenna", status: "coming_soon", storagePrefix: "antenna", code: "", title: "Antenna", subtitle: "Coming soon", brand: "Antenna", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },

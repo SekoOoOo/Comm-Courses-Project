@@ -564,7 +564,7 @@ test("COURSES_REGISTRY exports active Fields Theory, Telecom placeholder, and 5 
   assert.equal(bySlug["fields-theory"].storagePrefix, "em");
   assert.equal(bySlug["fields-theory"], COURSE_TOPOLOGY);
 
-  assert.equal(bySlug["telecommunication"].status, "coming_soon");
+  assert.equal(bySlug["telecommunication"].status, "active");
   assert.equal(bySlug["telecommunication"].storagePrefix, "telecom");
   assert.equal(bySlug["telecommunication"].code, "ELC3407");
 
