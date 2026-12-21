@@ -42,15 +42,44 @@ function inspectCourseHtml(html) {
   };
 
   const cards = [];
-  for (const m of src.matchAll(/<article\b[^>]*\bclass="[^"]*\bcard\b[^"]*"[^>]*>/gi)) {
-    const tag = m[0];
+  for (const m of src.matchAll(/<article\b[^>]*\bclass="[^"]*\bcard\b[^"]*"[^>]*>[\s\S]*?<\/article>/gi)) {
+    const block = m[0];
+    const openMatch = block.match(/<article\b[^>]*>/i);
+    const tag = openMatch ? openMatch[0] : block;
+    const cardMeta = block.match(/<div class="meta-row">([\s\S]*?)<\/div>/);
+    const badges = cardMeta
+      ? [...cardMeta[1].matchAll(/<span class="([^"]*badge[^"]*)">([\s\S]*?)<\/span>/g)].map((bm) => ({
+          cls: bm[1].trim(),
+          text: bm[2]
+            .replace(/<[^>]+>/g, "")
+            .replace(/&middot;/g, "·")
+            .replace(/&times;/g, "×")
+            .replace(/&#9733;/g, "★")
+            .replace(/\s+/g, " ")
+            .trim(),
+        }))
+      : null;
+
+    const hasStepsContainer = /<div class="steps-container"[^>]*\bdata-steps\b/.test(block);
+    const stepsContainer = block.match(
+      /<div class="steps-container"[^>]*\bdata-steps\b[^>]*>([\s\S]*?)<\/div>\s*<\/article>/
+    );
+    const stepsSrc = stepsContainer ? stepsContainer[1] : block;
+    const steps = hasStepsContainer
+      ? stepsSrc.split(/<div class="step-item">/).slice(1)
+      : [];
+
     cards.push({
       tag,
+      html: block,
       id: getAttr(tag, "id"),
       isStar: getAttr(tag, "data-star") === "true",
       dataQ: getAttr(tag, "data-q"),
       dataMarks: getAttr(tag, "data-marks"),
       dataRefs: getAttr(tag, "data-refs"),
+      badges,
+      hasStepsContainer,
+      steps,
     });
   }
 

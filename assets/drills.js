@@ -19,6 +19,7 @@
       hubBrand: "EM Exam Sprint · Course Hub",
       expectedFlashcardChapters: ["ch25", "ch6", "ch7", "ch8", "ch9"],
       requireStarredOnCoreLessons: true,
+      requireSheetExamHeroBadges: true,
       cheatSheet: {
         file: "master-cheat-sheet.html",
         navLabel: "Cheat Sheet",
@@ -1009,6 +1010,89 @@
   }
 
   /* ------------------------------------------------------------------------
+     Subbar Controller (DOM-adapter seam for topbar drawers)
+     ------------------------------------------------------------------------ */
+  function createSubbarController(navHost, doc) {
+    var entries = [];
+
+    function closeAll() {
+      entries.forEach(function (entry) {
+        entry.subbar.classList.remove("is-open");
+        entry.btn.classList.remove("is-active");
+        entry.btn.setAttribute("aria-expanded", "false");
+      });
+      navHost.classList.remove("has-open-subbar");
+    }
+
+    function add(label, key, items) {
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "topbar-subbar-btn";
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("data-subbar-toggle", key);
+      btn.textContent = label + " ▾";
+
+      var subbar = doc.createElement("div");
+      subbar.className = "topbar-subbar";
+      subbar.setAttribute("data-subbar", key);
+      subbar.setAttribute("role", "navigation");
+      subbar.setAttribute("aria-label", label + " navigation");
+      items.forEach(function (item) {
+        var a = doc.createElement("a");
+        a.href = item.href;
+        a.setAttribute("data-nav-file", item.file);
+        a.textContent = item.label;
+        if (item.title && item.title !== item.label) {
+          a.title = item.title;
+        }
+        if (item.isActive) a.classList.add("is-active");
+        if (item.isMastered) a.classList.add("is-mastered");
+        subbar.appendChild(a);
+      });
+
+      var entry = { btn: btn, subbar: subbar };
+      entries.push(entry);
+
+      btn.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var willOpen = !subbar.classList.contains("is-open");
+        closeAll();
+        if (willOpen) {
+          subbar.classList.add("is-open");
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-expanded", "true");
+          navHost.classList.add("has-open-subbar");
+        }
+      });
+
+      return entry;
+    }
+
+    function mountSubbars() {
+      entries.forEach(function (entry) {
+        navHost.appendChild(entry.subbar);
+      });
+    }
+
+    function bindGlobalDismiss() {
+      doc.addEventListener("click", function (e) {
+        if (!navHost.contains(e.target)) closeAll();
+      });
+      doc.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAll();
+      });
+    }
+
+    return {
+      add: add,
+      closeAll: closeAll,
+      mountSubbars: mountSubbars,
+      bindGlobalDismiss: bindGlobalDismiss
+    };
+  }
+
+  /* ------------------------------------------------------------------------
      Node.js / CommonJS export
      ------------------------------------------------------------------------ */
   if (typeof module !== "undefined" && module.exports) {
@@ -1017,6 +1101,7 @@
       COURSE_TOPOLOGY: COURSE_TOPOLOGY,
       SiteRoutes: SiteRoutes,
       createCourseEngine: createCourseEngine,
+      createSubbarController: createSubbarController,
       buildDashboardModel: buildDashboardModel
     };
   }
@@ -1044,6 +1129,7 @@
     };
   }
 
+  var ICON_BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
   var ICON_SUN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
   var ICON_MOON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
   var ICON_PRINT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
@@ -1070,46 +1156,17 @@
     });
   }
 
-  function buildDropdownEl(label, items) {
-    var wrap = document.createElement("div");
-    wrap.className = "topbar-dropdown";
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "topbar-dropdown-btn";
-    btn.setAttribute("aria-haspopup", "true");
-    btn.setAttribute("aria-expanded", "false");
-    btn.textContent = label + " ▾";
-    var menu = document.createElement("div");
-    menu.className = "topbar-dropdown-menu";
-    menu.setAttribute("role", "menu");
-    items.forEach(function (item) {
-      var a = document.createElement("a");
-      a.href = item.href;
-      a.setAttribute("role", "menuitem");
-      a.setAttribute("data-nav-file", item.file);
-      a.textContent = item.label + (item.title && item.title !== item.label ? " · " + item.title : "");
-      if (item.isActive) a.classList.add("is-active");
-      if (item.isMastered) a.classList.add("is-mastered");
-      menu.appendChild(a);
+  function createDarkModeButton(engine) {
+    var darkBtn = document.createElement("button");
+    darkBtn.type = "button";
+    darkBtn.id = "dark-mode-toggle";
+    darkBtn.className = "topbar-icon-btn";
+    darkBtn.addEventListener("click", function () {
+      var next = !document.body.classList.contains("dark-mode");
+      applyDarkMode(next);
+      engine.setDarkMode(next);
     });
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var navScope = (wrap.closest && wrap.closest("nav")) || wrap.parentNode;
-      if (navScope) {
-        navScope.querySelectorAll(".topbar-dropdown.is-open").forEach(function (other) {
-          if (other !== wrap) {
-            other.classList.remove("is-open");
-            var otherBtn = other.querySelector(".topbar-dropdown-btn");
-            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
-          }
-        });
-      }
-      var open = wrap.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    wrap.appendChild(btn);
-    wrap.appendChild(menu);
-    return wrap;
+    return darkBtn;
   }
 
   function mountTopbar(engine, file) {
@@ -1126,17 +1183,7 @@
       dNav.className = "topbar-nav";
       var dActions = document.createElement("div");
       dActions.className = "topbar-actions";
-
-      var dDarkBtn = document.createElement("button");
-      dDarkBtn.type = "button";
-      dDarkBtn.id = "dark-mode-toggle";
-      dDarkBtn.className = "topbar-icon-btn";
-      dDarkBtn.addEventListener("click", function () {
-        var next = !document.body.classList.contains("dark-mode");
-        applyDarkMode(next);
-        engine.setDarkMode(next);
-      });
-      dActions.appendChild(dDarkBtn);
+      dActions.appendChild(createDarkModeButton(engine));
       dNav.appendChild(dActions);
 
       navHost.innerHTML = "";
@@ -1152,11 +1199,11 @@
     leftWrap.className = "topbar-left";
 
     var backLink = document.createElement("a");
-    backLink.className = "topbar-back";
+    backLink.className = "topbar-back topbar-icon-btn";
     backLink.href = model.dashboardHref || "index.html";
     backLink.setAttribute("aria-label", "Back to Main Dashboard");
     backLink.setAttribute("title", "Back to Main Dashboard");
-    backLink.textContent = "←";
+    backLink.innerHTML = ICON_BACK;
     leftWrap.appendChild(backLink);
 
     var brand = document.createElement("span");
@@ -1192,12 +1239,13 @@
       linksWrap.appendChild(nextA);
     }
 
+    var subbarCtrl = createSubbarController(navHost, document);
     if (model.lessonDropdown && model.lessonDropdown.length) {
-      linksWrap.appendChild(buildDropdownEl("Lessons", model.lessonDropdown));
+      linksWrap.appendChild(subbarCtrl.add("Lessons", "lessons", model.lessonDropdown).btn);
     }
 
     if (model.examDropdown && model.examDropdown.length) {
-      linksWrap.appendChild(buildDropdownEl("Exams", model.examDropdown));
+      linksWrap.appendChild(subbarCtrl.add("Exams", "exams", model.examDropdown).btn);
     }
 
     if (model.cheatSheetLink) {
@@ -1212,17 +1260,7 @@
 
     var actionsWrap = document.createElement("div");
     actionsWrap.className = "topbar-actions";
-
-    var darkBtn = document.createElement("button");
-    darkBtn.type = "button";
-    darkBtn.id = "dark-mode-toggle";
-    darkBtn.className = "topbar-icon-btn";
-    darkBtn.addEventListener("click", function () {
-      var next = !document.body.classList.contains("dark-mode");
-      applyDarkMode(next);
-      engine.setDarkMode(next);
-    });
-    actionsWrap.appendChild(darkBtn);
+    actionsWrap.appendChild(createDarkModeButton(engine));
 
     var printBtn = document.createElement("button");
     printBtn.type = "button";
@@ -1240,14 +1278,8 @@
     navHost.innerHTML = "";
     navHost.appendChild(leftWrap);
     navHost.appendChild(linksWrap);
-
-    document.addEventListener("click", function () {
-      navHost.querySelectorAll(".topbar-dropdown.is-open").forEach(function (dd) {
-        dd.classList.remove("is-open");
-        var b = dd.querySelector(".topbar-dropdown-btn");
-        if (b) b.setAttribute("aria-expanded", "false");
-      });
-    });
+    subbarCtrl.mountSubbars();
+    subbarCtrl.bindGlobalDismiss();
 
     applyDarkMode(engine.getDarkMode());
     updateTopbarMastery(engine);

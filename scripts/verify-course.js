@@ -347,7 +347,7 @@ for (const course of activeCourses) {
           errors.push(`${rel}: hero badge contains forbidden text (${b})`);
         }
         if (
-          slug === "fields-theory" &&
+          course.requireSheetExamHeroBadges &&
           rel.includes(`${path.sep}lessons${path.sep}`) &&
           !/^\d+\s+(Sheet|Exam|Lecture example)\s+problems?$/i.test(b)
         ) {
@@ -357,25 +357,19 @@ for (const course of activeCourses) {
     }
   }
 
-  // 6. Detailed solution steps + valid .math-svg
+  // 6. Detailed solution steps + valid .math-svg (via inspectCourseHtml seam)
   for (const rel of lessonFiles) {
-    const html = read(rel);
-    const cardBlocks = html.match(/<article class="card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || [];
-    cardBlocks.forEach((card, idx) => {
-      if (!/<div class="steps-container"[^>]*\bdata-steps\b/.test(card)) {
+    const parsed = inspectCourseHtml(read(rel));
+    parsed.cards.forEach((card, idx) => {
+      if (!card.hasStepsContainer) {
         errors.push(`${rel} card #${idx + 1}: missing <div class="steps-container" data-steps>`);
         return;
       }
-      const stepsContainer = card.match(
-        /<div class="steps-container"[^>]*\bdata-steps\b[^>]*>([\s\S]*?)<\/div>\s*<\/article>/
-      );
-      const stepsSrc = stepsContainer ? stepsContainer[1] : card;
-      const steps = stepsSrc.split(/<div class="step-item">/).slice(1);
-      if (steps.length < 3) {
-        errors.push(`${rel} card #${idx + 1}: has ${steps.length} step-item(s), needs at least 3`);
+      if (card.steps.length < 3) {
+        errors.push(`${rel} card #${idx + 1}: has ${card.steps.length} step-item(s), needs at least 3`);
       }
       let totalChars = 0;
-      steps.forEach((s, si) => {
+      card.steps.forEach((s, si) => {
         if (!s.includes('class="step-label"')) {
           errors.push(`${rel} card #${idx + 1} step #${si + 1}: missing <span class="step-label">`);
         }
@@ -411,26 +405,16 @@ for (const course of activeCourses) {
     const rel = path.join(lessonDir, meta.file);
     if (!fs.existsSync(path.join(ROOT, rel))) continue;
     const html = read(rel);
+    const parsed = inspectCourseHtml(html);
     const isRefresher = Boolean(meta.isRefresher);
 
-    const cardBlocks = html.match(/<article class="card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || [];
-    cardBlocks.forEach((card, idx) => {
-      const isStarred = /data-star="true"/.test(card);
-      const cardMeta = card.match(/<div class="meta-row">([\s\S]*?)<\/div>/);
-      if (!cardMeta) {
+    parsed.cards.forEach((card, idx) => {
+      const isStarred = card.isStar;
+      if (!card.badges) {
         errors.push(`${rel} card #${idx + 1}: missing <div class="meta-row">`);
         return;
       }
-      const badges = [...cardMeta[1].matchAll(/<span class="([^"]*badge[^"]*)">([\s\S]*?)<\/span>/g)].map((m) => ({
-        cls: m[1].trim(),
-        text: m[2]
-          .replace(/<[^>]+>/g, "")
-          .replace(/&middot;/g, "·")
-          .replace(/&times;/g, "×")
-          .replace(/&#9733;/g, "★")
-          .replace(/\s+/g, " ")
-          .trim(),
-      }));
+      const badges = card.badges;
       const expectedCount = isStarred ? 3 : 2;
       if (badges.length !== expectedCount) {
         errors.push(

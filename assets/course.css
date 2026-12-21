@@ -40,6 +40,14 @@
   --toc-solved-bg: #d1fae5;
   --toc-solved-fg: #047857;
   --toc-solved-border: #10b981;
+  --topbar-bg: #1e3a8a;
+  --topbar-border: transparent;
+  --topbar-ctrl-hover-bg: #ffffff;
+  --topbar-ctrl-hover-fg: #1e3a8a;
+  --topbar-ctrl-hover-border: #ffffff;
+  --accent-solid: #1e3a8a;
+  --accent-solid-border: #1e3a8a;
+  --accent-line: #1e3a8a;
   --radius: 8px;
   --font-serif: Georgia, "Times New Roman", Cambria, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -65,14 +73,16 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--navy);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-border);
   color: #fff;
   padding: 0.65rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  column-gap: 0.75rem;
+  row-gap: 0;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
 }
 
@@ -105,84 +115,34 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   text-decoration: none;
-  font-size: 1rem;
-  font-weight: 700;
   line-height: 1;
+  flex-shrink: 0;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.topbar-back:hover {
-  background: #ffffff;
-  color: var(--navy);
-}
-
-.topbar-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.topbar-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  min-width: 240px;
-  max-width: 320px;
-  max-height: 70vh;
-  overflow-y: auto;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
-  padding: 0.35rem;
-  z-index: 200;
-}
-
-.topbar-dropdown.is-open .topbar-dropdown-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.topbar-dropdown-menu a {
+.topbar-back svg {
   display: block;
-  color: var(--ink);
-  background: transparent;
-  border: none;
-  padding: 0.42rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.84rem;
-  text-align: left;
-  text-decoration: none;
 }
 
-.topbar-dropdown-menu a:hover {
-  background: var(--navy-soft);
-  color: var(--navy);
-}
-
-.topbar-dropdown-menu a.is-active {
-  background: var(--navy);
-  color: #fff;
-}
-
-.topbar-dropdown-menu a.is-mastered {
-  background: var(--emerald-bg);
-  color: var(--emerald);
-  font-weight: 600;
-}
-
-.topbar-dropdown-menu a.is-mastered.is-active {
-  background: #059669;
-  color: #fff;
+.topbar-back:hover,
+.topbar-nav a:hover,
+.topbar-nav button:hover,
+.topbar-nav a.active,
+.topbar-subbar a:hover,
+.topbar-subbar a.is-active,
+.topbar-drills a:hover,
+.topbar-drills a:active {
+  background: var(--topbar-ctrl-hover-bg);
+  color: var(--topbar-ctrl-hover-fg);
+  border-color: var(--topbar-ctrl-hover-border);
 }
 
 /* ---------- Main Multi-Course Dashboard ---------- */
@@ -256,7 +216,7 @@ a.dash-card:hover {
 }
 
 body.dark-mode .dash-card-title {
-  color: #93c5fd;
+  color: var(--navy);
 }
 
 body.dark-mode .dash-card.is-coming-soon .dash-card-title {
@@ -354,13 +314,13 @@ body.dark-mode .dash-card.is-coming-soon .dash-card-title {
 }
 
 body.dark-mode .hub-continue {
-  border-color: #60a5fa;
-  border-left-color: #60a5fa;
+  border-color: var(--accent-line);
+  border-left-color: var(--accent-line);
 }
 
 body.dark-mode .hub-continue-title,
 body.dark-mode .hub-card-title {
-  color: #93c5fd;
+  color: var(--navy);
 }
 
 body.dark-mode .hub-card.is-mastered {
@@ -377,24 +337,22 @@ body.dark-mode .hub-card.is-mastered {
 
 .topbar-nav a,
 .topbar-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  box-sizing: border-box;
+  line-height: 1;
   color: #e2e8f0;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 500;
-  padding: 0.34rem 0.68rem;
-  border-radius: 5px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.08);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
-}
-
-.topbar-nav a:hover,
-.topbar-nav button:hover,
-.topbar-nav a.active {
-  background: #ffffff;
-  color: var(--navy);
-  border-color: #ffffff;
 }
 
 .topbar-nav a.is-mastered {
@@ -438,6 +396,7 @@ body.dark-mode .hub-card.is-mastered {
   display: block;
 }
 
+.topbar-subbar,
 .topbar-drills {
   flex: 0 0 100%;
   display: flex;
@@ -454,15 +413,32 @@ body.dark-mode .hub-card.is-mastered {
   transition: max-height 0.22s ease, opacity 0.18s ease, padding 0.18s ease, margin 0.18s ease;
 }
 
+.topbar-subbar.is-open {
+  max-height: 160px;
+  opacity: 1;
+  padding: 0.5rem 0 0.25rem;
+  margin-top: 0.55rem;
+  border-top-width: 1px;
+}
+
 .topbar:hover .topbar-drills,
 .topbar:focus-within .topbar-drills {
   max-height: 140px;
   opacity: 1;
   padding: 0.5rem 0 0.25rem;
-  margin-top: 0.25rem;
+  margin-top: 0.55rem;
   border-top-width: 1px;
 }
 
+.topbar.has-open-subbar .topbar-drills {
+  max-height: 0;
+  opacity: 0;
+  padding: 0;
+  margin-top: 0;
+  border-top-width: 0;
+}
+
+.topbar-subbar a,
 .topbar-drills a {
   color: #e2e8f0;
   text-decoration: none;
@@ -475,18 +451,15 @@ body.dark-mode .hub-card.is-mastered {
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.topbar-drills a:hover {
-  background: #ffffff;
-  color: var(--navy);
-  border-color: #ffffff;
-}
-
+.topbar-subbar a.is-mastered,
 .topbar-drills a.is-solved {
   background: #059669;
   color: #ffffff;
   border-color: #34d399;
 }
 
+.topbar-subbar a.is-mastered:hover,
+.topbar-subbar a.is-mastered.is-active,
 .topbar-drills a.is-solved:hover {
   background: #10b981;
   border-color: #a7f3d0;
@@ -1000,7 +973,7 @@ tr:nth-child(even) td { background: #faf9f5; }
 }
 
 body.dark-mode .step-label {
-  color: #93c5fd;
+  color: var(--navy);
 }
 
 body.dark-mode .step-line.step-eq {
@@ -1256,11 +1229,17 @@ body.dark-mode {
   --toc-solved-bg: #0f2920;
   --toc-solved-fg: #6ee7b7;
   --toc-solved-border: #059669;
+  --topbar-bg: #0d1320;
+  --topbar-border: #2c384e;
+  --topbar-ctrl-hover-bg: #2563eb;
+  --topbar-ctrl-hover-fg: #ffffff;
+  --topbar-ctrl-hover-border: #3b82f6;
+  --accent-solid: #2563eb;
+  --accent-solid-border: #3b82f6;
+  --accent-line: #60a5fa;
 }
 
 body.dark-mode .topbar {
-  background: #0d1320;
-  border-bottom: 1px solid #2c384e;
   color: #f3f4f6;
 }
 
@@ -1269,14 +1248,6 @@ body.dark-mode .topbar-nav button {
   color: #cbd5e1;
   border-color: rgba(148, 163, 184, 0.28);
   background: rgba(255, 255, 255, 0.05);
-}
-
-body.dark-mode .topbar-nav a:hover,
-body.dark-mode .topbar-nav button:hover,
-body.dark-mode .topbar-nav a.active {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #3b82f6;
 }
 
 body.dark-mode .topbar-nav a.is-mastered {
@@ -1299,34 +1270,34 @@ body.dark-mode .topbar-nav button.is-active {
 }
 
 body.dark-mode .sim-toggle {
-  border-color: #3b82f6;
+  border-color: var(--accent-solid-border);
 }
 
 body.dark-mode .sim-toggle button {
   background: #141c2b;
-  color: #93c5fd;
+  color: var(--navy);
 }
 
 body.dark-mode .sim-toggle button.is-selected {
-  background: #2563eb;
+  background: var(--accent-solid);
   color: #ffffff;
 }
 
 body.dark-mode .btn {
-  background: #2563eb;
-  border-color: #3b82f6;
+  background: var(--accent-solid);
+  border-color: var(--accent-solid-border);
   color: #ffffff;
 }
 
 body.dark-mode .btn.secondary {
-  background: #141c2b;
-  color: #cbd5e1;
-  border-color: #334155;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border);
 }
 
 body.dark-mode .btn.secondary:hover {
-  background: #243044;
-  color: #f3f4f6;
+  background: var(--toc-hover);
+  color: var(--ink);
 }
 
 body.dark-mode .btn.amber {
@@ -1757,4 +1728,85 @@ body.dark-mode .btn.secondary.is-active {
 .meta-row .solved-toggle.is-ready-to-solve input[type="checkbox"] {
   border-color: var(--emerald);
   animation: ready-pulse 1.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Per-Course Palette: Telecommunication Systems (ELC3407) — PO1
+   Royal Violet (#4c1d95) & Burnt Amber (#ea580c)
+   Fields Theory keeps the default :root palette untouched.
+   ========================================================================== */
+body[data-course="telecommunication"] {
+  --bg: #fcfbfe;
+  --surface: #ffffff;
+  --surface-alt: #f3f0fa;
+  --ink: #1e1b2e;
+  --ink-muted: #4c4666;
+  --navy: #4c1d95;
+  --navy-soft: #ede9fe;
+  --amber: #c2410c;
+  --amber-bg: #ffedd5;
+  --amber-border: #ea580c;
+  --border: #d8d1e8;
+  --prog-track: #e6e1f2;
+  --badge-p1-bg: #ede9fe;
+  --badge-p1-fg: #4c1d95;
+  --badge-p2-bg: #ffedd5;
+  --badge-p2-fg: #9a3412;
+  --badge-star-bg: #ffedd5;
+  --badge-star-fg: #9a3412;
+  --badge-star-border: #fdba74;
+  --badge-loc-bg: #f5f3ff;
+  --badge-loc-fg: #5b21b6;
+  --badge-loc-border: #c4b5fd;
+  --toc-bg: #f3f0fa;
+  --toc-fg: #4c1d95;
+  --toc-hover: #ede9fe;
+  --toc-active-bg: #4c1d95;
+  --toc-active-fg: #ffffff;
+  --topbar-bg: #4c1d95;
+  --topbar-border: transparent;
+  --topbar-ctrl-hover-bg: #ffffff;
+  --topbar-ctrl-hover-fg: #4c1d95;
+  --topbar-ctrl-hover-border: #ffffff;
+  --accent-solid: #4c1d95;
+  --accent-solid-border: #4c1d95;
+  --accent-line: #4c1d95;
+}
+
+body.dark-mode[data-course="telecommunication"] {
+  --bg: #120f1d;
+  --surface: #1c1630;
+  --surface-alt: #261d40;
+  --ink: #f1edfa;
+  --ink-muted: #b8add1;
+  --navy: #c4b5fd;
+  --navy-soft: #2e1f5e;
+  --amber: #fb923c;
+  --amber-bg: #431407;
+  --amber-border: #f97316;
+  --border: #382c5c;
+  --prog-track: #2d234a;
+  --badge-p1-bg: #2e1f5e;
+  --badge-p1-fg: #ddd6fe;
+  --badge-p2-bg: #431407;
+  --badge-p2-fg: #fed7aa;
+  --badge-star-bg: #431407;
+  --badge-star-fg: #fdba74;
+  --badge-star-border: #c2410c;
+  --badge-loc-bg: #261b47;
+  --badge-loc-fg: #c4b5fd;
+  --badge-loc-border: #5b21b6;
+  --toc-bg: #261d40;
+  --toc-fg: #ddd6fe;
+  --toc-hover: #3b2870;
+  --toc-active-bg: #7c3aed;
+  --toc-active-fg: #ffffff;
+  --topbar-bg: #231247;
+  --topbar-border: #382c5c;
+  --topbar-ctrl-hover-bg: #7c3aed;
+  --topbar-ctrl-hover-fg: #ffffff;
+  --topbar-ctrl-hover-border: #8b5cf6;
+  --accent-solid: #7c3aed;
+  --accent-solid-border: #8b5cf6;
+  --accent-line: #a78bfa;
 }
