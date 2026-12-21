@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Complete Exam Lesson: Mid 62 &amp; Mid 61 — EM Exam Sprint</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -31,6 +32,28 @@
       </div>
 
       <p><strong>(a)</strong> Point charges <span class="math">Q<sub>1</sub> = 10 nC</span> at <span class="math">(3, 0, 0)</span> and <span class="math">Q<sub>2</sub> = &minus;16 nC</span> at <span class="math">(0, 4, 0)</span>. Find <span class="math"><span class="vec">E</span></span> at the origin and force <span class="math"><span class="vec">F</span></span> on a <span class="math">2 nC</span> charge placed there.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 300 160" width="300" height="160" role="img" aria-label="Point charges Q₁ = +10 nC at (3,0) and Q₂ = −16 nC at (0,4) acting at the origin" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="wire" x1="70" y1="130" x2="255" y2="130"/>
+    <line class="wire" x1="70" y1="130" x2="70" y2="20"/>
+    <circle cx="205" cy="130" r="7" fill="#ef4444"/>
+    <circle cx="70" cy="42" r="7" fill="#3b82f6"/>
+    <circle cx="70" cy="130" r="5" fill="#10b981"/>
+    <text class="lbl" x="205" y="150" text-anchor="middle">Q₁ = +10 nC (3,0)</text>
+    <text class="lbl" x="82" y="46">Q₂ = −16 nC (0,4)</text>
+    <text class="lbl" x="58" y="148" text-anchor="end">O(0,0)</text>
+    
+        </svg>
+        <figcaption>Point charges Q₁ = +10 nC at (3,0) and Q₂ = −16 nC at (0,4) acting at the origin</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="-9.99" data-tol="2">
         <label>(a) <span class="math">E<sub>x</sub>(0)</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
@@ -70,19 +93,13 @@
           <div class="step-line">Multiplying by <span class="math">Q = 2 nC</span> gives force <strong><span class="math"><span class="vec">F</span> = &minus;19.97<span class="hat">a</span><sub>x</sub> + 17.98<span class="hat">a</span><sub>y</sub> nN</span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Finite vs. Infinite Line Charge):</span>
-          <div class="step-line">For an infinite line at <span class="math">&rho;</div>
-          <div class="step-line">= 3 m</span>, <span class="math">E<sub>&infin;</sub> = &rho;<sub>L</sub>/(2&pi;&epsilon;<sub>0</sub>&rho;) = <strong>17.98 V/m</strong></span>.</div>
-          <div class="step-line">For the finite line <span class="math">&minus;4 &le;</div>
-          <div class="step-line">z &le; 4</span>, multiply by <span class="math">sin&alpha;</div>
-          <div class="step-line">= 4/&radic;(3<sup>2</sup> + 4<sup>2</sup>) = 4/5 = 0.80</span>, giving <span class="math">E<sub>fin</sub> = 0.80(17.98) = <strong>14.38 V/m</strong></span> (80% of the infinite value).</div>
+          <div class="step-line">For an infinite line at <span class="math">&rho; = 3 m</span>, <span class="math">E<sub>&infin;</sub> = &rho;<sub>L</sub>/(2&pi;&epsilon;<sub>0</sub>&rho;) = <strong>17.98 V/m</strong></span>.</div>
+          <div class="step-line">For the finite line <span class="math">&minus;4 &le; z &le; 4</span>, multiply by <span class="math">sin&alpha; = 4/&radic;(3<sup>2</sup> + 4<sup>2</sup>) = 4/5 = 0.80</span>, giving <span class="math">E<sub>fin</sub> = 0.80(17.98) = <strong>14.38 V/m</strong></span> (80% of the infinite value).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Circular Disk &amp; Infinite Sheet Limit):</span>
-          <div class="step-line">Use the on-axis disk formula <span class="math">E<sub>z</sub> = (&rho;<sub>s</sub>/2&epsilon;<sub>0</sub>)[1 &minus;</div>
-          <div class="step-line">z/&radic;(a<sup>2</sup> + z<sup>2</sup>)]</span>.</div>
-          <div class="step-line">With <span class="math">&rho;<sub>s</sub>/(2&epsilon;<sub>0</sub>) = 564.72 V/m</span> and <svg class="math-svg" role="img" aria-label="z/&amp;radic;(a2+z2) = (3)/(5) = 0.6" width="212" height="38" viewBox="0 0 212 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">z/&amp;radic;(a2+z2) =</text><text x="153.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3</text><line x1="143.2" y1="20" x2="164.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="153.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">5</text><text x="170.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.6</text></svg>, we get <span class="math">E<sub>z</sub> = 564.72(0.4) = <strong>225.89 V/m</strong></span>.</div>
-          <div class="step-line">As <span class="math">a &rarr;</div>
-          <div class="step-line">&infin;</span>, the fraction vanishes and <span class="math">E<sub>z</sub> &rarr;</div>
-          <div class="step-line"><strong>564.72 V/m</strong></span>.</div>
+          <div class="step-line">Use the on-axis disk formula <span class="math">E<sub>z</sub> = (&rho;<sub>s</sub>/2&epsilon;<sub>0</sub>)[1 &minus; z/&radic;(a<sup>2</sup> + z<sup>2</sup>)]</span>.</div>
+          <div class="step-line">With <span class="math">&rho;<sub>s</sub>/(2&epsilon;<sub>0</sub>) = 564.72 V/m</span> and <svg class="math-svg" role="img" aria-label="z/√(a2+z2) = (3)/(5) = 0.6" width="212" height="38" viewBox="0 0 212 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">z/√(a2+z2) =</text><text x="153.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3</text><line x1="143.2" y1="20" x2="164.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="153.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">5</text><text x="170.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.6</text></svg>, we get <span class="math">E<sub>z</sub> = 564.72(0.4) = <strong>225.89 V/m</strong></span>.</div>
+          <div class="step-line">As <span class="math">a &rarr; &infin;</span>, the fraction vanishes and <span class="math">E<sub>z</sub> &rarr; <strong>564.72 V/m</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -112,24 +129,17 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Non-Uniform Spherical Charge):</span>
-          <div class="step-line">Integrate <span class="math">Q<sub>enc</sub>(r &le;</div>
-          <div class="step-line">a) = &int;<sub>0</sub><sup>r</sup> (&rho;<sub>0</sub>r'/a)(4&pi;r'<sup>2</sup>) dr' = &pi;&rho;<sub>0</sub>r<sup>4</sup>/a</span>.</div>
-          <div class="step-line">Dividing by <svg class="math-svg" role="img" aria-label="(4πr2&lt;)/(sup&gt;)" width="55" height="38" viewBox="0 0 55 38" xmlns="http://www.w3.org/2000/svg"><text x="27.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4πr2&lt;</text><line x1="2.0" y1="20" x2="53.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="27.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text></svg> gives <span class="math">D<sub>r</sub> = &rho;<sub>0</sub>r<sup>2</sup>/(4a) = r<sup>2</sup> nC/m<sup>2</sup></span> (<span class="math">D<sub>r</sub>(2) = <strong>4 nC/m<sup>2</sup></strong></span>).</div>
-          <div class="step-line">Total charge at <span class="math">r = a = 2 m</span> is <span class="math">Q = &pi;(8)(16)/2 = 64&pi;</div>
-          <div class="step-line">= <strong>201.06 nC</strong></span>.</div>
+          <div class="step-line">Integrate <span class="math">Q<sub>enc</sub>(r &le; a) = &int;<sub>0</sub><sup>r</sup> (&rho;<sub>0</sub>r'/a)(4&pi;r'<sup>2</sup>) dr' = &pi;&rho;<sub>0</sub>r<sup>4</sup>/a</span>.</div>
+          <div class="step-line">Dividing by <span class="math">4πr2</span> gives <span class="math">D<sub>r</sub> = &rho;<sub>0</sub>r<sup>2</sup>/(4a) = r<sup>2</sup> nC/m<sup>2</sup></span> (<span class="math">D<sub>r</sub>(2) = <strong>4 nC/m<sup>2</sup></strong></span>).</div>
+          <div class="step-line">Total charge at <span class="math">r = a = 2 m</span> is <span class="math">Q = &pi;(8)(16)/2 = 64&pi; = <strong>201.06 nC</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Exterior Region r &gt; 2 m):</span>
-          <div class="step-line">For any Gaussian sphere outside <span class="math">a = 2 m</span>, the entire charge <span class="math">Q = 64&pi;</div>
-          <div class="step-line">nC</span> is enclosed, giving <span class="math">D<sub>r</sub> = Q/(4&pi;r<sup>2</sup>) = 16/r<sup>2</sup> nC/m<sup>2</sup></span> and <span class="math">E<sub>r</sub> = D<sub>r</sub>/&epsilon;<sub>0</sub></span>.</div>
+          <div class="step-line">For any Gaussian sphere outside <span class="math">a = 2 m</span>, the entire charge <span class="math">Q = 64&pi; nC</span> is enclosed, giving <span class="math">D<sub>r</sub> = Q/(4&pi;r<sup>2</sup>) = 16/r<sup>2</sup> nC/m<sup>2</sup></span> and <span class="math">E<sub>r</sub> = D<sub>r</sub>/&epsilon;<sub>0</sub></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — Divergence Theorem Verification):</span>
-          <div class="step-line">Compute charge density via cylindrical divergence: <span class="math">&rho;<sub>v</sub> = (1/&rho;)&part;(3&rho;<sup>3</sup>)/&part;&rho;</div>
-          <div class="step-line">= <strong>9&rho; nC/m<sup>3</sup></strong></span>.</div>
-          <div class="step-line">Surface flux across <span class="math">&rho;</div>
-          <div class="step-line">= 2, 0 &le; z &le; 5</span> is <span class="math">D(2)(2&pi;&middot;2&middot;5) = 12(20&pi;) = 240&pi;</div>
-          <div class="step-line">= <strong>753.98 nC</strong></span>.</div>
-          <div class="step-line">Volume integral of <span class="math">9&rho;</span> over the cylinder yields <span class="math">10&pi;(24) = 240&pi;</div>
-          <div class="step-line">= <strong>753.98 nC</strong></span> (exact match!).</div>
+          <div class="step-line">Compute charge density via cylindrical divergence: <span class="math">&rho;<sub>v</sub> = (1/&rho;)&part;(3&rho;<sup>3</sup>)/&part;&rho; = <strong>9&rho; nC/m<sup>3</sup></strong></span>.</div>
+          <div class="step-line">Surface flux across <span class="math">&rho; = 2, 0 &le; z &le; 5</span> is <span class="math">D(2)(2&pi;&middot;2&middot;5) = 12(20&pi;) = 240&pi; = <strong>753.98 nC</strong></span>.</div>
+          <div class="step-line">Volume integral of <span class="math">9&rho;</span> over the cylinder yields <span class="math">10&pi;(24) = 240&pi; = <strong>753.98 nC</strong></span> (exact match!).</div>
         </div>
       </div>
     </article>
@@ -177,20 +187,15 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Piecewise Line Integral &amp; Work):</span>
-          <div class="step-line">Integrate <span class="math"><span class="vec">E</span>&middot;d<span class="vec">L</span></span> along the 3 straight legs: leg 1 (<span class="math">y=0</span>) gives <span class="math">0</span>;</div>
-          <div class="step-line">leg 2 (<span class="math">x=2, 0&rarr;1</span>) gives <span class="math">2<sup>2</sup>(1) = 4</span>;</div>
-          <div class="step-line">leg 3 (<span class="math">0&rarr;1</span>) gives <span class="math">3(1) = 3</span>.</div>
-          <div class="step-line">Total is <span class="math">7 V</span>, so <svg class="math-svg" role="img" aria-label="VBA = (−7 V&lt;)/(strong&gt;)" width="115" height="38" viewBox="0 0 115 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">VBA =</text><text x="79.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−7 V&lt;</text><line x1="47.0" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="79.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">strong&gt;</text></svg> and <span class="math">W<sub>ext</sub> = QV<sub>BA</sub> = 5&times;10<sup>&minus;6</sup>(&minus;7) = <strong>&minus;35 &mu;J</strong></span>.</div>
+          <div class="step-line">Integrate <span class="math"><span class="vec">E</span>&middot;d<span class="vec">L</span></span> along the 3 straight legs: leg 1 (<span class="math">y=0</span>) gives <span class="math">0</span>; leg 2 (<span class="math">x=2, 0&rarr;1</span>) gives <span class="math">2<sup>2</sup>(1) = 4</span>; leg 3 (<span class="math">0&rarr;1</span>) gives <span class="math">3(1) = 3</span>.</div>
+          <div class="step-line">Total is <span class="math">7 V</span>, so <span class="math">VBA = −7 V</span> and <span class="math">W<sub>ext</sub> = QV<sub>BA</sub> = 5&times;10<sup>&minus;6</sup>(&minus;7) = <strong>&minus;35 &mu;J</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Spherical Gradient E = &minus;&nabla;V):</span>
-          <div class="step-line">Apply all 3 spherical gradient terms: <span class="math"><span class="vec">E</span> = (40sin&theta;cos&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> &minus;</div>
-          <div class="step-line">(20cos&theta;cos&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> + (20sin&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>&phi;</sub></span>.</div>
-          <div class="step-line">Evaluating at <span class="math">P(2, 60&deg;, 60&deg;)</span> gives <strong><span class="math">2.165<span class="hat">a</span><sub>r</sub> &minus;</div>
-          <div class="step-line">0.625<span class="hat">a</span><sub>&theta;</sub> + 2.165<span class="hat">a</span><sub>&phi;</sub> V/m</span></strong>.</div>
+          <div class="step-line">Apply all 3 spherical gradient terms: <span class="math"><span class="vec">E</span> = (40sin&theta;cos&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> &minus; (20cos&theta;cos&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> + (20sin&phi;/r<sup>3</sup>)<span class="hat">a</span><sub>&phi;</sub></span>.</div>
+          <div class="step-line">Evaluating at <span class="math">P(2, 60&deg;, 60&deg;)</span> gives <strong><span class="math">2.165<span class="hat">a</span><sub>r</sub> &minus; 0.625<span class="hat">a</span><sub>&theta;</sub> + 2.165<span class="hat">a</span><sub>&phi;</sub> V/m</span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Stored Electrostatic Energy):</span>
-          <div class="step-line">For (1), integrate <span class="math">w<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(9x<sup>2</sup>)</span> over the cube <span class="math">0 &le;</div>
-          <div class="step-line">x, y, z &le; 2</span>: <span class="math">W<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(4)(24) = 48&epsilon;<sub>0</sub> = <strong>0.4250 nJ</strong></span>.</div>
+          <div class="step-line">For (1), integrate <span class="math">w<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(9x<sup>2</sup>)</span> over the cube <span class="math">0 &le; x, y, z &le; 2</span>: <span class="math">W<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(4)(24) = 48&epsilon;<sub>0</sub> = <strong>0.4250 nJ</strong></span>.</div>
           <div class="step-line">For (2), <span class="math">E<sub>r</sub> = 100/r<sup>2</sup></span>, so <span class="math">W<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(4&pi;)&int;<sub>1</sub><sup>2</sup> (10<sup>4</sup>/r<sup>2</sup>) dr = <strong>278.16 nJ</strong></span>.</div>
         </div>
       </div>
@@ -219,19 +224,14 @@
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Superpose Fields of Q1, Q2, Q3 at P):</span>
           <div class="step-line">Add the Coulomb field vector <span class="math">kQ<span class="vec">R</span>/|R|<sup>3</sup></span> from each of the 3 charges at <span class="math">P(1, 1, 0)</span>.</div>
-          <div class="step-line">Summing the <span class="math">x</span> and <span class="math">y</span> components yields <strong><span class="math"><span class="vec">E</span>(P) = 28.64<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">0.08<span class="hat">a</span><sub>y</sub> V/m</span></strong> (<span class="math">|E| = 28.64 V/m</span>).</div>
+          <div class="step-line">Summing the <span class="math">x</span> and <span class="math">y</span> components yields <strong><span class="math"><span class="vec">E</span>(P) = 28.64<span class="hat">a</span><sub>x</sub> &minus; 0.08<span class="hat">a</span><sub>y</sub> V/m</span></strong> (<span class="math">|E| = 28.64 V/m</span>).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Scalar Potentials at P and Q):</span>
-          <div class="step-line">Compute total scalar potential <span class="math">V = &Sigma;</div>
-          <div class="step-line">kQ<sub>i</sub>/R<sub>i</sub></span> at both points.</div>
-          <div class="step-line">At <span class="math">P(1, 1, 0)</span>, <span class="math">V(P) = 28.79 V</span>;</div>
-          <div class="step-line">at <span class="math">Q(1, 1, 2)</span>, the distances increase so <span class="math">V(Q) = 19.32 V</span>.</div>
+          <div class="step-line">Compute total scalar potential <span class="math">V = &Sigma; kQ<sub>i</sub>/R<sub>i</sub></span> at both points.</div>
+          <div class="step-line">At <span class="math">P(1, 1, 0)</span>, <span class="math">V(P) = 28.79 V</span>; at <span class="math">Q(1, 1, 2)</span>, the distances increase so <span class="math">V(Q) = 19.32 V</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — External Work W_ext):</span>
-          <div class="step-line">Because the electrostatic field is conservative, work depends only on endpoints: <span class="math">W<sub>ext</sub> = q[V(Q) &minus;</div>
-          <div class="step-line">V(P)] = 2&times;10<sup>&minus;9</sup>(19.32 &minus;</div>
-          <div class="step-line">28.79) = <strong>&minus;18.93 nJ</strong></span>.</div>
+          <div class="step-line">Because the electrostatic field is conservative, work depends only on endpoints: <span class="math">W<sub>ext</sub> = q[V(Q) &minus; V(P)] = 2&times;10<sup>&minus;9</sup>(19.32 &minus; 28.79) = <strong>&minus;18.93 nJ</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -262,22 +262,17 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Electric Field of Infinite Line Charge):</span>
-          <div class="step-line">Use <span class="math">E = &rho;<sub>L</sub> / (2&pi;&epsilon;<sub>0</sub>&rho;) = (10&times;10<sup>&minus;9</sup>)/(2&pi;&middot;8.854&times;10<sup>&minus;12</sup>&rho;) = 179.75/&rho;</div>
-          <div class="step-line">V/m</span>. At <span class="math">&rho;</div>
-          <div class="step-line">= 2 m</span>: <span class="math">E = <strong>89.88 V/m</strong></span>.</div>
-          <div class="step-line">At <span class="math">&rho;</div>
-          <div class="step-line">= 4 m</span>: <span class="math">E = <strong>44.94 V/m</strong></span>.</div>
+          <div class="step-line">Use <span class="math">E = &rho;<sub>L</sub> / (2&pi;&epsilon;<sub>0</sub>&rho;) = (10&times;10<sup>&minus;9</sup>)/(2&pi;&middot;8.854&times;10<sup>&minus;12</sup>&rho;) = 179.75/&rho; V/m</span>.</div>
+          <div class="step-line">At <span class="math">&rho; = 2 m</span>: <span class="math">E = <strong>89.88 V/m</strong></span>.</div>
+          <div class="step-line">At <span class="math">&rho; = 4 m</span>: <span class="math">E = <strong>44.94 V/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Induced Surface Charge on Inner Wall):</span>
-          <div class="step-line">By Gauss's law inside the conductor wall (<span class="math">E = 0</span>), the inner surface at <span class="math">a = 2 m</span> carries total induced charge <svg class="math-svg" role="img" aria-label="(−ρL&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ρL&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> per meter.</div>
-          <div class="step-line">Dividing by circumference <span class="math">2&pi;a = 4&pi;</div>
-          <div class="step-line step-eq">m</span> gives <svg class="math-svg" role="img" aria-label="ρs = (−10)/((4π)) = −0.7958 nC/m2" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ρs =</text><text x="61.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−10</text><line x1="39.6" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="61.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">(4π)</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −0.7958 nC/m2</text></svg>.</div>
+          <div class="step-line">By Gauss's law inside the conductor wall (<span class="math">E = 0</span>), the inner surface at <span class="math">a = 2 m</span> carries total induced charge <span class="math">−ρL</span> per meter.</div>
+          <div class="step-line">Dividing by circumference <span class="math">2&pi;a = 4&pi; m</span> gives <svg class="math-svg" role="img" aria-label="ρs = (−10)/((4π)) = −0.7958 nC/m2" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ρs =</text><text x="61.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−10</text><line x1="39.6" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="61.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">(4π)</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −0.7958 nC/m2</text></svg>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Total Electric Flux Through Cylinder):</span>
-          <div class="step-line">For an uncharged conducting shell, the outer wall carries <svg class="math-svg" role="img" aria-label="(+ρL&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">+ρL&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, so net enclosed charge inside <span class="math">&rho;</div>
-          <div class="step-line">= 5 m, h = 4 m</span> is simply <span class="math">Q<sub>enc</sub> = &rho;<sub>L</sub>h = (10 nC/m)(4 m) = <strong>40 nC</strong></span>.</div>
-          <div class="step-line">By Gauss's law, <span class="math">&Psi;</div>
-          <div class="step-line">= Q<sub>enc</sub> = <strong>40 nC</strong></span>.</div>
+          <div class="step-line">For an uncharged conducting shell, the outer wall carries <span class="math">+ρL</span>, so net enclosed charge inside <span class="math">&rho; = 5 m, h = 4 m</span> is simply <span class="math">Q<sub>enc</sub> = &rho;<sub>L</sub>h = (10 nC/m)(4 m) = <strong>40 nC</strong></span>.</div>
+          <div class="step-line">By Gauss's law, <span class="math">&Psi; = Q<sub>enc</sub> = <strong>40 nC</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -303,15 +298,13 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Spherical Gradient E = &minus;&nabla;V):</span>
-          <div class="step-line">Differentiate <span class="math">V = 50 cos&theta;/r<sup>2</sup></span> in spherical coordinates: <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;r)<span class="hat">a</span><sub>r</sub> &minus;</div>
-          <div class="step-line">(1/r)(&part;V/&part;&theta;)<span class="hat">a</span><sub>&theta;</sub> = <strong>(100 cos&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> + (50 sin&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> V/m</strong></span>.</div>
+          <div class="step-line">Differentiate <span class="math">V = 50 cos&theta;/r<sup>2</sup></span> in spherical coordinates: <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;r)<span class="hat">a</span><sub>r</sub> &minus; (1/r)(&part;V/&part;&theta;)<span class="hat">a</span><sub>&theta;</sub> = <strong>(100 cos&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> + (50 sin&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> V/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Volume Charge Density):</span>
           <div class="step-line">Applying the spherical divergence gives <span class="math">&nabla;&middot;<span class="vec">E</span> = &minus;100 cos&theta;/r<sup>4</sup> + 100 cos&theta;/r<sup>4</sup> = 0</span>, so <span class="math">&rho;<sub>v</sub> = &epsilon;<sub>0</sub>&nabla;&middot;<span class="vec">E</span> = <strong>0</strong></span> (the electric dipole potential satisfies Laplace's equation).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Evaluate at P &amp; Energy Density):</span>
-          <div class="step-line">At <span class="math">P(r = 2, &theta;</div>
-          <div class="step-line">= 60&deg;, &phi; = 0&deg;)</span>: <svg class="math-svg" role="img" aria-label="Er = (100(0.5))/(8) = 6.25 V/m" width="197" height="38" viewBox="0 0 197 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Er =</text><text x="76.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">100(0.5)</text><line x1="39.6" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="76.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 6.25 V/m</text></svg> and <svg class="math-svg" role="img" aria-label="Eθ = (50(0.8660))/(8) = 5.413 V/m" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Eθ =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">50(0.8660)</text><line x1="39.6" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="133.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.413 V/m</text></svg>.</div>
+          <div class="step-line">At <span class="math">P(r = 2, &theta; = 60&deg;, &phi; = 0&deg;)</span>: <svg class="math-svg" role="img" aria-label="Er = (100(0.5))/(8) = 6.25 V/m" width="197" height="38" viewBox="0 0 197 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Er =</text><text x="76.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">100(0.5)</text><line x1="39.6" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="76.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 6.25 V/m</text></svg> and <svg class="math-svg" role="img" aria-label="Eθ = (50(0.8660))/(8) = 5.413 V/m" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Eθ =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">50(0.8660)</text><line x1="39.6" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="133.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.413 V/m</text></svg>.</div>
           <div class="step-line">Thus <span class="math">w<sub>E</sub> = &frac12;&epsilon;<sub>0</sub>(E<sub>r</sub><sup>2</sup> + E<sub>&theta;</sub><sup>2</sup>) = <strong>302.63 pJ/m<sup>3</sup></strong></span>.</div>
         </div>
       </div>

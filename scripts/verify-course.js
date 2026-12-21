@@ -242,10 +242,14 @@ for (const rel of lessonFiles) {
       if (!s.includes('class="step-line')) {
         errors.push(`${rel} card #${idx + 1} step #${si + 1}: missing multi-line <div class="step-line"> wrapper`);
       }
-      const mathSvgs = s.match(/<svg\b[^>]*class="math-svg"[^>]*>/g) || [];
-      mathSvgs.forEach((tag, mi) => {
+      const mathSvgs = s.match(/<svg\b[^>]*class="math-svg"[^>]*>[\s\S]*?<\/svg>/g) || [];
+      mathSvgs.forEach((svgBlock, mi) => {
+        const tag = svgBlock.match(/<svg\b[^>]*>/)[0];
         if (!/\brole="img"/.test(tag) || !/\baria-label="[^"]+"/.test(tag)) {
           errors.push(`${rel} card #${idx + 1} step #${si + 1} math-svg #${mi + 1}: missing role="img" or aria-label`);
+        }
+        if (/&lt;|&gt;|sub>|sup>|strong>|&amp;[a-zA-Z0-9#]+;/.test(svgBlock)) {
+          errors.push(`${rel} card #${idx + 1} step #${si + 1} math-svg #${mi + 1}: broken HTML tag or undecoded entity inside SVG`);
         }
       });
       const withAria = s.replace(/<svg\b[^>]*aria-label="([^"]*)"[^>]*>[\s\S]*?<\/svg>/g, " $1 ");
@@ -281,6 +285,119 @@ if (/\.fc-controls\s*\{[^}]*justify-content:\s*space-between/s.test(courseCss)) 
 }
 if (!/\.fc-controls\s+\.fc-status\s*\{[^}]*margin-right:\s*auto/s.test(courseCss)) {
   errors.push("assets/course.css: .fc-controls .fc-status must push action buttons together with margin-right: auto");
+}
+if (!drillsJs.includes("topbar-progress") || !drillsJs.includes("IntersectionObserver")) {
+  errors.push("assets/drills.js: missing topbar bottom-border progress bar (.topbar-progress) with IntersectionObserver");
+}
+if (!/\.topbar-progress\s*\{[^}]*bottom:\s*0/s.test(courseCss) || !/\.topbar-progress\.is-visible\s*\{[^}]*opacity:\s*1/s.test(courseCss)) {
+  errors.push("assets/course.css: missing .topbar-progress (bottom: 0) and .topbar-progress.is-visible (opacity: 1) rules");
+}
+
+// 9. Canonical drill badge sequence: [Drill N] -> [Starred (if starred)] -> [single combined Sources badge]
+for (const rel of lessonFiles) {
+  const num = parseInt(path.basename(rel).slice(0, 4), 10);
+  if (num > 8) continue; // Exam pages 0009/0010 use Question #N [X marks]
+  const html = read(rel);
+  const cardBlocks = html.match(/<article class="card[^"]*"[^>]*>[\s\S]*?<\/article>/g) || [];
+  cardBlocks.forEach((card, idx) => {
+    const isStarred = /data-star="true"/.test(card);
+    const meta = card.match(/<div class="meta-row">([\s\S]*?)<\/div>/);
+    if (!meta) {
+      errors.push(`${rel} card #${idx + 1}: missing <div class="meta-row">`);
+      return;
+    }
+    const badges = [...meta[1].matchAll(/<span class="([^"]*badge[^"]*)">([\s\S]*?)<\/span>/g)].map((m) => ({
+      cls: m[1].trim(),
+      text: m[2].replace(/<[^>]+>/g, "").replace(/&middot;/g, "·").replace(/&times;/g, "×").replace(/&#9733;/g, "★").replace(/\s+/g, " ").trim(),
+    }));
+    const expectedCount = isStarred ? 3 : 2;
+    if (badges.length !== expectedCount) {
+      errors.push(`${rel} card #${idx + 1}: expected ${expectedCount} badges (${isStarred ? "drill, star, sources" : "drill, sources"}), found ${badges.length}`);
+      return;
+    }
+    const labelRe = num <= 7 ? /^Drill \d+$/ : /^Pattern \d+$/;
+    if (!labelRe.test(badges[0].text)) {
+      errors.push(`${rel} card #${idx + 1}: badge #1 must be "${num <= 7 ? "Drill N" : "Pattern N"}" without priority text, got "${badges[0].text}"`);
+    }
+    if (isStarred) {
+      if (!/\bstar\b/.test(badges[1].cls)) {
+        errors.push(`${rel} card #${idx + 1}: starred card badge #2 must have class "badge star", got "${badges[1].cls}"`);
+      }
+      if (/\b(star|loc)\b/.test(badges[2].cls)) {
+        errors.push(`${rel} card #${idx + 1}: badge #3 must be a single plain sources badge, got "${badges[2].cls}"`);
+      }
+    } else {
+      if (/\b(star|loc)\b/.test(badges[1].cls)) {
+        errors.push(`${rel} card #${idx + 1}: badge #2 must be a single plain sources badge, got "${badges[1].cls}"`);
+      }
+    }
+  });
+}
+
+// 10. Detailed Problem-Solving Playbook card inside the first Core Formulas/Concepts section (lessons 0001-0008)
+for (const rel of lessonFiles) {
+  const num = parseInt(path.basename(rel).slice(0, 4), 10);
+  if (num > 8) continue;
+  const html = read(rel);
+  if (/<section id="playbook"/.test(html)) {
+    errors.push(`${rel}: #playbook must be a card inside the Core Formulas section, not a standalone <section>`);
+    continue;
+  }
+  const firstSecMatch = html.match(/<section id="[^"]+">([\s\S]*?)<\/section>/);
+  if (!firstSecMatch) {
+    errors.push(`${rel}: missing first Core Formulas/Concepts section`);
+    continue;
+  }
+  const firstSec = firstSecMatch[1];
+  const pbMatch = firstSec.match(/<div id="playbook" class="playbook-block">([\s\S]*?)<\/ol>\s*<\/div>/);
+  if (!pbMatch) {
+    errors.push(`${rel}: missing <div id="playbook" class="playbook-block"> card inside first Core Formulas section`);
+    continue;
+  }
+  const items = [...pbMatch[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) =>
+    m[1].replace(/<[^>]+>/g, " ").replace(/&[a-zA-Z0-9#]+;/g, "X").replace(/\s+/g, " ").trim()
+  );
+  if (items.length < 4 || items.length > 6) {
+    errors.push(`${rel}: #playbook card should have 4-6 detailed steps (found ${items.length})`);
+  }
+  items.forEach((txt, i) => {
+    if (txt.length < 110) {
+      errors.push(`${rel}: #playbook step #${i + 1} too brief (${txt.length} chars, min 110)`);
+    }
+  });
+}
+
+// 11. Drill/question jump links mounted as a hover-reveal sub-bar inside sticky .topbar
+if (!drillsJs.includes("topbar-drills")) {
+  errors.push("assets/drills.js: mountPageToc must mount .topbar-drills inside nav.topbar");
+}
+if (!/\.topbar-drills\s*\{[^}]*max-height:\s*0/s.test(courseCss)) {
+  errors.push("assets/course.css: .topbar-drills must be collapsed by default (max-height: 0)");
+}
+if (!/\.topbar:hover\s+\.topbar-drills/.test(courseCss) || !/\.topbar:focus-within\s+\.topbar-drills/.test(courseCss)) {
+  errors.push("assets/course.css: .topbar-drills must expand on .topbar:hover and .topbar:focus-within");
+}
+
+// 12. Course Hub page (index.html)
+const hubPath = path.join(ROOT, "index.html");
+if (!fs.existsSync(hubPath)) {
+  errors.push("index.html: missing Course Hub page at repository root");
+} else {
+  const hubHtml = fs.readFileSync(hubPath, "utf8");
+  for (const needle of [
+    '<nav class="topbar" data-topbar></nav>',
+    '<div id="course-hub" data-hub></div>',
+    'assets/favicon.svg',
+    'assets/course.css',
+    'assets/drills.js',
+  ]) {
+    if (!hubHtml.includes(needle)) {
+      errors.push(`index.html: missing required marker ${needle}`);
+    }
+  }
+  if (/<(script|link)\b[^>]*https?:\/\//i.test(hubHtml)) {
+    errors.push("index.html: must not reference external http/https scripts or stylesheets");
+  }
 }
 
 console.log(

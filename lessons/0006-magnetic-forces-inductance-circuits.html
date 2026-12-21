@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lesson 6: Magnetic Forces, Inductance &amp; Magnetic Circuits — EM Ch. 8</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -22,8 +23,20 @@
   </header>
 
   <!-- ==================== SECTION 1: CORE DERIVATIONS ==================== -->
+
   <section id="derivations">
     <h2>1. Core Formulas &amp; Closed-Book Derivations</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Lorentz force = electric push + magnetic curve:</strong> Write <code>F = Q(E + v×B)</code> explicitly. Compute <code>v×B</code> using a 3×3 determinant (<code>âx, ây, âz</code> row on top) so you never drop a minus sign on the <code>ây</code> cofactor, then find acceleration via <code>a = F/m</code>.</li>
+        <li><strong>Inductance is purely geometry (independent of current!):</strong> Always compute flux linkage <code>λ = NΦ</code> per amp: rectangular toroid → <code>L = (μN²h/2π) ln(b/a)</code>; wire-to-loop mutual inductance → <code>M = Φ₁₂/I₁ = (μ₀L/2π) ln((h+w)/h)</code>. Notice <code>I</code> always cancels out!</li>
+        <li><strong>Solve magnetic circuits exactly like DC resistor circuits:</strong> Map MMF <code>F = NI</code> → voltage source <code>V</code>, flux <code>Φ</code> → current <code>I</code>, and reluctance <code>ℜ = l/(μA)</code> → resistance <code>R</code>. For an air gap, remember <code>μ_gap = μ₀</code> (much smaller than iron’s <code>μᵣμ₀</code>!), so even a tiny gap dominates the total reluctance and required current <code>I = Φ·ℜ_tot / N</code>.</li>
+        <li><strong>Handle air-gap fringing &amp; B–H curves cleanly:</strong> When fringing is stated, increase each cross-sectional side of the gap by the gap length <code>l₉</code> (e.g. <code>A₉ = (w + l₉)(d + l₉)</code>) before calculating <code>B₉</code> and <code>ℜ₉</code>. For iron with a B–H table, read <code>H_iron</code> directly at <code>B_iron</code> instead of assuming constant <code>μᵣ</code>.</li>
+      </ol>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <h3>Toroid Inductance Derivation (Final 61 Q6)</h3>
@@ -32,13 +45,10 @@
         </div>
         <div class="steps-container" data-steps>
           <div class="step-item"><span class="step-label">1. Field (Ampere):</span>
-          <div class="step-line"><span class="math">H<sub>&phi;</sub>(2&pi;r) = NI</span> &rarr;</div>
-          <div class="step-line"><span class="math">B<sub>&phi;</sub> = <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span></span> (<span class="math">a &lt;</div>
-          <div class="step-line">r &lt; b</span>).</div>
+          <div class="step-line"><span class="math">H<sub>&phi;</sub>(2&pi;r) = NI</span> &rarr; <span class="math">B<sub>&phi;</sub> = <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span></span> (<span class="math">a &lt; r &lt; b</span>).</div>
         </div>
           <div class="step-item"><span class="step-label">2. Core Flux:</span>
-          <div class="step-line"><span class="math">&Phi;</div>
-          <div class="step-line">= &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span> dr dz = <span class="frac"><span class="num">&mu;NIh</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
+          <div class="step-line"><span class="math">&Phi; = &int;<sub>0</sub><sup>h</sup>&int;<sub>a</sub><sup>b</sup> <span class="frac"><span class="num">&mu;NI</span><span class="den">2&pi;r</span></span> dr dz = <span class="frac"><span class="num">&mu;NIh</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</span>.</div>
         </div>
           <div class="step-item"><span class="step-label">3. Inductance:</span>
           <div class="step-line"><span class="math">L = <span class="frac"><span class="num">N&Phi;</span><span class="den">I</span></span> = <strong><span class="frac"><span class="num">&mu;N<sup>2</sup>h</span><span class="den">2&pi;</span></span> ln(<span class="frac"><span class="num">b</span><span class="den">a</span></span>)</strong></span>.</div>
@@ -53,13 +63,10 @@
         </div>
         <div class="steps-container" data-steps>
           <div class="step-item"><span class="step-label">External (<span class="math">a&lt;r&lt;b</span>
-          <div class="step-line">):</span> <span class="math">B = &mu;<sub>0</sub>I/(2&pi;r)</span> &rarr;</div>
-          <div class="step-line"><span class="math">L<sub>ext</sub>/l = <strong><span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(b/a)</strong></span>.</div>
+          <div class="step-line">):</span> <span class="math">B = &mu;<sub>0</sub>I/(2&pi;r)</span> &rarr; <span class="math">L<sub>ext</sub>/l = <strong><span class="frac"><span class="num">&mu;<sub>0</sub></span><span class="den">2&pi;</span></span> ln(b/a)</strong></span>.</div>
         </div>
           <div class="step-item"><span class="step-label">Internal (<span class="math">0&lt;r&lt;a</span>
-          <div class="step-line">):</span> <span class="math">B = &mu;<sub>0</sub>Ir/(2&pi;a<sup>2</sup>)</span>, links fraction <span class="math">r<sup>2</sup>/a<sup>2</sup></span> &rarr;</div>
-          <div class="step-line"><span class="math">&lambda;<sub>int</sub> = &int;<sub>0</sub><sup>a</sup> (r<sup>2</sup>/a<sup>2</sup>)B l dr = &mu;<sub>0</sub>Il/(8&pi;)</span> &rarr;</div>
-          <div class="step-line"><span class="math">L<sub>int</sub>/l = <strong>&mu;<sub>0</sub>/(8&pi;) = 0.5&times;10<sup>&minus;7</sup> H/m</strong></span> (independent of <span class="math">a</span>!).</div>
+          <div class="step-line">):</span> <span class="math">B = &mu;<sub>0</sub>Ir/(2&pi;a<sup>2</sup>)</span>, links fraction <span class="math">r<sup>2</sup>/a<sup>2</sup></span> &rarr; <span class="math">&lambda;<sub>int</sub> = &int;<sub>0</sub><sup>a</sup> (r<sup>2</sup>/a<sup>2</sup>)B l dr = &mu;<sub>0</sub>Il/(8&pi;)</span> &rarr; <span class="math">L<sub>int</sub>/l = <strong>&mu;<sub>0</sub>/(8&pi;) = 0.5&times;10<sup>&minus;7</sup> H/m</strong></span> (independent of <span class="math">a</span>!).</div>
         </div>
         </div>
       </div>
@@ -86,13 +93,37 @@
 
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p2">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge loc">Also in: Final 61 Q6(d) &amp; Q5(c) (Lesson 9)</span>
-        <span class="badge p2">Final 61 &middot; Q6(d) &amp; Q5(c)</span>
-        <span class="badge">High-Frequency Exam Calculations</span>
+        <span class="badge">Final 61 &middot; Q6(d) &amp; Q5(c) &middot; High-Frequency Exam Calculations</span>
       </div>
       <p><strong>Q6(d) Toroid:</strong> Compute self-inductance <span class="math">L</span> of a 500-turn air-core toroid with <span class="math">a = 10 cm, b = 12 cm, h = 1 cm</span>.<br>
       <strong>Q5(c) Wire-to-Loop Mutual Inductance:</strong> Long straight wire next to rectangular loop of length <span class="math">L = 100 cm</span>, width <span class="math">w = 10 cm</span>, spacing <span class="math">h = 1 cm</span>. Find <span class="math">M</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 155" width="360" height="155" role="img" aria-label="Long straight wire carrying I coplanar with rectangular loop (h, w, L)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <!-- Long wire -->
+    <line x1="65" y1="15" x2="65" y2="142" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="60,28 65,16 70,28" fill="#ef4444"/>
+    <text class="lbl" x="52" y="45" text-anchor="end">I</text>
+    <!-- Rectangular loop -->
+    <rect x="130" y="34" width="145" height="90" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2.2"/>
+    <line class="dim" x1="65" y1="78" x2="130" y2="78"/>
+    <text class="lbl" x="98" y="72" text-anchor="middle">h</text>
+    <text class="lbl" x="202" y="27" text-anchor="middle">w</text>
+    <text class="lbl" x="285" y="82">L</text>
+    <text class="sub" x="202" y="83" text-anchor="middle">B(ρ) = μ₀I / (2πρ)</text>
+    
+        </svg>
+        <figcaption>Long straight wire carrying I coplanar with rectangular loop (h, w, L)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="91.16" data-unit="µH">
         <label>Q6(d) Toroid L:</label>
         <input type="text" placeholder="Enter value">
@@ -109,10 +140,8 @@
           <div class="step-line">Convert dimensions to meters: <span class="math">a = 0.10 m, b = 0.12 m, h = 0.01 m</span>, with <span class="math">N = 500</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (Q6(d) — Numerical Substitution):</span>
-          <div class="step-line">Plug in values: <span class="math">ln(12/10) = ln(1.2) = 0.18232</span> and <span class="math">N<sup>2</sup> = 2.5 &times;</div>
-          <div class="step-line">10<sup>5</sup></span>.</div>
-          <div class="step-line">Then <span class="math">L = (2&times;10<sup>&minus;7</sup>)(2.5&times;10<sup>5</sup>)(0.01)(0.18232) = 9.116 &times;</div>
-          <div class="step-line">10<sup>&minus;5</sup> H = <strong>91.16 &mu;H</strong></span> (<span class="math">0.0912 mH</span>).</div>
+          <div class="step-line">Plug in values: <span class="math">ln(12/10) = ln(1.2) = 0.18232</span> and <span class="math">N<sup>2</sup> = 2.5 &times; 10<sup>5</sup></span>.</div>
+          <div class="step-line">Then <span class="math">L = (2&times;10<sup>&minus;7</sup>)(2.5&times;10<sup>5</sup>)(0.01)(0.18232) = 9.116 &times; 10<sup>&minus;5</sup> H = <strong>91.16 &mu;H</strong></span> (<span class="math">0.0912 mH</span>).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Q5(c) — Wire-to-Loop Mutual Inductance):</span>
           <div class="step-line step-eq">From the flux derived in Lesson 5, <svg class="math-svg" role="img" aria-label="M = (Φ)/(I) = (μ0L / 2π) ln((h + w)/h)" width="256" height="38" viewBox="0 0 256 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">M =</text><text x="42.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Φ</text><line x1="32.2" y1="20" x2="53.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="42.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">I</text><text x="59.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= (μ0L / 2π) ln((h + w)/h)</text></svg>.</div>
@@ -123,12 +152,42 @@
 
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Lecture 15–16 Examples</span>
-        <span class="badge">Magnetic Circuits (Air Gap, Fringing &amp; B–H Table)</span>
+        <span class="badge">Lecture 15–16 Examples &middot; Magnetic Circuits (Air Gap, Fringing &amp; B–H Table)</span>
       </div>
       <p><strong>Ex. 1 (Air Gap + Fringing):</strong> Square iron core (<span class="math">&mu;<sub>r</sub> = 6000</span>, cross-section <span class="math">2&times;3 cm</span>, mean core length <span class="math">23.5 cm</span>, gap <span class="math">l<sub>g</sub> = 0.5 cm</span>, <span class="math">N = 500</span>). Include fringing to find current <span class="math">i</span> for <span class="math">B<sub>gap</sub> = 0.25 T</span>.<br>
       <strong>Ex. 2 (B–H Table Core):</strong> <span class="math">A<sub>c</sub> = 16 cm<sup>2</sup>, l = 40 cm, l<sub>g</sub> = 0.5 mm, N = 350</span>. For <span class="math">B = 1 T</span> (<span class="math">H = 20 A/m</span> from table), find current <span class="math">I</span> (no gap) and <span class="math">I</span> (with gap).</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 165" width="320" height="165" role="img" aria-label="Square iron core with air gap l₉ = 0.5 cm, N = 500 turns, and flux fringing" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <!-- Core U-shape left/top/bottom/right with gap -->
+    <path d="M 85 28 L 235 28 L 235 66 L 200 66 L 200 56 L 118 56 L 118 110 L 200 110 L 200 96 L 235 96 L 235 138 L 85 138 Z" fill="#3b82f6" fill-opacity="0.22" stroke="#3b82f6" stroke-width="2"/>
+    <!-- Coil windings -->
+    <g stroke="#ef4444" stroke-width="2.4">
+      <line x1="78" y1="54" x2="125" y2="58"/>
+      <line x1="78" y1="68" x2="125" y2="72"/>
+      <line x1="78" y1="82" x2="125" y2="86"/>
+      <line x1="78" y1="96" x2="125" y2="100"/>
+      <line x1="78" y1="110" x2="125" y2="114"/>
+    </g>
+    <!-- Gap fringing arcs -->
+    <path d="M 200 66 Q 192 81 200 96" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <path d="M 235 66 Q 243 81 235 96" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text class="lbl" x="68" y="88" text-anchor="end">N=500</text>
+    <text class="lbl" x="248" y="85">l₉=0.5 cm</text>
+    <text class="sub" x="160" y="156" text-anchor="middle">2×3 cm core · fringing widens gap area</text>
+    
+        </svg>
+        <figcaption>Square iron core with air gap l₉ = 0.5 cm, N = 500 turns, and flux fringing</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="2.012" data-unit="A">
         <label>Ex. 1 Current i:</label>
         <input type="text" placeholder="Enter value">
@@ -146,37 +205,20 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Ex. 1 — Air Gap with Fringing):</span>
-          <div class="step-line">Add <span class="math">l<sub>g</sub> = 0.5 cm</span> to each cross-sectional side to account for fringing: <span class="math">A<sub>g</sub> = (2 + 0.5)(3 + 0.5) = 8.75 cm<sup>2</sup> = 8.75 &times;</div>
-          <div class="step-line">10<sup>&minus;4</sup> m<sup>2</sup></span>.</div>
-          <div class="step-line">Compute reluctances: <span class="math">&#8475;<sub>core</sub> = l<sub>c</sub>/(&mu;<sub>0</sub>&mu;<sub>r</sub>A<sub>c</sub>) = 5.195 &times;</div>
-          <div class="step-line">10<sup>4</sup> A/Wb</span> and <span class="math">&#8475;<sub>gap</sub> = l<sub>g</sub>/(&mu;<sub>0</sub>A<sub>g</sub>) = 4.547 &times;</div>
-          <div class="step-line">10<sup>6</sup> A/Wb</span>, totaling <span class="math">&#8475;<sub>tot</sub> = 4.60 &times;</div>
-          <div class="step-line">10<sup>6</sup> A/Wb</span>.</div>
-          <div class="step-line">With <span class="math">&Phi;</div>
-          <div class="step-line">= 0.25 &times; 8.75 &times;</div>
-          <div class="step-line">10<sup>&minus;4</sup> = 2.188 &times;</div>
-          <div class="step-line step-eq">10<sup>&minus;4</sup> Wb</span>, <svg class="math-svg" role="img" aria-label="F = (Φ&amp;#8475;tot&lt;)/(sub&gt;) = 1006 A" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">F =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Φ&amp;#8475;tot&lt;</text><line x1="32.2" y1="20" x2="135.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="141.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 1006 A</text></svg> &rarr;</div>
-          <div class="step-line step-eq"><svg class="math-svg" role="img" aria-label="i = (1006)/(500) = 2.012 A" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">i =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1006</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">500</text><text x="81.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 2.012 A</text></svg>.</div>
+          <div class="step-line">Add <span class="math">l<sub>g</sub> = 0.5 cm</span> to each cross-sectional side to account for fringing: <span class="math">A<sub>g</sub> = (2 + 0.5)(3 + 0.5) = 8.75 cm<sup>2</sup> = 8.75 &times; 10<sup>&minus;4</sup> m<sup>2</sup></span>.</div>
+          <div class="step-line">Compute reluctances: <span class="math">&#8475;<sub>core</sub> = l<sub>c</sub>/(&mu;<sub>0</sub>&mu;<sub>r</sub>A<sub>c</sub>) = 5.195 &times; 10<sup>4</sup> A/Wb</span> and <span class="math">&#8475;<sub>gap</sub> = l<sub>g</sub>/(&mu;<sub>0</sub>A<sub>g</sub>) = 4.547 &times; 10<sup>6</sup> A/Wb</span>, totaling <span class="math">&#8475;<sub>tot</sub> = 4.60 &times; 10<sup>6</sup> A/Wb</span>.</div>
+          <div class="step-line">With <span class="math">&Phi; = 0.25 &times; 8.75 &times; 10<sup>&minus;4</sup> = 2.188 &times; 10<sup>&minus;4</sup> Wb</span>, <span class="math">F = Φℜtot = 1006 A</span> &rarr; <svg class="math-svg" role="img" aria-label="i = (1006)/(500) = 2.012 A" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">i =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1006</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">500</text><text x="81.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 2.012 A</text></svg>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (Ex. 2 — B&ndash;H Table Core, With &amp; Without Gap):</span>
-          <div class="step-line">Flux is <span class="math">&Phi;</div>
-          <div class="step-line">= 1.0 &times; 16 &times;</div>
-          <div class="step-line">10<sup>&minus;4</sup> = 1.6 mWb</span> (<span class="math">&lambda;</div>
-          <div class="step-line">= N&Phi; = 0.56 Wb&middot;t</span>).</div>
-          <div class="step-line">From the table, <span class="math">&mu;<sub>c</sub> = B/H = 1/20 = 0.05</span>, so <span class="math">&#8475;<sub>c</sub> = 0.40/(0.05 &times;</div>
-          <div class="step-line">16&times;10<sup>&minus;4</sup>) = 5000 A/Wb</span>.</div>
+          <div class="step-line">Flux is <span class="math">&Phi; = 1.0 &times; 16 &times; 10<sup>&minus;4</sup> = 1.6 mWb</span> (<span class="math">&lambda; = N&Phi; = 0.56 Wb&middot;t</span>).</div>
+          <div class="step-line">From the table, <span class="math">&mu;<sub>c</sub> = B/H = 1/20 = 0.05</span>, so <span class="math">&#8475;<sub>c</sub> = 0.40/(0.05 &times; 16&times;10<sup>&minus;4</sup>) = 5000 A/Wb</span>.</div>
           <div class="step-line">Without gap: <span class="math">I = 5000(1.6&times;10<sup>&minus;3</sup>)/350 = <strong>22.86 mA</strong></span>.</div>
-          <div class="step-line">Adding the 0.5 mm gap adds <svg class="math-svg" role="img" aria-label="&amp;#8475;g = (248,680 A)/(Wb)" width="167" height="38" viewBox="0 0 167 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;#8475;g =</text><text x="124.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">248,680 A</text><line x1="84.0" y1="20" x2="164.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="124.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Wb</text></svg>, jumping the required current to <svg class="math-svg" role="img" aria-label="I = (1.16 A&lt;)/(strong&gt;)" width="101" height="38" viewBox="0 0 101 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">I =</text><text x="65.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.16 A&lt;</text><line x1="32.2" y1="20" x2="98.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="65.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">strong&gt;</text></svg>!</div>
+          <div class="step-line">Adding the 0.5 mm gap adds <svg class="math-svg" role="img" aria-label="ℜg = (248,680 A)/(Wb)" width="167" height="38" viewBox="0 0 167 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ℜg =</text><text x="124.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">248,680 A</text><line x1="84.0" y1="20" x2="164.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="124.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Wb</text></svg>, jumping the required current to <span class="math">I = 1.16 A</span>!</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Ex. 3 — Parallel Silicon Steel Core):</span>
-          <div class="step-line">Apply Kirchhoff's flux law at the top node (<span class="math">S = 1.3 cm<sup>2</sup>, l<sub>1</sub> = l<sub>3</sub> = 25 cm, l<sub>2</sub> = 5 cm, N = 50</span>): <span class="math">&Phi;<sub>2</sub> = &Phi;<sub>3</sub> &minus;</div>
-          <div class="step-line">&Phi;<sub>1</sub> = 120 &minus;</div>
-          <div class="step-line">90 = 30 &mu;Wb</span>.</div>
+          <div class="step-line">Apply Kirchhoff's flux law at the top node (<span class="math">S = 1.3 cm<sup>2</sup>, l<sub>1</sub> = l<sub>3</sub> = 25 cm, l<sub>2</sub> = 5 cm, N = 50</span>): <span class="math">&Phi;<sub>2</sub> = &Phi;<sub>3</sub> &minus; &Phi;<sub>1</sub> = 120 &minus; 90 = 30 &mu;Wb</span>.</div>
           <div class="step-line">Reading <span class="math">H</span> from the B&ndash;H curve gives <span class="math">H<sub>1</sub>l<sub>1</sub> = 21.8, H<sub>2</sub>l<sub>2</sub> = 2.5, H<sub>3</sub>l<sub>3</sub> = 35.0 A</span>.</div>
-          <div class="step-line">Solving the MMF loop equations (<span class="math">21.8 &minus;</div>
-          <div class="step-line">F<sub>1</sub> = 2.5 = F<sub>2</sub> &minus;</div>
-          <div class="step-line step-eq">35.0</span>) yields <svg class="math-svg" role="img" aria-label="F1 = (19.3 A, F2&lt;)/(sub&gt;) = 37.5 A" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">F1 =</text><text x="87.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">19.3 A, F2&lt;</text><line x1="39.6" y1="20" x2="135.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="87.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="141.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 37.5 A</text></svg> &rarr;</div>
-          <div class="step-line step-eq"><strong><svg class="math-svg" role="img" aria-label="I1 = (0.39 A, I2&lt;)/(sub&gt;) = 0.75 A" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">I1 =</text><text x="87.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.39 A, I2&lt;</text><line x1="39.6" y1="20" x2="135.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="87.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="141.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.75 A</text></svg></strong>.</div>
+          <div class="step-line">Solving the MMF loop equations (<span class="math">21.8 &minus; F<sub>1</sub> = 2.5 = F<sub>2</sub> &minus; 35.0</span>) yields <span class="math">F1 = 19.3 A, F2 = 37.5 A</span> &rarr; <strong><span class="math">I1 = 0.39 A, I2 = 0.75 A</span></strong>.</div>
         </div>
       </div>
     </article>
@@ -189,9 +231,9 @@
     <!-- S8 P2 HIGHLIGHTED -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge trap">Sheet 8 &middot; P2 (Highlighted Exam Priority!)</span>
-        <span class="badge">Lorentz Force &amp; Acceleration</span>
+        <span class="badge">Sheet 8 &middot; P2 &middot; Lorentz Force &amp; Acceleration</span>
       </div>
       <p>A point charge (<span class="math">Q = 2&times;10<sup>&minus;16</sup> C, m = 5&times;10<sup>&minus;26</sup> kg</span>) moves in <span class="math"><span class="vec">E</span> = 100<span class="hat">a</span><sub>x</sub> &minus; 200<span class="hat">a</span><sub>y</sub> + 300<span class="hat">a</span><sub>z</sub> V/m</span> and <span class="math"><span class="vec">B</span> = &minus;3<span class="hat">a</span><sub>x</sub> + 2<span class="hat">a</span><sub>y</sub> &minus; <span class="hat">a</span><sub>z</sub> mT</span> with <span class="math"><span class="vec">v</span>(0) = (2<span class="hat">a</span><sub>x</sub> &minus; 3<span class="hat">a</span><sub>y</sub> &minus; 4<span class="hat">a</span><sub>z</sub>)10<sup>5</sup> m/s</span>. Find the unit vector <span class="math"><span class="hat">a</span><sub>a</sub></span> of acceleration at <span class="math">t = 0</span>.</p>
       <div class="num-check" data-num-check data-answer="0.7022" data-unit="a_x">
@@ -206,32 +248,24 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Compute Cross Product v &times; B):</span>
-          <div class="step-line">Watch the units carefully: <span class="math">10<sup>5</sup> m/s &times;</div>
-          <div class="step-line">10<sup>&minus;3</sup> T = 100 V/m</span>.</div>
-          <div class="step-line">Taking the determinant of <span class="math">(2, &minus;3, &minus;4) &times;</div>
-          <div class="step-line">(&minus;3, 2, &minus;1)</span> gives <span class="math">(3 &minus;</div>
-          <div class="step-line">(&minus;8), 12 &minus;</div>
-          <div class="step-line">(&minus;2), 4 &minus;</div>
-          <div class="step-line">9) = (11, 14, &minus;5)</span>.</div>
-          <div class="step-line">Multiply by 100: <span class="math"><span class="vec">v</span>&times;<span class="vec">B</span> = 1100<span class="hat">a</span><sub>x</sub> + 1400<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">500<span class="hat">a</span><sub>z</sub> V/m</span>.</div>
+          <div class="step-line">Watch the units carefully: <span class="math">10<sup>5</sup> m/s &times; 10<sup>&minus;3</sup> T = 100 V/m</span>.</div>
+          <div class="step-line">Taking the determinant of <span class="math">(2, &minus;3, &minus;4) &times; (&minus;3, 2, &minus;1)</span> gives <span class="math">(3 &minus; (&minus;8), 12 &minus; (&minus;2), 4 &minus; 9) = (11, 14, &minus;5)</span>.</div>
+          <div class="step-line">Multiply by 100: <span class="math"><span class="vec">v</span>&times;<span class="vec">B</span> = 1100<span class="hat">a</span><sub>x</sub> + 1400<span class="hat">a</span><sub>y</sub> &minus; 500<span class="hat">a</span><sub>z</sub> V/m</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (Add Electric Field for Effective Field):</span>
           <div class="step-line">Add <span class="math"><span class="vec">E</span> = (100, &minus;200, 300) V/m</span> to get the Lorentz effective field <span class="math"><span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span> = (1200, 1200, &minus;200) V/m</span>.</div>
           <div class="step-line">Compute its magnitude: <span class="math">&radic;(1200<sup>2</sup> + 1200<sup>2</sup> + 200<sup>2</sup>) = &radic;(2,920,000) = 1708.8 V/m</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Normalize to Unit Acceleration Vector):</span>
-          <div class="step-line">Because <span class="math"><span class="vec">a</span> = (Q/m)(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span> and <span class="math">Q &gt;</div>
-          <div class="step-line">0</span>, the unit vector <span class="math"><span class="hat">a</span><sub>a</sub></span> has the exact same direction as the effective field: dividing by <span class="math">1708.8</span> gives <strong><span class="math">0.7022<span class="hat">a</span><sub>x</sub> + 0.7022<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">0.1170<span class="hat">a</span><sub>z</sub></span></strong>.</div>
+          <div class="step-line">Because <span class="math"><span class="vec">a</span> = (Q/m)(<span class="vec">E</span> + <span class="vec">v</span>&times;<span class="vec">B</span>)</span> and <span class="math">Q &gt; 0</span>, the unit vector <span class="math"><span class="hat">a</span><sub>a</sub></span> has the exact same direction as the effective field: dividing by <span class="math">1708.8</span> gives <strong><span class="math">0.7022<span class="hat">a</span><sub>x</sub> + 0.7022<span class="hat">a</span><sub>y</sub> &minus; 0.1170<span class="hat">a</span><sub>z</sub></span></strong>.</div>
         </div>
       </div>
     </article>
 
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Sheet 8 &middot; P1, P3, P4, P5</span>
-        <span class="badge">Forces on Charges, Loops &amp; Rings</span>
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Sheet 8 &middot; P1, P3, P4, P5 &middot; Forces on Charges, Loops &amp; Rings</span>
       </div>
       <p><strong>P1:</strong> Electron at <span class="math">v = 10<sup>7</sup> m/s</span>, <span class="math">E = 10<sup>5</sup> V/m</span>, <span class="math">B = 0.5 G = 0.5&times;10<sup>&minus;4</sup> T</span>. Find ratio <span class="math">F<sub>e</sub> / F<sub>m</sub></span>.<br>
       <strong>P3:</strong> Loop <span class="math">A(1,0,1)&rarr;B(3,0,1)&rarr;C(3,0,4)&rarr;D(1,0,4)</span> carries <span class="math">6 mA</span> (<span class="math">B&rarr;C</span> along <span class="math">+<span class="hat">a</span><sub>z</sub></span>) next to <span class="math">15 A</span> along <span class="math">+z</span>-axis. Find <span class="math">F<sub>BC</sub>, F<sub>AB</sub>, F<sub>total</sub></span>.</p>
@@ -247,36 +281,29 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (P1 — Electric vs. Magnetic Force Ratio):</span>
-          <div class="step-line">Convert Gauss to Tesla (<span class="math">0.5 G = 0.5 &times;</div>
-          <div class="step-line">10<sup>&minus;4</sup> T</span>).</div>
-          <div class="step-line">Since <span class="math">F<sub>e</sub> = qE</span> and maximum <span class="math">F<sub>m</sub> = qvB</span>, the charge cancels: <span class="math">F<sub>e</sub>/F<sub>m</sub> = E/(vB) = 10<sup>5</sup> / (10<sup>7</sup> &times;</div>
-          <div class="step-line">0.5 &times; 10<sup>&minus;4</sup>) = <strong>200</strong></span>.</div>
+          <div class="step-line">Convert Gauss to Tesla (<span class="math">0.5 G = 0.5 &times; 10<sup>&minus;4</sup> T</span>).</div>
+          <div class="step-line">Since <span class="math">F<sub>e</sub> = qE</span> and maximum <span class="math">F<sub>m</sub> = qvB</span>, the charge cancels: <span class="math">F<sub>e</sub>/F<sub>m</sub> = E/(vB) = 10<sup>5</sup> / (10<sup>7</sup> &times; 0.5 &times; 10<sup>&minus;4</sup>) = <strong>200</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (P3 — Forces on Rectangular Loop Near Wire):</span>
           <div class="step-line">For the vertical sides, <span class="math">B = &mu;<sub>0</sub>(15)/(2&pi;x)</span>.</div>
           <div class="step-line">Thus <span class="math">F<sub>BC</sub> = &minus;&mu;<sub>0</sub>(15)(0.006)(3)/(2&pi;&middot;3)<span class="hat">a</span><sub>x</sub> = <strong>&minus;18.0<span class="hat">a</span><sub>x</sub> nN</strong></span> and <span class="math">F<sub>DA</sub> = +54.0<span class="hat">a</span><sub>x</sub> nN</span>.</div>
-          <div class="step-line step-eq">On the top/bottom sides, <span class="math">F<sub>AB</sub> = &minus;19.78<span class="hat">a</span><sub>z</sub> nN</span> cancels <svg class="math-svg" role="img" aria-label="(FCD&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">FCD&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>.</div>
-          <div class="step-line">Total net force: <span class="math">F<sub>total</sub> = (54 &minus;</div>
-          <div class="step-line">18)<span class="hat">a</span><sub>x</sub> = <strong>36.0<span class="hat">a</span><sub>x</sub> nN</strong></span>.</div>
+          <div class="step-line">On the top/bottom sides, <span class="math">F<sub>AB</sub> = &minus;19.78<span class="hat">a</span><sub>z</sub> nN</span> cancels <span class="math">FCD</span>.</div>
+          <div class="step-line">Total net force: <span class="math">F<sub>total</sub> = (54 &minus; 18)<span class="hat">a</span><sub>x</sub> = <strong>36.0<span class="hat">a</span><sub>x</sub> nN</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (P4 — Two Close Rings, d &Lt; a):</span>
           <div class="step-line">When separation <span class="math">d</span> is much smaller than radius <span class="math">a</span>, each ring looks locally like a straight wire of length <span class="math">2&pi;a</span>.</div>
-          <div class="step-line">Multiplying the force per unit length by <span class="math">2&pi;a</span> gives <span class="math">F &approx;</div>
-          <div class="step-line">(&mu;<sub>0</sub>I<sup>2</sup> / 2&pi;d)(2&pi;a) = <strong>&mu;<sub>0</sub>I<sup>2</sup>a / d</strong></span> (attractive for same-direction currents).</div>
+          <div class="step-line">Multiplying the force per unit length by <span class="math">2&pi;a</span> gives <span class="math">F &approx; (&mu;<sub>0</sub>I<sup>2</sup> / 2&pi;d)(2&pi;a) = <strong>&mu;<sub>0</sub>I<sup>2</sup>a / d</strong></span> (attractive for same-direction currents).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (P5 — Rotating Charged Disk):</span>
-          <div class="step-line">Equivalent to Lesson 4 Drill 5: integrate concentric ring currents <span class="math">dI = &rho;<sub>s</sub>&omega;&rho;</div>
-          <div class="step-line">d&rho;</span> over <span class="math">0 &le;</div>
-          <div class="step-line">&rho; &le; a</span> to get <span class="math">H<sub>z</sub> = (&rho;<sub>s</sub>&omega;/2)[(a<sup>2</sup> + 2z<sup>2</sup>)/&radic;(a<sup>2</sup> + z<sup>2</sup>) &minus;</div>
-          <div class="step-line">2|z|] A/m</span>.</div>
+          <div class="step-line">Equivalent to Lesson 4 Drill 5: integrate concentric ring currents <span class="math">dI = &rho;<sub>s</sub>&omega;&rho; d&rho;</span> over <span class="math">0 &le; &rho; &le; a</span> to get <span class="math">H<sub>z</sub> = (&rho;<sub>s</sub>&omega;/2)[(a<sup>2</sup> + 2z<sup>2</sup>)/&radic;(a<sup>2</sup> + z<sup>2</sup>) &minus; 2|z|] A/m</span>.</div>
         </div>
       </div>
     </article>
 
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Sheet 8 &middot; P6, P7, P8</span>
-        <span class="badge">Torque, Two-Material Solenoid &amp; Rectangular Core</span>
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Sheet 8 &middot; P6, P7, P8 &middot; Torque, Two-Material Solenoid &amp; Rectangular Core</span>
       </div>
       <p><strong>P6:</strong> <span class="math">6 A</span> from <span class="math">M(2,0,5)</span> to <span class="math">N(5,0,5)</span> near <span class="math">50 A</span> <span class="math">z</span>-axis wire. Find <span class="math">T<sub>y</sub></span> for origin (a) <span class="math">(0,0,5)</span>, (b) <span class="math">(0,0,0)</span>, and (c) <span class="math">(3,0,0)</span>.<br>
       <strong>P7:</strong> Solenoid <span class="math">R = 3 cm, n = 5000/m, I = 0.25 A</span>; <span class="math">&mu;<sub>r</sub> = 5</span> for <span class="math">&rho;&lt;a</span>, <span class="math">&mu;<sub>r</sub> = 1</span> for <span class="math">a&lt;&rho;&lt;3 cm</span>. Find <span class="math">a</span> for (a) <span class="math">&Phi; = 10 &mu;Wb</span> and (b) equal flux split.</p>
@@ -302,27 +329,19 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (P6 — Torque on Straight Segment):</span>
-          <div class="step-line">The differential force is <span class="math">d<span class="vec">F</span> = I d<span class="vec">L</span> &times;</div>
-          <div class="step-line"><span class="vec">B</span> = (&mu;<sub>0</sub>(300)/(2&pi;x)) dx <span class="hat">a</span><sub>z</sub> = (60&times;10<sup>&minus;6</sup>/x) dx <span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line">The differential force is <span class="math">d<span class="vec">F</span> = I d<span class="vec">L</span> &times; <span class="vec">B</span> = (&mu;<sub>0</sub>(300)/(2&pi;x)) dx <span class="hat">a</span><sub>z</sub> = (60&times;10<sup>&minus;6</sup>/x) dx <span class="hat">a</span><sub>z</sub></span>.</div>
           <div class="step-line">For origins (a) <span class="math">(0,0,5)</span> and (b) <span class="math">(0,0,0)</span>, the lever arm gives <span class="math"><span class="vec">T</span> = &minus;60&times;10<sup>&minus;6</sup>&int;<sub>2</sub><sup>5</sup> dx <span class="hat">a</span><sub>y</sub> = <strong>&minus;180.0<span class="hat">a</span><sub>y</sub> &mu;N&middot;m</strong></span>.</div>
-          <div class="step-line">For (c) <span class="math">(3,0,0)</span>, <span class="math"><span class="vec">r</span><sub>x</sub> = x &minus;</div>
-          <div class="step-line">3</span>, so <span class="math">T<sub>y</sub> = &minus;60&times;10<sup>&minus;6</sup>&int;<sub>2</sub><sup>5</sup>(1 &minus;</div>
-          <div class="step-line">3/x) dx = <strong>&minus;15.07 &mu;N&middot;m</strong></span>.</div>
+          <div class="step-line">For (c) <span class="math">(3,0,0)</span>, <span class="math"><span class="vec">r</span><sub>x</sub> = x &minus; 3</span>, so <span class="math">T<sub>y</sub> = &minus;60&times;10<sup>&minus;6</sup>&int;<sub>2</sub><sup>5</sup>(1 &minus; 3/x) dx = <strong>&minus;15.07 &mu;N&middot;m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (P7 — Two-Material Solenoid):</span>
           <div class="step-line">Uniform field inside is <span class="math">H = nI = 5000(0.25) = 1250 A/m</span>.</div>
-          <div class="step-line">Total flux is <span class="math">&Phi;</div>
-          <div class="step-line">= &mu;<sub>0</sub>H[5&pi;a<sup>2</sup> + 1&pi;(R<sup>2</sup> &minus;</div>
-          <div class="step-line">a<sup>2</sup>)] = &mu;<sub>0</sub>H&pi;(4a<sup>2</sup> + R<sup>2</sup>)</span>.</div>
-          <div class="step-line">For (a) <span class="math">&Phi;</div>
-          <div class="step-line">= 10 &mu;Wb</span>, solving for <span class="math">a</span> gives <strong>1.678 cm</strong>.</div>
-          <div class="step-line">For (b) equal flux split, <span class="math">5a<sup>2</sup> = R<sup>2</sup> &minus;</div>
-          <div class="step-line">a<sup>2</sup> &rArr; a = R/&radic;6 = <strong>1.225 cm</strong></span>.</div>
+          <div class="step-line">Total flux is <span class="math">&Phi; = &mu;<sub>0</sub>H[5&pi;a<sup>2</sup> + 1&pi;(R<sup>2</sup> &minus; a<sup>2</sup>)] = &mu;<sub>0</sub>H&pi;(4a<sup>2</sup> + R<sup>2</sup>)</span>.</div>
+          <div class="step-line">For (a) <span class="math">&Phi; = 10 &mu;Wb</span>, solving for <span class="math">a</span> gives <strong>1.678 cm</strong>.</div>
+          <div class="step-line">For (b) equal flux split, <span class="math">5a<sup>2</sup> = R<sup>2</sup> &minus; a<sup>2</sup> &rArr; a = R/&radic;6 = <strong>1.225 cm</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (P8 — Rectangular Core Inductance):</span>
-          <div class="step-line">Using the mean perimeter <span class="math">l = 2(b + d)</span> and cross-sectional area <svg class="math-svg" role="img" aria-label="A = (a2&lt;)/(sup&gt;)" width="78" height="38" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">A =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">a2&lt;</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text></svg>, Ampere's law gives <span class="math">B = &mu;N<sub>1</sub>I<sub>1</sub> / [2(b + d)]</span>.</div>
-          <div class="step-line">Thus <span class="math">&Phi;</div>
-          <div class="step-line">= BA = &mu;N<sub>1</sub>I<sub>1</sub>a<sup>2</sup> / [2(b + d)]</span> and self-inductance is <strong><span class="math">L<sub>1</sub> = N<sub>1</sub>&Phi;/I<sub>1</sub> = &mu;N<sub>1</sub><sup>2</sup>a<sup>2</sup> / [2(b + d)]</span></strong>.</div>
+          <div class="step-line">Using the mean perimeter <span class="math">l = 2(b + d)</span> and cross-sectional area <span class="math">A = a2</span>, Ampere's law gives <span class="math">B = &mu;N<sub>1</sub>I<sub>1</sub> / [2(b + d)]</span>.</div>
+          <div class="step-line">Thus <span class="math">&Phi; = BA = &mu;N<sub>1</sub>I<sub>1</sub>a<sup>2</sup> / [2(b + d)]</span> and self-inductance is <strong><span class="math">L<sub>1</sub> = N<sub>1</sub>&Phi;/I<sub>1</sub> = &mu;N<sub>1</sub><sup>2</sup>a<sup>2</sup> / [2(b + d)]</span></strong>.</div>
         </div>
       </div>
     </article>

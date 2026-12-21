@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lesson 3: Poisson's &amp; Laplace's Equations — EM Ch. 6.5</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -21,8 +22,20 @@
   </header>
 
   <!-- ==================== CONCEPT & DERIVATIONS ==================== -->
+
   <section id="derivations">
     <h2>1. Core Equations &amp; 3-Coordinate Operators (Memorize Cold)</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Pick the coordinate operator immediately from the variables in <code>V</code>:</strong> If you see <code>x, y, z</code> → Cartesian; <code>ρ, φ, z</code> → Cylindrical; <code>r, θ, φ</code> → Spherical. Writing down the exact operator first prevents dropping the tricky metric scale factors.</li>
+        <li><strong>Find <code>E</code> with <code>E = −∇V</code> and watch the minus sign + scale factors:</strong> Always negate every component! In cylindrical coordinates divide the <code>φ</code>-derivative by <code>ρ</code>; in spherical coordinates divide the <code>θ</code>-derivative by <code>r</code> and the <code>φ</code>-derivative by <code>r sinθ</code>.</li>
+        <li><strong>Apply Poisson’s equation carefully:</strong> Compute the Laplacian <code>∇²V</code> term-by-term, then substitute into <code>ρᵥ = −ε∇²V</code>. Remember: if the problem says "free space", multiply by <code>ε₀ = 8.854 × 10⁻¹² F/m</code>; if <code>εᵣ</code> is given, use <code>ε = ε₀εᵣ</code>. A zero Laplacian means zero volume charge (Laplace’s equation).</li>
+        <li><strong>Two independent ways to get total charge <code>Q</code> (great exam cross-check!):</strong> Method A: integrate <code>Q = ∭ρᵥ dv</code> over the box/volume. Method B: use Gauss’s law <code>Q = ∮ εE·dS</code> over the closed surface. They must agree to the exact sign and decimal — if they match, you know your derivatives are right!</li>
+      </ol>
+    </div>
+
 
     <div class="grid-2">
       <div class="card">
@@ -40,8 +53,7 @@
           <div class="step-line">Substitute <span class="math"><span class="vec">D</span> = &epsilon;<span class="vec">E</span></span> and <span class="math"><span class="vec">E</span> = &minus;&nabla;V</span> (homogeneous <span class="math">&epsilon;</span>).</div>
         </div>
           <div class="step-item"><span class="step-label">3.</span>
-          <div class="step-line step-eq"><svg class="math-svg" role="img" aria-label="&amp;nabla;&amp;middot;(−ε&amp;nabla;V) = (ρv&lt;)/(sub&gt;)" width="271" height="38" viewBox="0 0 271 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;nabla;&amp;middot;(−ε&amp;nabla;V) =</text><text x="246.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρv&lt;</text><line x1="224.6" y1="20" x2="268.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="246.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> &rArr;</div>
-          <div class="step-line"><strong><span class="math">&nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon;</span></strong> (Poisson's equation).</div>
+          <div class="step-line"><span class="math">∇·(−ε∇V) = ρv</span> &rArr; <strong><span class="math">&nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon;</span></strong> (Poisson's equation).</div>
         </div>
           <div class="step-item"><span class="step-label">4.</span>
           <div class="step-line">In a charge-free region (<span class="math">&rho;<sub>v</sub> = 0</span>): <strong><span class="math">&nabla;<sup>2</sup>V = 0</span></strong> (Laplace's equation).</div>
@@ -96,8 +108,8 @@
     <!-- DRILL 1: Sheet 6 P7 (Highlighted) / Q15 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Drill 1 &middot; HIGHLIGHTED Priority 1</span>
         <span class="badge">Sheet 6, Problem 7 (Q15)</span>
       </div>
       <p>Let <span class="math">V = 2xy<sup>2</sup>z<sup>3</sup></span> V and <span class="math">&epsilon; = &epsilon;<sub>0</sub></span>. Given point <span class="math">P(1, 2, &minus;1)</span>, find: <strong>(a)</strong> <span class="math">V</span> at <span class="math">P</span>; <strong>(b)</strong> <span class="math"><span class="vec">E</span></span> at <span class="math">P</span>; <strong>(c)</strong> <span class="math">&rho;<sub>v</sub></span> at <span class="math">P</span>; <strong>(d)</strong> the equation of the equipotential surface through <span class="math">P</span>; <strong>(e)</strong> the equation of the streamline through <span class="math">P</span>; <strong>(f)</strong> Does <span class="math">V</span> satisfy Laplace's equation?</p>
@@ -132,16 +144,12 @@
           <div class="step-line">Substitute the coordinates <span class="math">x = 1, y = 2, z = &minus;1</span> directly into <span class="math">V = 2xy<sup>2</sup>z<sup>3</sup></span>: <span class="math">V(1, 2, &minus;1) = 2(1)(2<sup>2</sup>)(&minus;1)<sup>3</sup> = 2(4)(&minus;1) = <strong>&minus;8 V</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Gradient E = &minus;&nabla;V):</span>
-          <div class="step-line">Take partial derivatives with respect to each coordinate and negate: <span class="math"><span class="vec">E</span> = &minus;2y<sup>2</sup>z<sup>3</sup><span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">4xyz<sup>3</sup><span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">6xy<sup>2</sup>z<sup>2</sup><span class="hat">a</span><sub>z</sub></span>.</div>
-          <div class="step-line">Plugging in <span class="math">P(1, 2, &minus;1)</span> gives <strong><span class="math">8<span class="hat">a</span><sub>x</sub> + 8<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">24<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
+          <div class="step-line">Take partial derivatives with respect to each coordinate and negate: <span class="math"><span class="vec">E</span> = &minus;2y<sup>2</sup>z<sup>3</sup><span class="hat">a</span><sub>x</sub> &minus; 4xyz<sup>3</sup><span class="hat">a</span><sub>y</sub> &minus; 6xy<sup>2</sup>z<sup>2</sup><span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line">Plugging in <span class="math">P(1, 2, &minus;1)</span> gives <strong><span class="math">8<span class="hat">a</span><sub>x</sub> + 8<span class="hat">a</span><sub>y</sub> &minus; 24<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Laplacian &amp; Volume Charge Density):</span>
-          <div class="step-line">Compute second partials: <span class="math">&part;<sup>2</sup>V/&part;x<sup>2</sup> = 0</span>, <svg class="math-svg" role="img" aria-label="&amp;part;2V/&amp;part;y2 = (4xz3&lt;)/(sup&gt;) = −4" width="242" height="38" viewBox="0 0 242 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;part;2V/&amp;part;y2 =</text><text x="176.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4xz3&lt;</text><line x1="150.6" y1="20" x2="201.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="176.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text><text x="207.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −4</text></svg>, and <svg class="math-svg" role="img" aria-label="&amp;part;2V/&amp;part;z2 = (12xy2&lt;)/(sup&gt;z) = −48" width="256" height="38" viewBox="0 0 256 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;part;2V/&amp;part;z2 =</text><text x="179.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">12xy2&lt;</text><line x1="150.6" y1="20" x2="209.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="179.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;z</text><text x="215.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −48</text></svg>, so <span class="math">&nabla;<sup>2</sup>V = &minus;52 V/m<sup>2</sup></span>.</div>
-          <div class="step-line">By Poisson's equation, <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>&nabla;<sup>2</sup>V = 52(8.854 &times;</div>
-          <div class="step-line">10<sup>&minus;12</sup>) = <strong>460.4 pC/m<sup>3</sup></strong></span>.</div>
+          <div class="step-line">Compute second partials: <span class="math">&part;<sup>2</sup>V/&part;x<sup>2</sup> = 0</span>, <span class="math">∂2V/∂y2 = 4xz3 = −4</span>, and <span class="math">∂2V/∂z2 = 12xy2z = −48</span>, so <span class="math">&nabla;<sup>2</sup>V = &minus;52 V/m<sup>2</sup></span>.</div>
+          <div class="step-line">By Poisson's equation, <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>&nabla;<sup>2</sup>V = 52(8.854 &times; 10<sup>&minus;12</sup>) = <strong>460.4 pC/m<sup>3</sup></strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (d — Equipotential Surface Through P):</span>
           <div class="step-line">Set <span class="math">V(x, y, z) = V(P) = &minus;8</span> to get the surface equation: <span class="math">2xy<sup>2</sup>z<sup>3</sup> = &minus;8</span>, which simplifies to <strong><span class="math">xy<sup>2</sup>z<sup>3</sup> = &minus;4</span></strong>.</div>
@@ -149,17 +157,11 @@
         </div>
         <div class="step-item"><span class="step-label">Step 5 (e — Streamline Equations Through P):</span>
           <div class="step-line">Use <span class="math">dx/E<sub>x</sub> = dy/E<sub>y</sub> = dz/E<sub>z</sub></span>: <span class="math">dx/(&minus;2y<sup>2</sup>z<sup>3</sup>) = dy/(&minus;4xyz<sup>3</sup>) = dz/(&minus;6xy<sup>2</sup>z<sup>2</sup>)</span>.</div>
-          <div class="step-line">Pairing <span class="math">x, y</span> gives <span class="math">2x dx = y dy &rArr;</div>
-          <div class="step-line">y<sup>2</sup> &minus;</div>
-          <div class="step-line">2x<sup>2</sup> = 2</span>;</div>
-          <div class="step-line">pairing <span class="math">x, z</span> gives <span class="math">3x dx = z dz &rArr;</div>
-          <div class="step-line">3x<sup>2</sup> &minus;</div>
-          <div class="step-line">z<sup>2</sup> = 2</span>.</div>
+          <div class="step-line">Pairing <span class="math">x, y</span> gives <span class="math">2x dx = y dy &rArr; y<sup>2</sup> &minus; 2x<sup>2</sup> = 2</span>; pairing <span class="math">x, z</span> gives <span class="math">3x dx = z dz &rArr; 3x<sup>2</sup> &minus; z<sup>2</sup> = 2</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 6 (f — Laplace Equation Check):</span>
           <div class="step-line">Laplace's equation requires <span class="math">&nabla;<sup>2</sup>V = 0</span> (zero free charge).</div>
-          <div class="step-line">Because we found <span class="math">&nabla;<sup>2</sup>V(P) = &minus;52 &ne;</div>
-          <div class="step-line">0</span> in part (c), the answer is <strong>No</strong> — <span class="math">V</span> satisfies Poisson's equation with non-zero charge density instead.</div>
+          <div class="step-line">Because we found <span class="math">&nabla;<sup>2</sup>V(P) = &minus;52 &ne; 0</span> in part (c), the answer is <strong>No</strong> — <span class="math">V</span> satisfies Poisson's equation with non-zero charge density instead.</div>
         </div>
       </div>
     </article>
@@ -167,7 +169,7 @@
     <!-- DRILL 2: Sheet 6 P8 / Q16 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Drill 2 &middot; Priority 1</span>
+        <span class="badge p1">Drill 2</span>
         <span class="badge">Sheet 6, Problem 8 (Q16)</span>
       </div>
       <p>Let <span class="math">V = <span class="frac"><span class="num">cos 2&phi;</span><span class="den">&rho;</span></span></span> in free space. <strong>(a)</strong> Find the volume charge density <span class="math">&rho;<sub>v</sub></span> at point <span class="math">A(0.5, 60&deg;, 1)</span>. <strong>(b)</strong> Find the magnitude of the surface charge density <span class="math">|&rho;<sub>s</sub>|</span> on a conductor surface passing through <span class="math">B(2, 30&deg;, 1)</span>.</p>
@@ -191,17 +193,14 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Cylindrical Laplacian):</span>
-          <div class="step-line">Apply the cylindrical Laplacian (with <span class="math">&part;/&part;z = 0</span>): <span class="math">&nabla;<sup>2</sup>V = (1/&rho;)&part;/&part;&rho;(&rho;&part;V/&part;&rho;) + (1/&rho;<sup>2</sup>)&part;<sup>2</sup>V/&part;&phi;<sup>2</sup> = (cos 2&phi;)/&rho;<sup>3</sup> &minus;</div>
-          <div class="step-line">(4 cos 2&phi;)/&rho;<sup>3</sup> = &minus;(3 cos 2&phi;)/&rho;<sup>3</sup></span>.</div>
+          <div class="step-line">Apply the cylindrical Laplacian (with <span class="math">&part;/&part;z = 0</span>): <span class="math">&nabla;<sup>2</sup>V = (1/&rho;)&part;/&part;&rho;(&rho;&part;V/&part;&rho;) + (1/&rho;<sup>2</sup>)&part;<sup>2</sup>V/&part;&phi;<sup>2</sup> = (cos 2&phi;)/&rho;<sup>3</sup> &minus; (4 cos 2&phi;)/&rho;<sup>3</sup> = &minus;(3 cos 2&phi;)/&rho;<sup>3</sup></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Evaluate at Point A):</span>
           <div class="step-line">Plug in <span class="math">A(&rho;=0.5, &phi;=60&deg;, z=1)</span>.</div>
-          <div class="step-line">Since <span class="math">cos 120&deg;</div>
-          <div class="step-line">= &minus;0.5</span> and <span class="math">0.5<sup>3</sup> = 0.125</span>, we get <svg class="math-svg" role="img" aria-label="&amp;nabla;2V(A) = (−3(−0.5))/(0.125) = 12 V/m2" width="264" height="38" viewBox="0 0 264 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;nabla;2V(A) =</text><text x="150.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−3(−0.5)</text><line x1="113.6" y1="20" x2="186.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="150.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.125</text><text x="192.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 12 V/m2</text></svg>, so <svg class="math-svg" role="img" aria-label="ρv = (−ε0&lt;)/(sub&gt;(12)) = −106.25 pC/m3" width="234" height="38" viewBox="0 0 234 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ρv =</text><text x="76.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ε0&lt;</text><line x1="39.6" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="76.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;(12)</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −106.25 pC/m3</text></svg>.</div>
+          <div class="step-line">Since <span class="math">cos 120&deg; = &minus;0.5</span> and <span class="math">0.5<sup>3</sup> = 0.125</span>, we get <svg class="math-svg" role="img" aria-label="∇2V(A) = (−3(−0.5))/(0.125) = 12 V/m2" width="264" height="38" viewBox="0 0 264 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">∇2V(A) =</text><text x="150.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−3(−0.5)</text><line x1="113.6" y1="20" x2="186.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="150.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.125</text><text x="192.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 12 V/m2</text></svg>, so <span class="math">ρv = −ε0(12) = −106.25 pC/m3</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — Electric Field E = &minus;&nabla;V):</span>
-          <div class="step-line">In cylindrical coordinates, <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;&rho;)<span class="hat">a</span><sub>&rho;</sub> &minus;</div>
-          <div class="step-line">(1/&rho;)(&part;V/&part;&phi;)<span class="hat">a</span><sub>&phi;</sub> = (cos 2&phi;/&rho;<sup>2</sup>)<span class="hat">a</span><sub>&rho;</sub> + (2 sin 2&phi;/&rho;<sup>2</sup>)<span class="hat">a</span><sub>&phi;</sub></span>.</div>
+          <div class="step-line">In cylindrical coordinates, <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;&rho;)<span class="hat">a</span><sub>&rho;</sub> &minus; (1/&rho;)(&part;V/&part;&phi;)<span class="hat">a</span><sub>&phi;</sub> = (cos 2&phi;/&rho;<sup>2</sup>)<span class="hat">a</span><sub>&rho;</sub> + (2 sin 2&phi;/&rho;<sup>2</sup>)<span class="hat">a</span><sub>&phi;</sub></span>.</div>
           <div class="step-line step-eq">Remember the <svg class="math-svg" role="img" aria-label="(1)/(ρ)" width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg"><text x="12.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="2.0" y1="20" x2="23.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="12.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρ</text></svg> metric factor on the <span class="math">&phi;</span> derivative!</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (b — Surface Charge on Conductor at B):</span>
@@ -214,9 +213,8 @@
     <!-- DRILL 3: Final 61 Q1(C) / Q17 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p2">Drill 3</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge loc">Also in: Final 61 Q1(C) (Lesson 9)</span>
-        <span class="badge p2">Drill 3 &middot; Priority 2</span>
         <span class="badge">Final 61, Question 1(C) (Q17)</span>
       </div>
       <p>Calculate numerical values for <span class="math">V</span> and <span class="math">&rho;<sub>v</sub></span> at point <span class="math">P(1, 2, 3)</span> in free space if <span class="math">V = <span class="frac"><span class="num">4yz</span><span class="den">x<sup>2</sup> + 1</span></span></span>.</p>
@@ -244,13 +242,11 @@
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Compute &part;&sup2;V/&part;x&sup2; via Quotient Rule):</span>
           <div class="step-line">First derivative: <span class="math">&part;V/&part;x = &minus;8xyz/(x<sup>2</sup> + 1)<sup>2</sup></span>.</div>
-          <div class="step-line">Second derivative: <span class="math">&nabla;<sup>2</sup>V = 8yz(3x<sup>2</sup> &minus;</div>
-          <div class="step-line">1)/(x<sup>2</sup> + 1)<sup>3</sup></span>.</div>
+          <div class="step-line">Second derivative: <span class="math">&nabla;<sup>2</sup>V = 8yz(3x<sup>2</sup> &minus; 1)/(x<sup>2</sup> + 1)<sup>3</sup></span>.</div>
           <div class="step-line">At <span class="math">P(1, 2, 3)</span>: <span class="math">8(2)(3)(2)/8 = <strong>12 V/m<sup>2</sup></strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (Apply Poisson's Equation):</span>
-          <div class="step-line">Multiply by <svg class="math-svg" role="img" aria-label="(−ε0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ε0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> to find the volume charge density: <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>&nabla;<sup>2</sup>V = &minus;(8.854 &times;</div>
-          <div class="step-line">10<sup>&minus;12</sup>)(12) = <strong>&minus;106.25 pC/m<sup>3</sup></strong></span>.</div>
+          <div class="step-line">Multiply by <span class="math">−ε0</span> to find the volume charge density: <span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>&nabla;<sup>2</sup>V = &minus;(8.854 &times; 10<sup>&minus;12</sup>)(12) = <strong>&minus;106.25 pC/m<sup>3</sup></strong></span>.</div>
         </div>
       </div>
     </article>
@@ -258,10 +254,9 @@
     <!-- DRILL 4: Midterm 61 Q3 / Q18 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p2">Drill 4</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge loc">Also in: Mid 61 Q3 (Lesson 10)</span>
-        <span class="badge p2">Drill 4 &middot; Priority 2</span>
-        <span class="badge">Midterm 61, Question 3 (Q18)</span>
+        <span class="badge">Also in: Mid 61 Q3 (Lesson 10) &middot; Midterm 61, Question 3 (Q18)</span>
       </div>
       <p>The electric potential in a region of free space is <span class="math">V(r, &theta;, &phi;) = <span class="frac"><span class="num">50</span><span class="den">r<sup>2</sup></span></span> cos&theta;</span> V. Find: <strong>(a)</strong> <span class="math"><span class="vec">E</span></span>; <strong>(b)</strong> <span class="math">&rho;<sub>v</sub></span>; <strong>(c)</strong> energy density <span class="math">w<sub>E</sub></span> at <span class="math">P(r = 2 m, &theta; = 60&deg;, &phi; = 0&deg;)</span>.</p>
 
@@ -284,8 +279,7 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Spherical Gradient E = &minus;&nabla;V):</span>
-          <div class="step-line">Because <span class="math">V = 50 cos&theta;/r<sup>2</sup></span> is independent of <span class="math">&phi;</span>, <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;r)<span class="hat">a</span><sub>r</sub> &minus;</div>
-          <div class="step-line">(1/r)(&part;V/&part;&theta;)<span class="hat">a</span><sub>&theta;</sub> = <strong>(100 cos&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> + (50 sin&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> V/m</strong></span>.</div>
+          <div class="step-line">Because <span class="math">V = 50 cos&theta;/r<sup>2</sup></span> is independent of <span class="math">&phi;</span>, <span class="math"><span class="vec">E</span> = &minus;(&part;V/&part;r)<span class="hat">a</span><sub>r</sub> &minus; (1/r)(&part;V/&part;&theta;)<span class="hat">a</span><sub>&theta;</sub> = <strong>(100 cos&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>r</sub> + (50 sin&theta;/r<sup>3</sup>)<span class="hat">a</span><sub>&theta;</sub> V/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Volume Charge Density via Divergence):</span>
           <div class="step-line">Using the spherical divergence formula, the <span class="math">r</span>-term gives <span class="math">&minus;100 cos&theta;/r<sup>4</sup></span> and the <span class="math">&theta;</span>-term gives <span class="math">+100 cos&theta;/r<sup>4</sup></span>.</div>
@@ -293,7 +287,7 @@
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Evaluate Field &amp; Energy Density at P):</span>
           <div class="step-line">At <span class="math">P(2 m, 60&deg;, 0&deg;)</span>, <span class="math">r<sup>3</sup> = 8</span>: <svg class="math-svg" role="img" aria-label="Er = (100(0.5))/(8) = 6.25 V/m" width="197" height="38" viewBox="0 0 197 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Er =</text><text x="76.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">100(0.5)</text><line x1="39.6" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="76.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 6.25 V/m</text></svg> and <svg class="math-svg" role="img" aria-label="Eθ = (50(0.8660))/(8) = 5.413 V/m" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Eθ =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">50(0.8660)</text><line x1="39.6" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="133.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.413 V/m</text></svg>.</div>
-          <div class="step-line">Thus <span class="math">|<span class="vec">E</span>|<sup>2</sup> = 6.25<sup>2</sup> + 5.413<sup>2</sup> = 68.36 V<sup>2</sup>/m<sup>2</sup></span>, giving <svg class="math-svg" role="img" aria-label="wE = (½ε0&lt;)/(sub&gt;|&lt;span class) = &quot;vec&quot;&gt;E" width="249" height="38" viewBox="0 0 249 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">wE =</text><text x="105.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">½ε0&lt;</text><line x1="39.6" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="105.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;|&lt;span class</text><text x="178.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= &quot;vec&quot;&gt;E</text></svg>|<sup>2</sup> = <strong>302.6 pJ/m<sup>3</sup></strong></span>.</div>
+          <div class="step-line">Thus <span class="math">|<span class="vec">E</span>|<sup>2</sup> = 6.25<sup>2</sup> + 5.413<sup>2</sup> = 68.36 V<sup>2</sup>/m<sup>2</sup></span>, giving <span class="math">wE = ½ε0|E</span>|<sup>2</sup> = <strong>302.6 pJ/m<sup>3</sup></strong></span>.</div>
         </div>
       </div>
     </article>
@@ -301,7 +295,7 @@
     <!-- DRILL 5: Finals 59 & 58 Q2(a) / Q19 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge">Drill 5 &middot; Priority 3</span>
+        <span class="badge">Drill 5</span>
         <span class="badge">Finals 59 &amp; 58, Q2(a) (Q19)</span>
       </div>
       <p>In free space, given <span class="math">V = 3x<sup>2</sup>y + y<sup>2</sup> + yz</span> V: <strong>(i)</strong> Find <span class="math"><span class="vec">E</span></span> at <span class="math">P(1, 2, 3)</span>. <strong>(ii)</strong> Find <span class="math">&rho;<sub>v</sub></span>. <strong>(iii)</strong> Find the total charge <span class="math">Q</span> inside <span class="math">0 &lt; x &lt; 1, 0 &lt; y &lt; 2, 0 &lt; z &lt; 3</span>.</p>
@@ -325,21 +319,15 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (i — Electric Field at P):</span>
-          <div class="step-line">Differentiate <span class="math">V = 3x<sup>2</sup>y + y<sup>2</sup> + yz</span> and negate: <span class="math"><span class="vec">E</span> = &minus;6xy<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">(3x<sup>2</sup> + 2y + z)<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">y<span class="hat">a</span><sub>z</sub></span>.</div>
-          <div class="step-line">Substitute <span class="math">P(1, 2, 3)</span> to get <strong><span class="math">&minus;12<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">10<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
+          <div class="step-line">Differentiate <span class="math">V = 3x<sup>2</sup>y + y<sup>2</sup> + yz</span> and negate: <span class="math"><span class="vec">E</span> = &minus;6xy<span class="hat">a</span><sub>x</sub> &minus; (3x<sup>2</sup> + 2y + z)<span class="hat">a</span><sub>y</sub> &minus; y<span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line">Substitute <span class="math">P(1, 2, 3)</span> to get <strong><span class="math">&minus;12<span class="hat">a</span><sub>x</sub> &minus; 10<span class="hat">a</span><sub>y</sub> &minus; 2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (ii — Volume Charge Density):</span>
           <div class="step-line">Compute the Cartesian Laplacian: <span class="math">&part;<sup>2</sup>V/&part;x<sup>2</sup> = 6y</span>, <span class="math">&part;<sup>2</sup>V/&part;y<sup>2</sup> = 2</span>, and <span class="math">&part;<sup>2</sup>V/&part;z<sup>2</sup> = 0</span>, so <span class="math">&nabla;<sup>2</sup>V = 6y + 2</span>.</div>
           <div class="step-line">Poisson's equation gives <strong><span class="math">&rho;<sub>v</sub> = &minus;&epsilon;<sub>0</sub>(6y + 2) C/m<sup>3</sup></span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (iii — Total Enclosed Charge):</span>
-          <div class="step-line step-eq">Integrate <svg class="math-svg" role="img" aria-label="(ρv&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρv&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> over the box <span class="math">0 &lt;</div>
-          <div class="step-line">x &lt; 1, 0 &lt; y &lt;</div>
-          <div class="step-line">2, 0 &lt; z &lt; 3</span>: <span class="math">Q = &int;<sub>0</sub><sup>1</sup>dx &int;<sub>0</sub><sup>3</sup>dz &int;<sub>0</sub><sup>2</sup> (&minus;&epsilon;<sub>0</sub>(6y + 2)) dy = &minus;3&epsilon;<sub>0</sub>[3y<sup>2</sup> + 2y]<sub>0</sub><sup>2</sup> = &minus;3&epsilon;<sub>0</sub>(16) = &minus;48&epsilon;<sub>0</sub> = <strong>&minus;425.0 pC</strong></span>.</div>
+          <div class="step-line">Integrate <span class="math">ρv</span> over the box <span class="math">0 &lt; x &lt; 1, 0 &lt; y &lt; 2, 0 &lt; z &lt; 3</span>: <span class="math">Q = &int;<sub>0</sub><sup>1</sup>dx &int;<sub>0</sub><sup>3</sup>dz &int;<sub>0</sub><sup>2</sup> (&minus;&epsilon;<sub>0</sub>(6y + 2)) dy = &minus;3&epsilon;<sub>0</sub>[3y<sup>2</sup> + 2y]<sub>0</sub><sup>2</sup> = &minus;3&epsilon;<sub>0</sub>(16) = &minus;48&epsilon;<sub>0</sub> = <strong>&minus;425.0 pC</strong></span>.</div>
         </div>
       </div>
     </article>

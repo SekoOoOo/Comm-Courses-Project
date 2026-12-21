@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lesson 4: Biot-Savart Law &amp; Applications — EM Ch. 7.1–7.2</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -21,8 +22,20 @@
   </header>
 
   <!-- ==================== CORE FORMULAS ==================== -->
+
   <section id="formulas">
     <h2>1. Core Biot-Savart Formulas (Memorize Cold)</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Start with symmetry &amp; canned Biot–Savart forms (save 10 minutes!):</strong> Infinite wire → <code>H = I/(2πρ)</code>; finite straight wire → <code>H = (I/4πρ)(sinα₂ − sinα₁)</code>; on-axis circular loop → <code>H = Ia²/[2(a²+z²)³ᐟ²]</code>. Always verify whether <code>α₁, α₂</code> are on opposite sides of the perpendicular (signs add) or same side (signs subtract).</li>
+        <li><strong>Use the right-hand rule BEFORE doing algebra:</strong> Point your right thumb along current <code>I</code>; your curled fingers point in the direction of <code>H</code> and <code>B</code>. Write each contribution as an explicit vector (e.g. <code>âx, ây, âz</code> or <code>âφ</code>) so you never accidentally add perpendicular magnitudes directly.</li>
+        <li><strong>Eliminate zero-contribution segments immediately:</strong> Any straight wire segment whose line extends straight through field point <code>P</code> has <code>dL ∥ R</code>, so <code>dL × R = 0</code>. Crossing off those legs right away makes bent-wire and radial-arc problems dramatically faster and cleaner.</li>
+        <li><strong>Keep everything in <code>H</code> (A/m) until the very last line:</strong> Superpose all <code>H</code> vectors first, then convert to flux density <code>B = μ₀H</code> (with <code>μ₀ = 4π × 10⁻⁷ H/m</code>) only if Tesla are asked. For a rotating charged disk, remember each ring of width <code>dρ</code> acts like a current loop with <code>dI = ρₛωρ dρ</code>.</li>
+      </ol>
+    </div>
+
     <div class="card">
       <table>
         <thead>
@@ -48,8 +61,8 @@
     <!-- DRILL 1: Sheet 7 P1 / Q1 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Drill 1 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 1 (Q1)</span>
       </div>
       <p>Find <span class="math"><span class="vec">H</span></span> in rectangular components (&mu;A/m) at <span class="math">P(2, 3, 4)</span> for an infinite filament carrying <span class="math">8 mA</span> in <span class="math"><span class="hat">a</span><sub>z</sub></span>: <strong>(a)</strong> on the z-axis; <strong>(b)</strong> at <span class="math">x = &minus;1, y = 2</span>; <strong>(c)</strong> both filaments present.</p>
@@ -81,22 +94,16 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Filament on z-axis):</span>
-          <div class="step-line">Use the infinite-line Biot&ndash;Savart form <span class="math"><span class="vec">H</span> = (I / 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub> = (I / 2&pi;&rho;<sup>2</sup>)(<span class="hat">a</span><sub>z</sub> &times;</div>
-          <div class="step-line"><span class="vec">&rho;</span>)</span>.</div>
-          <div class="step-line">From <span class="math">(0, 0)</span> to <span class="math">(2, 3)</span>: <span class="math"><span class="vec">&rho;</span> = 2<span class="hat">a</span><sub>x</sub> + 3<span class="hat">a</span><sub>y</sub></span>, <span class="math">&rho;<sup>2</sup> = 13</span>, and <span class="math"><span class="hat">a</span><sub>z</sub> &times;</div>
-          <div class="step-line"><span class="vec">&rho;</span> = &minus;3<span class="hat">a</span><sub>x</sub> + 2<span class="hat">a</span><sub>y</sub></span>.</div>
+          <div class="step-line">Use the infinite-line Biot&ndash;Savart form <span class="math"><span class="vec">H</span> = (I / 2&pi;&rho;)<span class="hat">a</span><sub>&phi;</sub> = (I / 2&pi;&rho;<sup>2</sup>)(<span class="hat">a</span><sub>z</sub> &times; <span class="vec">&rho;</span>)</span>.</div>
+          <div class="step-line">From <span class="math">(0, 0)</span> to <span class="math">(2, 3)</span>: <span class="math"><span class="vec">&rho;</span> = 2<span class="hat">a</span><sub>x</sub> + 3<span class="hat">a</span><sub>y</sub></span>, <span class="math">&rho;<sup>2</sup> = 13</span>, and <span class="math"><span class="hat">a</span><sub>z</sub> &times; <span class="vec">&rho;</span> = &minus;3<span class="hat">a</span><sub>x</sub> + 2<span class="hat">a</span><sub>y</sub></span>.</div>
           <div class="step-line">Thus <span class="math"><span class="vec">H</span><sub>a</sub> = (8&times;10<sup>&minus;3</sup>)/(2&pi;&middot;13)(&minus;3<span class="hat">a</span><sub>x</sub> + 2<span class="hat">a</span><sub>y</sub>) = <strong>&minus;293.8<span class="hat">a</span><sub>x</sub> + 195.9<span class="hat">a</span><sub>y</sub> &mu;A/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Filament at x = &minus;1, y = 2):</span>
-          <div class="step-line">Compute the perpendicular displacement vector from the wire to <span class="math">P(2, 3, 4)</span>: <span class="math"><span class="vec">&rho;</span> = (2 &minus;</div>
-          <div class="step-line">(&minus;1))<span class="hat">a</span><sub>x</sub> + (3 &minus;</div>
-          <div class="step-line">2)<span class="hat">a</span><sub>y</sub> = 3<span class="hat">a</span><sub>x</sub> + <span class="hat">a</span><sub>y</sub></span>, so <span class="math">&rho;<sup>2</sup> = 10</span> and <span class="math"><span class="hat">a</span><sub>z</sub> &times;</div>
-          <div class="step-line"><span class="vec">&rho;</span> = &minus;<span class="hat">a</span><sub>x</sub> + 3<span class="hat">a</span><sub>y</sub></span>.</div>
+          <div class="step-line">Compute the perpendicular displacement vector from the wire to <span class="math">P(2, 3, 4)</span>: <span class="math"><span class="vec">&rho;</span> = (2 &minus; (&minus;1))<span class="hat">a</span><sub>x</sub> + (3 &minus; 2)<span class="hat">a</span><sub>y</sub> = 3<span class="hat">a</span><sub>x</sub> + <span class="hat">a</span><sub>y</sub></span>, so <span class="math">&rho;<sup>2</sup> = 10</span> and <span class="math"><span class="hat">a</span><sub>z</sub> &times; <span class="vec">&rho;</span> = &minus;<span class="hat">a</span><sub>x</sub> + 3<span class="hat">a</span><sub>y</sub></span>.</div>
           <div class="step-line">Hence <span class="math"><span class="vec">H</span><sub>b</sub> = (8&times;10<sup>&minus;3</sup>)/(2&pi;&middot;10)(&minus;<span class="hat">a</span><sub>x</sub> + 3<span class="hat">a</span><sub>y</sub>) = <strong>&minus;127.3<span class="hat">a</span><sub>x</sub> + 382.0<span class="hat">a</span><sub>y</sub> &mu;A/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Superposition &amp; Direction Check):</span>
-          <div class="step-line">Because magnetostatics is linear, add components directly: <span class="math"><span class="vec">H</span> = <span class="vec">H</span><sub>a</sub> + <span class="vec">H</span><sub>b</sub> = (&minus;293.8 &minus;</div>
-          <div class="step-line">127.3)<span class="hat">a</span><sub>x</sub> + (195.9 + 382.0)<span class="hat">a</span><sub>y</sub> = <strong>&minus;421.1<span class="hat">a</span><sub>x</sub> + 577.9<span class="hat">a</span><sub>y</sub> &mu;A/m</strong></span>.</div>
+          <div class="step-line">Because magnetostatics is linear, add components directly: <span class="math"><span class="vec">H</span> = <span class="vec">H</span><sub>a</sub> + <span class="vec">H</span><sub>b</sub> = (&minus;293.8 &minus; 127.3)<span class="hat">a</span><sub>x</sub> + (195.9 + 382.0)<span class="hat">a</span><sub>y</sub> = <strong>&minus;421.1<span class="hat">a</span><sub>x</sub> + 577.9<span class="hat">a</span><sub>y</sub> &mu;A/m</strong></span>.</div>
           <div class="step-line">Notice <span class="math">H<sub>z</sub> = 0</span> because both currents flow strictly along <span class="math">z</span>.</div>
         </div>
       </div>
@@ -105,10 +112,37 @@
     <!-- DRILL 2: Sheet 7 P2 / Q2 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Drill 2 &middot; Priority 1</span>
+        <span class="badge p1">Drill 2</span>
         <span class="badge">Sheet 7, Problem 2 (Q2)</span>
       </div>
       <p>Two semi-infinite filaments on the z-axis lie in <span class="math">&minus;&infin; &lt; z &lt; &minus;a</span> and <span class="math">a &lt; z &lt; &infin;</span>, each carrying <span class="math">I</span> in <span class="math"><span class="hat">a</span><sub>z</sub></span>. <strong>(a)</strong> Calculate <span class="math"><span class="vec">H</span>(&rho;, &phi;, 0)</span>. <strong>(b)</strong> What value of <span class="math">a</span> makes <span class="math">|<span class="vec">H</span>|</span> at <span class="math">&rho; = 1, z = 0</span> equal to one-half of an infinite filament?</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Two semi-infinite filaments along z-axis with a gap (−a < z < +a)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="dim" x1="160" y1="10" x2="160" y2="150"/>
+    <line class="dim" x1="30" y1="80" x2="290" y2="80"/>
+    <line x1="160" y1="12" x2="160" y2="52" stroke="#3b82f6" stroke-width="3.5"/>
+    <line x1="160" y1="108" x2="160" y2="148" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="155,22 160,12 165,22" fill="#ef4444"/>
+    <polygon points="155,120 160,110 165,120" fill="#ef4444"/>
+    <circle cx="240" cy="80" r="4" fill="#10b981"/>
+    <text class="lbl" x="148" y="55" text-anchor="end">z = +a</text>
+    <text class="lbl" x="148" y="112" text-anchor="end">z = −a</text>
+    <text class="lbl" x="172" y="34">I</text>
+    <text class="lbl" x="172" y="132">I</text>
+    <text class="lbl" x="248" y="76">P(ρ, z=0)</text>
+    <text class="sub" x="200" y="94" text-anchor="middle">ρ</text>
+    
+        </svg>
+        <figcaption>Two semi-infinite filaments along z-axis with a gap (−a < z < +a)</figcaption>
+      </figure>
 
       <div class="num-check" data-num-check data-answer="0.5774" data-tol="2">
         <label>(b) Required gap half-length <span class="math">a</span> (m):</label>
@@ -117,25 +151,16 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Superposition Trick):</span>
-          <div class="step-line">Treat the two semi-infinite filaments (<span class="math">&minus;&infin;</div>
-          <div class="step-line">&lt; z &lt; &minus;a</span> and <span class="math">a &lt;</div>
-          <div class="step-line">z &lt; &infin;</span>) as a full infinite filament minus the missing center segment (<span class="math">&minus;a &lt;</div>
-          <div class="step-line">z &lt; a</span>). At <span class="math">z = 0</span>, the missing segment subtends <svg class="math-svg" role="img" aria-label="&amp;alpha;2 = (−&amp;alpha;1&lt;)/(sub&gt;) = arctan(a/ρ)" width="279" height="38" viewBox="0 0 279 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;alpha;2 =</text><text x="128.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−&amp;alpha;1&lt;</text><line x1="84.0" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="128.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="178.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= arctan(a/ρ)</text></svg>, so <span class="math">sin&alpha;<sub>2</sub> = a/&radic;(&rho;<sup>2</sup> + a<sup>2</sup>)</span>.</div>
+          <div class="step-line">Treat the two semi-infinite filaments (<span class="math">&minus;&infin; &lt; z &lt; &minus;a</span> and <span class="math">a &lt; z &lt; &infin;</span>) as a full infinite filament minus the missing center segment (<span class="math">&minus;a &lt; z &lt; a</span>).</div>
+          <div class="step-line">At <span class="math">z = 0</span>, the missing segment subtends <span class="math">α2 = −α1 = arctan(a/ρ)</span>, so <span class="math">sin&alpha;<sub>2</sub> = a/&radic;(&rho;<sup>2</sup> + a<sup>2</sup>)</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Subtract Missing Segment):</span>
-          <div class="step-line">Subtracting the missing segment field from the infinite-wire field <svg class="math-svg" role="img" aria-label="(I)/((2πρ))" width="55" height="38" viewBox="0 0 55 38" xmlns="http://www.w3.org/2000/svg"><text x="27.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">I</text><line x1="2.0" y1="20" x2="53.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="27.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">(2πρ)</text></svg> gives <span class="math"><span class="vec">H</span> = (I/2&pi;&rho;)(1 &minus;</div>
-          <div class="step-line">a/&radic;(&rho;<sup>2</sup> + a<sup>2</sup>))<span class="hat">a</span><sub>&phi;</sub></span>.</div>
-          <div class="step-line">Check limits: as <span class="math">a &rarr;</div>
-          <div class="step-line">0</span> we recover the infinite wire, and as <span class="math">a &rarr;</div>
-          <div class="step-line">&infin;</span> the field drops to <span class="math">0</span>.</div>
+          <div class="step-line">Subtracting the missing segment field from the infinite-wire field <svg class="math-svg" role="img" aria-label="(I)/((2πρ))" width="55" height="38" viewBox="0 0 55 38" xmlns="http://www.w3.org/2000/svg"><text x="27.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">I</text><line x1="2.0" y1="20" x2="53.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="27.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">(2πρ)</text></svg> gives <span class="math"><span class="vec">H</span> = (I/2&pi;&rho;)(1 &minus; a/&radic;(&rho;<sup>2</sup> + a<sup>2</sup>))<span class="hat">a</span><sub>&phi;</sub></span>.</div>
+          <div class="step-line">Check limits: as <span class="math">a &rarr; 0</span> we recover the infinite wire, and as <span class="math">a &rarr; &infin;</span> the field drops to <span class="math">0</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — Solve for Half-Gap a):</span>
-          <div class="step-line">At <span class="math">&rho;</div>
-          <div class="step-line">= 1 m</span>, requiring half the infinite-wire field sets <span class="math">1 &minus;</div>
-          <div class="step-line step-eq">a/&radic;(1 + a<sup>2</sup>) = 1/2</span>, so <svg class="math-svg" role="img" aria-label="a/&amp;radic;(1 + a2) = (1)/(2)" width="174" height="38" viewBox="0 0 174 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">a/&amp;radic;(1 + a2) =</text><text x="161.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="150.6" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="161.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2</text></svg>.</div>
-          <div class="step-line">Square both sides: <span class="math">4a<sup>2</sup> = 1 + a<sup>2</sup> &rArr;</div>
-          <div class="step-line">3a<sup>2</sup> = 1 &rArr;</div>
-          <div class="step-line">a = 1/&radic;3 = <strong>0.5774 m</strong></span>.</div>
+          <div class="step-line">At <span class="math">&rho; = 1 m</span>, requiring half the infinite-wire field sets <span class="math">1 &minus; a/&radic;(1 + a<sup>2</sup>) = 1/2</span>, so <svg class="math-svg" role="img" aria-label="a/√(1 + a2) = (1)/(2)" width="174" height="38" viewBox="0 0 174 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">a/√(1 + a2) =</text><text x="161.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1</text><line x1="150.6" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="161.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">2</text></svg>.</div>
+          <div class="step-line">Square both sides: <span class="math">4a<sup>2</sup> = 1 + a<sup>2</sup> &rArr; 3a<sup>2</sup> = 1 &rArr; a = 1/&radic;3 = <strong>0.5774 m</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -143,11 +168,37 @@
     <!-- DRILL 3: Sheet 7 P3 / Q3 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Drill 3 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 3 (Q3)</span>
       </div>
       <p>Two circular current loops (radius <span class="math">a</span>, current <span class="math">I = 1 A</span> in <span class="math"><span class="hat">a</span><sub>&phi;</sub></span>) are centered on the z-axis at <span class="math">z = &plusmn;h</span>. <strong>(a)</strong> Find <span class="math"><span class="vec">H</span>(z)</span> for <span class="math">&minus;h &lt; z &lt; h</span>. Evaluate <span class="math">a|<span class="vec">H</span>|</span> at <span class="math">z = 0</span> for <strong>(b)</strong> <span class="math">h = a/4</span>; <strong>(c)</strong> <span class="math">h = a/2</span>; <strong>(d)</strong> <span class="math">h = a</span>, and identify the most uniform choice.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 340 155" width="340" height="155" role="img" aria-label="Two coaxial circular loops of radius a at z = ±h (Helmholtz pair when 2h = a)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="dim" x1="25" y1="78" x2="315" y2="78"/>
+    <text class="sub" x="318" y="82">z</text>
+    <ellipse cx="110" cy="78" rx="18" ry="52" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+    <ellipse cx="230" cy="78" rx="18" ry="52" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+    <line class="dim" x1="110" y1="26" x2="110" y2="78"/>
+    <text class="lbl" x="115" y="55">a</text>
+    <text class="sub" x="110" y="144" text-anchor="middle">z = −h</text>
+    <text class="sub" x="230" y="144" text-anchor="middle">z = +h</text>
+    <circle cx="170" cy="78" r="3.5" fill="#10b981"/>
+    <text class="lbl" x="170" y="68" text-anchor="middle">z=0</text>
+    <text class="sub" x="92" y="22" text-anchor="middle">I (âφ)</text>
+    <text class="sub" x="248" y="22" text-anchor="middle">I (âφ)</text>
+    
+        </svg>
+        <figcaption>Two coaxial circular loops of radius a at z = ±h (Helmholtz pair when 2h = a)</figcaption>
+      </figure>
 
       <div class="num-check" data-num-check data-answer="0.913" data-tol="2">
         <label>(b) <span class="math">a|<span class="vec">H</span>(0)|</span> for <span class="math">h = a/4</span>:</label>
@@ -164,8 +215,7 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Superpose Two Coaxial Loops):</span>
-          <div class="step-line">A single circular loop of radius <span class="math">a</span> carrying <span class="math">I</span> at <span class="math">z'</span> produces on-axis field <span class="math">H<sub>z</sub> = Ia<sup>2</sup> / [2(a<sup>2</sup> + (z &minus;</div>
-          <div class="step-line">z')<sup>2</sup>)<sup>3/2</sup>]</span>.</div>
+          <div class="step-line">A single circular loop of radius <span class="math">a</span> carrying <span class="math">I</span> at <span class="math">z'</span> produces on-axis field <span class="math">H<sub>z</sub> = Ia<sup>2</sup> / [2(a<sup>2</sup> + (z &minus; z')<sup>2</sup>)<sup>3/2</sup>]</span>.</div>
           <div class="step-line">Adding the loops at <span class="math">z' = +h</span> and <span class="math">z' = &minus;h</span> gives <span class="math"><span class="vec">H</span> = (Ia<sup>2</sup>/2)[(a<sup>2</sup> + (z&minus;h)<sup>2</sup>)<sup>&minus;3/2</sup> + (a<sup>2</sup> + (z+h)<sup>2</sup>)<sup>&minus;3/2</sup>]<span class="hat">a</span><sub>z</sub></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b, c, d — Evaluate a|H(0)|):</span>
@@ -182,7 +232,7 @@
     <!-- DRILL 4: Sheet 7 P4 / Q4 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Drill 4 &middot; Priority 1</span>
+        <span class="badge p1">Drill 4</span>
         <span class="badge">Sheet 7, Problem 4 (Q4)</span>
       </div>
       <p>Two parallel infinite filaments run along x: one through <span class="math">(0, &minus;1, 0)</span> carrying <span class="math">1 A</span> in <span class="math">&minus;<span class="hat">a</span><sub>x</sub></span>, and one through <span class="math">(0, 1, 0)</span> carrying <span class="math">1 A</span> in <span class="math">+<span class="hat">a</span><sub>x</sub></span>. Calculate <span class="math">|<span class="vec">H</span>|</span> along <span class="math">x = 0, z = 2</span> for <span class="math">y = 0, &plusmn;1, &plusmn;2, &plusmn;4</span>.</p>
@@ -207,23 +257,16 @@
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Set Up Vector Field for Both Wires):</span>
           <div class="step-line">Wire 1 at <span class="math">(0, &minus;1, 0)</span> carries <span class="math">&minus;<span class="hat">a</span><sub>x</sub></span> and Wire 2 at <span class="math">(0, 1, 0)</span> carries <span class="math">+<span class="hat">a</span><sub>x</sub></span>.</div>
-          <div class="step-line">At observation point <span class="math">(0, y, 2)</span>, use <span class="math"><span class="vec">H</span> = (I/2&pi;&rho;<sup>2</sup>)(<span class="hat">a</span><sub>I</sub> &times;</div>
-          <div class="step-line"><span class="vec">&rho;</span>)</span> with <span class="math">I = 1 A</span>, giving <span class="math">H<sub>y</sub> = (1/2&pi;)[2/((y+1)<sup>2</sup>+4) &minus;</div>
-          <div class="step-line">2/((y&minus;1)<sup>2</sup>+4)]</span> and <span class="math">H<sub>z</sub> = (1/2&pi;)[(y&minus;1)/((y&minus;1)<sup>2</sup>+4) &minus;</div>
-          <div class="step-line">(y+1)/((y+1)<sup>2</sup>+4)]</span>.</div>
+          <div class="step-line">At observation point <span class="math">(0, y, 2)</span>, use <span class="math"><span class="vec">H</span> = (I/2&pi;&rho;<sup>2</sup>)(<span class="hat">a</span><sub>I</sub> &times; <span class="vec">&rho;</span>)</span> with <span class="math">I = 1 A</span>, giving <span class="math">H<sub>y</sub> = (1/2&pi;)[2/((y+1)<sup>2</sup>+4) &minus; 2/((y&minus;1)<sup>2</sup>+4)]</span> and <span class="math">H<sub>z</sub> = (1/2&pi;)[(y&minus;1)/((y&minus;1)<sup>2</sup>+4) &minus; (y+1)/((y+1)<sup>2</sup>+4)]</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (Evaluate y = 0 and y = &plusmn;1):</span>
           <div class="step-line">At <span class="math">y = 0</span>, <span class="math">H<sub>y</sub> = 0</span> and <span class="math">H<sub>z</sub> = (1/2&pi;)(&minus;2/5) = <strong>&minus;0.0637 A/m</strong></span> (<span class="math">|H| = <strong>0.0637 A/m</strong></span>).</div>
-          <div class="step-line">At <span class="math">y = 1</span>, <span class="math">H<sub>y</sub> = (1/2&pi;)(2/8 &minus;</div>
-          <div class="step-line">2/4) = &minus;0.0398</span> and <span class="math">H<sub>z</sub> = (1/2&pi;)(0 &minus;</div>
-          <div class="step-line">2/8) = &minus;0.0398</span>, so <span class="math">|H| = 0.0398&radic;2 = <strong>0.0563 A/m</strong></span>.</div>
+          <div class="step-line">At <span class="math">y = 1</span>, <span class="math">H<sub>y</sub> = (1/2&pi;)(2/8 &minus; 2/4) = &minus;0.0398</span> and <span class="math">H<sub>z</sub> = (1/2&pi;)(0 &minus; 2/8) = &minus;0.0398</span>, so <span class="math">|H| = 0.0398&radic;2 = <strong>0.0563 A/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Evaluate y = &plusmn;2 and y = &plusmn;4):</span>
           <div class="step-line">By symmetry, <span class="math">|H(&minus;y)| = |H(y)|</span>.</div>
-          <div class="step-line">At <span class="math">y = 2</span>: <span class="math">H<sub>y</sub> = &minus;0.0390, H<sub>z</sub> = &minus;0.0061 &rArr;</div>
-          <div class="step-line">|H| = <strong>0.0395 A/m</strong></span>.</div>
-          <div class="step-line">At <span class="math">y = 4</span>: <span class="math">H<sub>y</sub> = &minus;0.0132, H<sub>z</sub> = 0.0097 &rArr;</div>
-          <div class="step-line">|H| = <strong>0.0164 A/m</strong></span>.</div>
+          <div class="step-line">At <span class="math">y = 2</span>: <span class="math">H<sub>y</sub> = &minus;0.0390, H<sub>z</sub> = &minus;0.0061 &rArr; |H| = <strong>0.0395 A/m</strong></span>.</div>
+          <div class="step-line">At <span class="math">y = 4</span>: <span class="math">H<sub>y</sub> = &minus;0.0132, H<sub>z</sub> = 0.0097 &rArr; |H| = <strong>0.0164 A/m</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -231,29 +274,49 @@
     <!-- DRILL 5: Sheet 7 P5 / Q5 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Drill 5 &middot; Priority 1</span>
         <span class="badge">Sheet 7, Problem 5 (Q5) &middot; Written Derivation</span>
       </div>
       <p>A disk of radius <span class="math">a</span> lies in the xy-plane with the z-axis through its center. Uniform surface charge density <span class="math">&rho;<sub>s</sub></span> rotates about the z-axis at angular velocity <span class="math">&omega;</span> rad/s. Derive <span class="math"><span class="vec">H</span></span> at any point on the z-axis.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 300 165" width="300" height="165" role="img" aria-label="Rotating charged disk (surface charge ρₛ, radius a, angular speed ω)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="dim" x1="150" y1="12" x2="150" y2="155"/>
+    <text class="lbl" x="156" y="22">z</text>
+    <ellipse cx="150" cy="108" rx="95" ry="26" fill="#f59e0b" fill-opacity="0.22" stroke="#3b82f6" stroke-width="2"/>
+    <ellipse cx="150" cy="108" rx="54" ry="15" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,2"/>
+    <line x1="150" y1="108" x2="204" y2="108" stroke="currentColor" stroke-width="1.3"/>
+    <text class="lbl" x="176" y="103">ρ</text>
+    <text class="sub" x="248" y="112">a</text>
+    <path d="M 132 34 A 22 8 0 1 1 168 34" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+    <polygon points="168,30 174,36 164,37" fill="#ef4444"/>
+    <text class="lbl" x="178" y="34">ω</text>
+    <circle cx="150" cy="52" r="3.5" fill="#10b981"/>
+    <text class="lbl" x="158" y="56">P(0,0,z)</text>
+    <text class="sub" x="85" y="148">K = ρₛωρ âφ</text>
+    
+        </svg>
+        <figcaption>Rotating charged disk (surface charge ρₛ, radius a, angular speed ω)</figcaption>
+      </figure>
+
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Decompose Disk into Current Rings):</span>
           <div class="step-line">Break the rotating disk into concentric rings of radius <span class="math">&rho;</span> and radial width <span class="math">d&rho;</span>.</div>
-          <div class="step-line">Each point on the ring moves at tangential speed <span class="math">v = &omega;&rho;</span>, so the surface current density is <svg class="math-svg" role="img" aria-label="K = (ρs&lt;)/(sub&gt;v) = ρs&amp;omega;ρ" width="182" height="38" viewBox="0 0 182 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">K =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">ρs&lt;</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;v</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= ρs&amp;omega;ρ</text></svg> and the ring current is <span class="math">dI = K d&rho;</div>
-          <div class="step-line">= &rho;<sub>s</sub>&omega;&rho;</div>
-          <div class="step-line">d&rho;</span>.</div>
+          <div class="step-line">Each point on the ring moves at tangential speed <span class="math">v = &omega;&rho;</span>, so the surface current density is <span class="math">K = ρsv = ρsωρ</span> and the ring current is <span class="math">dI = K d&rho; = &rho;<sub>s</sub>&omega;&rho; d&rho;</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (Integrate Loop Formula Along Radius):</span>
-          <div class="step-line">Substitute <span class="math">dI</span> into the on-axis circular-loop field <span class="math">dH<sub>z</sub> = &rho;<sup>2</sup> dI / [2(&rho;<sup>2</sup> + z<sup>2</sup>)<sup>3/2</sup>]</span> and integrate from <span class="math">&rho;</div>
-          <div class="step-line">= 0</span> to <span class="math">a</span>: <span class="math"><span class="vec">H</span> = (&rho;<sub>s</sub>&omega;/2) &int;<sub>0</sub><sup>a</sup> [&rho;<sup>3</sup> / (&rho;<sup>2</sup> + z<sup>2</sup>)<sup>3/2</sup>] d&rho;</div>
-          <div class="step-line"><span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line">Substitute <span class="math">dI</span> into the on-axis circular-loop field <span class="math">dH<sub>z</sub> = &rho;<sup>2</sup> dI / [2(&rho;<sup>2</sup> + z<sup>2</sup>)<sup>3/2</sup>]</span> and integrate from <span class="math">&rho; = 0</span> to <span class="math">a</span>: <span class="math"><span class="vec">H</span> = (&rho;<sub>s</sub>&omega;/2) &int;<sub>0</sub><sup>a</sup> [&rho;<sup>3</sup> / (&rho;<sup>2</sup> + z<sup>2</sup>)<sup>3/2</sup>] d&rho; <span class="hat">a</span><sub>z</sub></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (u-Substitution &amp; Final Result):</span>
-          <div class="step-line">Let <span class="math">u = &rho;<sup>2</sup> + z<sup>2</sup></span>, so <span class="math">&rho;</div>
-          <div class="step-line">d&rho; = &frac12;du</span> and <span class="math">&rho;<sup>2</sup> = u &minus;</div>
-          <div class="step-line">z<sup>2</sup></span>.</div>
-          <div class="step-line">Evaluating <span class="math">[&radic;u + z<sup>2</sup>/&radic;u]</span> from <svg class="math-svg" role="img" aria-label="u = (z2&lt;)/(sup&gt;)" width="78" height="38" viewBox="0 0 78 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">u =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z2&lt;</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text></svg> to <span class="math">a<sup>2</sup> + z<sup>2</sup></span> yields <strong><span class="math"><span class="vec">H</span> = (&rho;<sub>s</sub>&omega;/2)[(a<sup>2</sup> + 2z<sup>2</sup>)/&radic;(a<sup>2</sup> + z<sup>2</sup>) &minus;</div>
-          <div class="step-line">2|z|]<span class="hat">a</span><sub>z</sub> A/m</span></strong>.</div>
+          <div class="step-line">Let <span class="math">u = &rho;<sup>2</sup> + z<sup>2</sup></span>, so <span class="math">&rho; d&rho; = &frac12;du</span> and <span class="math">&rho;<sup>2</sup> = u &minus; z<sup>2</sup></span>.</div>
+          <div class="step-line">Evaluating <span class="math">[&radic;u + z<sup>2</sup>/&radic;u]</span> from <span class="math">u = z2</span> to <span class="math">a<sup>2</sup> + z<sup>2</sup></span> yields <strong><span class="math"><span class="vec">H</span> = (&rho;<sub>s</sub>&omega;/2)[(a<sup>2</sup> + 2z<sup>2</sup>)/&radic;(a<sup>2</sup> + z<sup>2</sup>) &minus; 2|z|]<span class="hat">a</span><sub>z</sub> A/m</span></strong>.</div>
         </div>
       </div>
     </article>
@@ -261,12 +324,39 @@
     <!-- DRILL 6: Final 61 Q4(a)(b) / Q6 -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p2">Drill 6</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge loc">Also in: Final 61 Q4 (Lesson 9)</span>
-        <span class="badge p2">Drill 6 &middot; Priority 2</span>
         <span class="badge">Final 61, Question 4 (Q6)</span>
       </div>
       <p><strong>(a)</strong> Derive <span class="math"><span class="vec">B</span></span> at <span class="math">P(x, y, 0)</span> due to a current filament along the z-axis from <span class="math">z<sub>1</sub></span> to <span class="math">z<sub>2</sub></span>. <strong>(b)</strong> Calculate <span class="math">B</span> at <span class="math">P</span> a distance <span class="math">x = 2 cm</span> from the corner of an infinitely long wire bent at 90&deg; carrying <span class="math">I = 2 A</span>.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 165" width="320" height="165" role="img" aria-label="Finite z-axis filament (z₁ to z₂) and angle definitions α₁, α₂ to point P" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="dim" x1="90" y1="10" x2="90" y2="155"/>
+    <line x1="90" y1="28" x2="90" y2="132" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="85,40 90,28 95,40" fill="#ef4444"/>
+    <line class="dim" x1="90" y1="88" x2="245" y2="88"/>
+    <line x1="90" y1="28" x2="245" y2="88" stroke="#10b981" stroke-width="1.4"/>
+    <line x1="90" y1="132" x2="245" y2="88" stroke="#10b981" stroke-width="1.4"/>
+    <circle cx="245" cy="88" r="4" fill="#10b981"/>
+    <text class="lbl" x="80" y="32" text-anchor="end">z₂</text>
+    <text class="lbl" x="80" y="136" text-anchor="end">z₁</text>
+    <text class="lbl" x="253" y="92">P(ρ)</text>
+    <text class="sub" x="175" y="82">ρ</text>
+    <text class="sub" x="188" y="66">α₂</text>
+    <text class="sub" x="190" y="110">α₁</text>
+    <text class="lbl" x="102" y="45">I</text>
+    
+        </svg>
+        <figcaption>Finite z-axis filament (z₁ to z₂) and angle definitions α₁, α₂ to point P</figcaption>
+      </figure>
 
       <div class="num-check" data-num-check data-answer="10.0" data-tol="2">
         <label>(b) <span class="math">B</span> at <span class="math">P</span> (&mu;T, into page):</label>
@@ -275,25 +365,17 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Set Up Biot&ndash;Savart Integral):</span>
-          <div class="step-line">For a filament along the z-axis from <svg class="math-svg" role="img" aria-label="(z1&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z1&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> to <svg class="math-svg" role="img" aria-label="(z2&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z2&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, <span class="math">I d<span class="vec">L</span> = I dz'<span class="hat">a</span><sub>z</sub></span> and <span class="math"><span class="vec">R</span> = &rho;<span class="hat">a</span><sub>&rho;</sub> &minus;</div>
-          <div class="step-line">z'<span class="hat">a</span><sub>z</sub></span>.</div>
-          <div class="step-line">Their cross product is <span class="math">d<span class="vec">L</span> &times;</div>
-          <div class="step-line"><span class="vec">R</span> = &rho;</div>
-          <div class="step-line">dz'<span class="hat">a</span><sub>&phi;</sub></span>, and <span class="math">|R| = &radic;(&rho;<sup>2</sup> + z'<sup>2</sup>)</span>.</div>
+          <div class="step-line">For a filament along the z-axis from <span class="math">z1</span> to <span class="math">z2</span>, <span class="math">I d<span class="vec">L</span> = I dz'<span class="hat">a</span><sub>z</sub></span> and <span class="math"><span class="vec">R</span> = &rho;<span class="hat">a</span><sub>&rho;</sub> &minus; z'<span class="hat">a</span><sub>z</sub></span>.</div>
+          <div class="step-line">Their cross product is <span class="math">d<span class="vec">L</span> &times; <span class="vec">R</span> = &rho; dz'<span class="hat">a</span><sub>&phi;</sub></span>, and <span class="math">|R| = &radic;(&rho;<sup>2</sup> + z'<sup>2</sup>)</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Integrate via Angle Substitution):</span>
-          <div class="step-line">Substitute <span class="math">z' = &rho;</div>
-          <div class="step-line">tan&alpha;</span> (<span class="math">dz' = &rho;</div>
-          <div class="step-line">sec<sup>2</sup>&alpha;</div>
-          <div class="step-line">d&alpha;</span>). The denominator becomes <span class="math">&rho;<sup>3</sup> sec<sup>3</sup>&alpha;</span>, reducing the integrand to <span class="math">cos&alpha;</div>
-          <div class="step-line">d&alpha;</span>. Integrating from <svg class="math-svg" role="img" aria-label="(&amp;alpha;1&lt;)/(sub&gt;)" width="85" height="38" viewBox="0 0 85 38" xmlns="http://www.w3.org/2000/svg"><text x="42.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">&amp;alpha;1&lt;</text><line x1="2.0" y1="20" x2="82.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="42.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> to <svg class="math-svg" role="img" aria-label="(&amp;alpha;2&lt;)/(sub&gt;)" width="85" height="38" viewBox="0 0 85 38" xmlns="http://www.w3.org/2000/svg"><text x="42.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">&amp;alpha;2&lt;</text><line x1="2.0" y1="20" x2="82.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="42.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> yields <strong><span class="math"><span class="vec">B</span> = (&mu;<sub>0</sub>I / 4&pi;&rho;)(sin&alpha;<sub>2</sub> &minus;</div>
-          <div class="step-line">sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
+          <div class="step-line">Substitute <span class="math">z' = &rho; tan&alpha;</span> (<span class="math">dz' = &rho; sec<sup>2</sup>&alpha; d&alpha;</span>).</div>
+          <div class="step-line">The denominator becomes <span class="math">&rho;<sup>3</sup> sec<sup>3</sup>&alpha;</span>, reducing the integrand to <span class="math">cos&alpha; d&alpha;</span>.</div>
+          <div class="step-line">Integrating from <span class="math">α1</span> to <span class="math">α2</span> yields <strong><span class="math"><span class="vec">B</span> = (&mu;<sub>0</sub>I / 4&pi;&rho;)(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — 90&deg;-Bent Wire at x = 2 cm):</span>
-          <div class="step-line">Point <span class="math">P</span> lies on the line of the horizontal leg, so <span class="math">d<span class="vec">L</span> &times;</div>
-          <div class="step-line"><span class="vec">R</span> = 0</span> and that leg contributes <strong>0</strong>.</div>
-          <div class="step-line">The vertical leg is semi-infinite (<span class="math">&alpha;<sub>1</sub> = &minus;&pi;/2, &alpha;<sub>2</sub> = 0</span>): <span class="math">B = (&mu;<sub>0</sub>I / 4&pi;x)(0 &minus;</div>
-          <div class="step-line">(&minus;1)) = (4&pi;&times;10<sup>&minus;7</sup>)(2)/(4&pi;&middot;0.02) = <strong>10.0 &mu;T</strong></span> (into the page by right-hand rule).</div>
+          <div class="step-line">Point <span class="math">P</span> lies on the line of the horizontal leg, so <span class="math">d<span class="vec">L</span> &times; <span class="vec">R</span> = 0</span> and that leg contributes <strong>0</strong>.</div>
+          <div class="step-line">The vertical leg is semi-infinite (<span class="math">&alpha;<sub>1</sub> = &minus;&pi;/2, &alpha;<sub>2</sub> = 0</span>): <span class="math">B = (&mu;<sub>0</sub>I / 4&pi;x)(0 &minus; (&minus;1)) = (4&pi;&times;10<sup>&minus;7</sup>)(2)/(4&pi;&middot;0.02) = <strong>10.0 &mu;T</strong></span> (into the page by right-hand rule).</div>
         </div>
       </div>
     </article>
@@ -301,10 +383,38 @@
     <!-- DRILL 7: Final 59 Q4(a) / Q7 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge">Drill 7 &middot; Priority 3</span>
+        <span class="badge">Drill 7</span>
         <span class="badge">Final 59, Question 4(a) (Q7)</span>
       </div>
       <p>Two long parallel conductors carry <span class="math">I<sub>1</sub> = I<sub>2</sub> = 3.00 A</span> into the page, separated by <span class="math">13.0 cm</span>. Point <span class="math">P</span> is <span class="math">5.0 cm</span> from <span class="math">I<sub>1</sub></span> and <span class="math">12.0 cm</span> from <span class="math">I<sub>2</sub></span>. Find <span class="math">B<sub>1</sub>, B<sub>2</sub></span>, resultant <span class="math">B</span>, and angle <span class="math">&theta;</span> from <span class="math"><span class="vec">B</span><sub>1</sub></span>.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 155" width="320" height="155" role="img" aria-label="Two parallel conductors carrying I₁ = I₂ = 3 A into the page (5-12-13 cm right triangle)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line x1="80" y1="115" x2="240" y2="115" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <line x1="80" y1="115" x2="145" y2="38" stroke="#10b981" stroke-width="1.8"/>
+    <line x1="240" y1="115" x2="145" y2="38" stroke="#10b981" stroke-width="1.8"/>
+    <circle cx="80" cy="115" r="10" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="240" cy="115" r="10" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="2"/>
+    <text class="lbl" x="80" y="119" text-anchor="middle">⊗</text>
+    <text class="lbl" x="240" y="119" text-anchor="middle">⊗</text>
+    <circle cx="145" cy="38" r="4" fill="#ef4444"/>
+    <text class="lbl" x="145" y="25" text-anchor="middle">P</text>
+    <text class="sub" x="80" y="140" text-anchor="middle">I₁ = 3 A</text>
+    <text class="sub" x="240" y="140" text-anchor="middle">I₂ = 3 A</text>
+    <text class="sub" x="160" y="130" text-anchor="middle">13 cm</text>
+    <text class="sub" x="98" y="68">5 cm</text>
+    <text class="sub" x="200" y="68">12 cm</text>
+    
+        </svg>
+        <figcaption>Two parallel conductors carrying I₁ = I₂ = 3 A into the page (5-12-13 cm right triangle)</figcaption>
+      </figure>
 
       <div class="num-check" data-num-check data-answer="12.0" data-tol="2">
         <label><span class="math">B<sub>1</sub></span> (&mu;T):</label>
@@ -332,8 +442,7 @@
         </div>
         <div class="step-item"><span class="step-label">Step 3 (Resultant Magnitude &amp; Angle &theta;):</span>
           <div class="step-line">By the Pythagorean theorem, <span class="math">B = &radic;(B<sub>1</sub><sup>2</sup> + B<sub>2</sub><sup>2</sup>) = &radic;(12<sup>2</sup> + 5<sup>2</sup>) = <strong>13.0 &mu;T</strong></span>.</div>
-          <div class="step-line">The angle measured from <span class="math"><span class="vec">B</span><sub>1</sub></span> is <span class="math">&theta;</div>
-          <div class="step-line">= arctan(B<sub>2</sub> / B<sub>1</sub>) = arctan(5 / 12) = <strong>22.6&deg;</strong></span>.</div>
+          <div class="step-line">The angle measured from <span class="math"><span class="vec">B</span><sub>1</sub></span> is <span class="math">&theta; = arctan(B<sub>2</sub> / B<sub>1</sub>) = arctan(5 / 12) = <strong>22.6&deg;</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -341,7 +450,7 @@
     <!-- DRILL 8: Finals 59 & 58 / Q8 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge">Drill 8 &middot; Priority 3</span>
+        <span class="badge">Drill 8</span>
         <span class="badge">Finals 59 &amp; 58 (Q8)</span>
       </div>
       <p><strong>(A)</strong> Quarter-circle arc (<span class="math">I = 5.00 A, R = 3.00 cm</span>) with radial straight legs: find <span class="math">B</span> at center <span class="math">P</span>. <strong>(B)</strong> Square loop (<span class="math">l = 0.400 m, I = 10 A</span> clockwise): find <span class="math">B</span> at its center.</p>
@@ -357,22 +466,15 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (A — Quarter-Circle Arc):</span>
-          <div class="step-line">The two radial straight legs pass directly through center <span class="math">P</span>, so <span class="math">d<span class="vec">L</span> &times;</div>
-          <div class="step-line"><span class="vec">R</span> = 0</span> and they contribute zero field.</div>
-          <div class="step-line">Only the <span class="math">&Delta;&phi;</div>
-          <div class="step-line">= &pi;/2</span> arc contributes: <span class="math">B = &mu;<sub>0</sub>I&Delta;&phi;</div>
-          <div class="step-line">/ (4&pi;R) = &mu;<sub>0</sub>I / (8R)</span>.</div>
+          <div class="step-line">The two radial straight legs pass directly through center <span class="math">P</span>, so <span class="math">d<span class="vec">L</span> &times; <span class="vec">R</span> = 0</span> and they contribute zero field.</div>
+          <div class="step-line">Only the <span class="math">&Delta;&phi; = &pi;/2</span> arc contributes: <span class="math">B = &mu;<sub>0</sub>I&Delta;&phi; / (4&pi;R) = &mu;<sub>0</sub>I / (8R)</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (A — Substitute Numbers):</span>
-          <div class="step-line">With <span class="math">I = 5.00 A</span> and <span class="math">R = 0.03 m</span>: <span class="math">B = (4&pi;&times;10<sup>&minus;7</sup>)(5.00) / (8 &times;</div>
-          <div class="step-line">0.03) = 2.618 &times;</div>
-          <div class="step-line">10<sup>&minus;5</sup> T = <strong>26.18 &mu;T</strong></span> (direction set by right-hand rule).</div>
+          <div class="step-line">With <span class="math">I = 5.00 A</span> and <span class="math">R = 0.03 m</span>: <span class="math">B = (4&pi;&times;10<sup>&minus;7</sup>)(5.00) / (8 &times; 0.03) = 2.618 &times; 10<sup>&minus;5</sup> T = <strong>26.18 &mu;T</strong></span> (direction set by right-hand rule).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (B — Square Loop Center):</span>
-          <div class="step-line">All 4 sides of length <span class="math">l = 0.400 m</span> sit at perpendicular distance <span class="math">&rho;</div>
-          <div class="step-line">= l/2 = 0.200 m</span> with angles <svg class="math-svg" role="img" aria-label="&amp;alpha;2 = (−&amp;alpha;1&lt;)/(sub&gt;) = 45°" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">&amp;alpha;2 =</text><text x="128.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−&amp;alpha;1&lt;</text><line x1="84.0" y1="20" x2="172.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="128.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="178.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 45°</text></svg> and reinforce identically.</div>
-          <div class="step-line">Multiply the finite-wire formula by 4: <span class="math">B = 4 &middot;</div>
-          <div class="step-line">(&mu;<sub>0</sub>I / 4&pi;(l/2))(2 sin 45&deg;) = (2&radic;2 &mu;<sub>0</sub>I) / (&pi;l) = <strong>28.28 &mu;T</strong></span> (into page).</div>
+          <div class="step-line">All 4 sides of length <span class="math">l = 0.400 m</span> sit at perpendicular distance <span class="math">&rho; = l/2 = 0.200 m</span> with angles <span class="math">α2 = −α1 = 45°</span> and reinforce identically.</div>
+          <div class="step-line">Multiply the finite-wire formula by 4: <span class="math">B = 4 &middot; (&mu;<sub>0</sub>I / 4&pi;(l/2))(2 sin 45&deg;) = (2&radic;2 &mu;<sub>0</sub>I) / (&pi;l) = <strong>28.28 &mu;T</strong></span> (into page).</div>
         </div>
       </div>
     </article>
@@ -380,7 +482,7 @@
     <!-- DRILL 9: Archive Sheet 1 P1 & P6 / Q9 -->
     <article class="card">
       <div class="meta-row">
-        <span class="badge">Drill 9 &middot; Priority 3</span>
+        <span class="badge">Drill 9</span>
         <span class="badge">Archive Sheet 1, P1 &amp; P6 (Q9)</span>
       </div>
       <p><strong>(A)</strong> Find <span class="math">H</span> at center <span class="math">P</span> for: <strong>(i)</strong> concentric semicircles (<span class="math">R<sub>1</sub> = 1 m, R<sub>2</sub> = 2 m, I = 5 A</span>); <strong>(ii)</strong> 30&deg; concentric arcs (<span class="math">R<sub>1</sub> = 2 m, R<sub>2</sub> = 4 m, I = 10 A</span>); <strong>(iii)</strong> infinite wire tangent to circular loop (<span class="math">R = 1 m, I = 100 A</span> aiding). <strong>(B)</strong> Finite solenoid (<span class="math">d = 15 cm, a = 2.5 cm, 25 turns/cm, I = 25 mA</span>): find <span class="math">H</span> and <span class="math">B</span> at center.</p>
@@ -408,13 +510,9 @@
 
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (A(i) &amp; A(ii) — Concentric Opposing Arcs):</span>
-          <div class="step-line">An arc of angle <span class="math">&Delta;&phi;</span> produces <span class="math">H = I&Delta;&phi;</div>
-          <div class="step-line">/ (4&pi;R)</span>; opposing arcs subtract: <span class="math">H = (I&Delta;&phi;/4&pi;)(1/R<sub>1</sub> &minus;</div>
-          <div class="step-line">1/R<sub>2</sub>)</span>.</div>
-          <div class="step-line">For (i) semicircles (<span class="math">&Delta;&phi;=&pi;, I=5 A, R<sub>1</sub>=1, R<sub>2</sub>=2</span>): <span class="math">H = (5/4)(1 &minus;</div>
-          <div class="step-line">0.5) = <strong>0.625 A/m</strong></span>.</div>
-          <div class="step-line">For (ii) 30&deg; arcs (<span class="math">&Delta;&phi;=&pi;/6, I=10 A, R<sub>1</sub>=2, R<sub>2</sub>=4</span>): <span class="math">H = (10/24)(0.5 &minus;</div>
-          <div class="step-line">0.25) = <strong>0.1042 A/m</strong></span>.</div>
+          <div class="step-line">An arc of angle <span class="math">&Delta;&phi;</span> produces <span class="math">H = I&Delta;&phi; / (4&pi;R)</span>; opposing arcs subtract: <span class="math">H = (I&Delta;&phi;/4&pi;)(1/R<sub>1</sub> &minus; 1/R<sub>2</sub>)</span>.</div>
+          <div class="step-line">For (i) semicircles (<span class="math">&Delta;&phi;=&pi;, I=5 A, R<sub>1</sub>=1, R<sub>2</sub>=2</span>): <span class="math">H = (5/4)(1 &minus; 0.5) = <strong>0.625 A/m</strong></span>.</div>
+          <div class="step-line">For (ii) 30&deg; arcs (<span class="math">&Delta;&phi;=&pi;/6, I=10 A, R<sub>1</sub>=2, R<sub>2</sub>=4</span>): <span class="math">H = (10/24)(0.5 &minus; 0.25) = <strong>0.1042 A/m</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (A(iii) — Infinite Wire Tangent to Loop):</span>
           <div class="step-line">Both fields aid at the loop center (<span class="math">R = 1 m, I = 100 A</span>).</div>
@@ -423,7 +521,7 @@
         <div class="step-item"><span class="step-label">Step 3 (B — Finite Solenoid at Center):</span>
           <div class="step-line">Convert turn density to SI: <svg class="math-svg" role="img" aria-label="n = (25 turns)/(cm) = 2500 turns/m" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">n =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">25 turns</text><line x1="32.2" y1="20" x2="105.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">cm</text><text x="111.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 2500 turns/m</text></svg>, with <span class="math">d = 0.15 m, a = 0.025 m, I = 0.025 A</span>.</div>
           <div class="step-line">Half-length is <span class="math">d/2 = 0.075 m</span>, so <span class="math">cos&theta;<sub>1</sub> = (d/2)/&radic;(a<sup>2</sup> + (d/2)<sup>2</sup>) = 0.075/0.07906 = 0.9487</span>.</div>
-          <div class="step-line">Thus <span class="math">H = nI cos&theta;<sub>1</sub> = (2500)(0.025)(0.9487) = <strong>59.29 A/m</strong></span> and <svg class="math-svg" role="img" aria-label="B = (μ0&lt;)/(sub&gt;H) = 74.51 μT" width="168" height="38" viewBox="0 0 168 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">B =</text><text x="57.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">μ0&lt;</text><line x1="32.2" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="57.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;H</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 74.51 μT</text></svg>.</div>
+          <div class="step-line">Thus <span class="math">H = nI cos&theta;<sub>1</sub> = (2500)(0.025)(0.9487) = <strong>59.29 A/m</strong></span> and <span class="math">B = μ0H = 74.51 μT</span>.</div>
         </div>
       </div>
     </article>

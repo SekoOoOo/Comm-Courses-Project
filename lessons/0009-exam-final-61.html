@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Complete Exam Lesson: Final 61 (100 Marks) — EM Exam Sprint</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -32,6 +33,31 @@
 
       <h3>(A) Superposition of Line &amp; Sheet Charges</h3>
       <p>A rectangular region in free space has: line charge <span class="math">&rho;<sub>L1</sub> = 10 nC/m</span> along <span class="math">x = 0, y = 2 m</span>; line charge <span class="math">&rho;<sub>L2</sub> = &minus;15 nC/m</span> along <span class="math">x = 3 m, y = 0</span>; sheet charge <span class="math">&rho;<sub>s</sub> = 5 nC/m<sup>2</sup></span> on <span class="math">z = 0</span>. <strong>(a)</strong> Find <span class="math"><span class="vec">E</span></span> at <span class="math">P(1, 1, 2) m</span>. <strong>(b)</strong> Determine the force on <span class="math">Q = 2 nC</span> at <span class="math">P</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 340 155" width="340" height="155" role="img" aria-label="Two line charges (ρL₁, ρL₂) and sheet charge (ρₛ at z = 0) acting at P(1, 1, 2)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <rect x="45" y="112" width="250" height="22" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6"/>
+    <text class="sub" x="170" y="127" text-anchor="middle">Sheet ρₛ = 5 nC/m² (z = 0)</text>
+    <circle cx="95" cy="48" r="7" fill="#ef4444"/>
+    <circle cx="245" cy="84" r="7" fill="#3b82f6"/>
+    <circle cx="168" cy="54" r="5" fill="#10b981"/>
+    <line class="dim" x1="95" y1="48" x2="168" y2="54"/>
+    <line class="dim" x1="245" y1="84" x2="168" y2="54"/>
+    <line class="dim" x1="168" y1="112" x2="168" y2="54"/>
+    <text class="lbl" x="95" y="34" text-anchor="middle">ρL₁ (+10)</text>
+    <text class="lbl" x="245" y="70" text-anchor="middle">ρL₂ (−15)</text>
+    <text class="lbl" x="168" y="40" text-anchor="middle">P(1,1,2)</text>
+    
+        </svg>
+        <figcaption>Two line charges (ρL₁, ρL₂) and sheet charge (ρₛ at z = 0) acting at P(1, 1, 2)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="197.73" data-tol="2">
         <label><span class="math">E<sub>x</sub>(P)</span> (V/m):</label>
         <input type="text" placeholder="Enter value">
@@ -50,16 +76,11 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Superposition of Lines &amp; Sheet):</span>
-          <div class="step-line">Compute each source's field at <span class="math">P(1, 1, 2)</span>: <span class="math"><span class="vec">E</span><sub>1</sub> = 89.88<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">89.88<span class="hat">a</span><sub>y</sub> V/m</span> (from line 1), <span class="math"><span class="vec">E</span><sub>2</sub> = 107.85<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">53.93<span class="hat">a</span><sub>y</sub> V/m</span> (from line 2), and <span class="math"><span class="vec">E</span><sub>3</sub> = 282.36<span class="hat">a</span><sub>z</sub> V/m</span> (from the sheet above <span class="math">z = 0</span>).</div>
-          <div class="step-line">Adding gives <strong><span class="math"><span class="vec">E</span> = 197.73<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">143.80<span class="hat">a</span><sub>y</sub> + 282.36<span class="hat">a</span><sub>z</sub> V/m</span></strong> (<span class="math">|E| = 373.5 V/m</span>).</div>
+          <div class="step-line">Compute each source's field at <span class="math">P(1, 1, 2)</span>: <span class="math"><span class="vec">E</span><sub>1</sub> = 89.88<span class="hat">a</span><sub>x</sub> &minus; 89.88<span class="hat">a</span><sub>y</sub> V/m</span> (from line 1), <span class="math"><span class="vec">E</span><sub>2</sub> = 107.85<span class="hat">a</span><sub>x</sub> &minus; 53.93<span class="hat">a</span><sub>y</sub> V/m</span> (from line 2), and <span class="math"><span class="vec">E</span><sub>3</sub> = 282.36<span class="hat">a</span><sub>z</sub> V/m</span> (from the sheet above <span class="math">z = 0</span>).</div>
+          <div class="step-line">Adding gives <strong><span class="math"><span class="vec">E</span> = 197.73<span class="hat">a</span><sub>x</sub> &minus; 143.80<span class="hat">a</span><sub>y</sub> + 282.36<span class="hat">a</span><sub>z</sub> V/m</span></strong> (<span class="math">|E| = 373.5 V/m</span>).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Force on Q = 2 nC at P):</span>
-          <div class="step-line">Multiply the resultant electric field vector by <span class="math">Q = 2 &times;</div>
-          <div class="step-line">10<sup>&minus;9</sup> C</span>: <span class="math"><span class="vec">F</span> = Q<span class="vec">E</span> = 2&times;10<sup>&minus;9</sup>(197.73, &minus;143.80, 282.36) = <strong>395.46<span class="hat">a</span><sub>x</sub> &minus;</div>
-          <div class="step-line">287.61<span class="hat">a</span><sub>y</sub> + 564.72<span class="hat">a</span><sub>z</sub> nN</strong></span>.</div>
+          <div class="step-line">Multiply the resultant electric field vector by <span class="math">Q = 2 &times; 10<sup>&minus;9</sup> C</span>: <span class="math"><span class="vec">F</span> = Q<span class="vec">E</span> = 2&times;10<sup>&minus;9</sup>(197.73, &minus;143.80, 282.36) = <strong>395.46<span class="hat">a</span><sub>x</sub> &minus; 287.61<span class="hat">a</span><sub>y</sub> + 564.72<span class="hat">a</span><sub>z</sub> nN</strong></span>.</div>
         </div>
       </div>
 
@@ -81,16 +102,14 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Parallel Capacitance C_eq):</span>
-          <div class="step-line">Because the dielectric boundary is perpendicular to the plates, both halves act in <strong>parallel</strong> with equal area <span class="math">A<sub>1</sub> = A<sub>2</sub> = 0.05 &times;</div>
-          <div class="step-line">0.10 = 0.005 m<sup>2</sup></span>.</div>
+          <div class="step-line">Because the dielectric boundary is perpendicular to the plates, both halves act in <strong>parallel</strong> with equal area <span class="math">A<sub>1</sub> = A<sub>2</sub> = 0.05 &times; 0.10 = 0.005 m<sup>2</sup></span>.</div>
           <div class="step-line">Computing <span class="math">C<sub>1</sub> = 44.27 pF</span> and <span class="math">C<sub>2</sub> = 73.78 pF</span> gives <span class="math">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = <strong>118.05 pF</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Stored Electrostatic Energy):</span>
-          <div class="step-line">Substitute <svg class="math-svg" role="img" aria-label="(Ceq&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Ceq&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> and <span class="math">V = 150 V</span> into <span class="math">W<sub>E</sub> = &frac12;C<sub>eq</sub>V<sup>2</sup></span>: <span class="math">W<sub>E</sub> = 0.5(118.05 &times;</div>
-          <div class="step-line">10<sup>&minus;12</sup>)(150<sup>2</sup>) = <strong>1.328 &mu;J</strong></span>.</div>
+          <div class="step-line">Substitute <span class="math">Ceq</span> and <span class="math">V = 150 V</span> into <span class="math">W<sub>E</sub> = &frac12;C<sub>eq</sub>V<sup>2</sup></span>: <span class="math">W<sub>E</sub> = 0.5(118.05 &times; 10<sup>&minus;12</sup>)(150<sup>2</sup>) = <strong>1.328 &mu;J</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (c — Uniform Field in Both Halves):</span>
-          <div class="step-line">Both regions share the full applied voltage <span class="math">150 V</span> across gap <span class="math">d = 3 mm</span>, so by <svg class="math-svg" role="img" aria-label="Et1 = (Et2&lt;)/(sub&gt;)" width="93" height="38" viewBox="0 0 93 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Et1 =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Et2&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> we have <span class="math">E<sub>1</sub> = E<sub>2</sub> = 150 / 0.003 = <strong>50,000 V/m</strong></span>.</div>
+          <div class="step-line">Both regions share the full applied voltage <span class="math">150 V</span> across gap <span class="math">d = 3 mm</span>, so by <span class="math">Et1 = Et2</span> we have <span class="math">E<sub>1</sub> = E<sub>2</sub> = 150 / 0.003 = <strong>50,000 V/m</strong></span>.</div>
         </div>
       </div>
 
@@ -109,8 +128,7 @@
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Part C — Potential &amp; Volume Charge Density):</span>
           <div class="step-line">Evaluating at <span class="math">P(1, 2, 3)</span> gives <span class="math">V(1, 2, 3) = 4(2)(3)/(1<sup>2</sup> + 1) = 24/2 = <strong>12 V</strong></span>.</div>
-          <div class="step-line">Since <span class="math">V</span> is linear in <span class="math">y, z</span>, <span class="math">&nabla;<sup>2</sup>V = &part;<sup>2</sup>V/&part;x<sup>2</sup> = 8yz(3x<sup>2</sup> &minus;</div>
-          <div class="step-line step-eq">1)/(x<sup>2</sup> + 1)<sup>3</sup> = 12 V/m<sup>2</sup></span>, so <svg class="math-svg" role="img" aria-label="ρv = (−ε0&lt;)/(sub&gt;(12)) = −106.25 pC/m3" width="234" height="38" viewBox="0 0 234 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">ρv =</text><text x="76.2" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−ε0&lt;</text><line x1="39.6" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="76.2" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;(12)</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −106.25 pC/m3</text></svg>.</div>
+          <div class="step-line">Since <span class="math">V</span> is linear in <span class="math">y, z</span>, <span class="math">&nabla;<sup>2</sup>V = &part;<sup>2</sup>V/&part;x<sup>2</sup> = 8yz(3x<sup>2</sup> &minus; 1)/(x<sup>2</sup> + 1)<sup>3</sup> = 12 V/m<sup>2</sup></span>, so <span class="math">ρv = −ε0(12) = −106.25 pC/m3</span>.</div>
         </div>
       </div>
     </article>
@@ -124,6 +142,31 @@
 
       <h3>(A) Infinitely Long Coaxial Cable</h3>
       <p>Inner conductor radius <span class="math">a = 1 mm</span> carrying <span class="math">&rho;<sub>L</sub> = 50 nC/m</span>; dielectric <span class="math">a &lt; &rho; &lt; b</span> (<span class="math">b = 5 mm, &epsilon;<sub>r</sub> = 2.5</span>); outer conductor <span class="math">b &lt; &rho; &lt; c</span> (<span class="math">c = 6 mm</span>, grounded). <strong>(a)</strong> Find <span class="math"><span class="vec">E</span></span> and <span class="math"><span class="vec">D</span></span> in all 4 regions (<span class="math">&rho;&lt;a, a&lt;&rho;&lt;b, b&lt;&rho;&lt;c, &rho;&gt;c</span>). <strong>(b)</strong> Find <span class="math">V<sub>ab</sub></span>. <strong>(c)</strong> Find <span class="math">C/L</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 300 175" width="300" height="175" role="img" aria-label="Coaxial cable: a = 1 mm, b = 5 mm (εᵣ = 2.5), c = 6 mm (grounded)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <circle cx="135" cy="88" r="68" fill="#10b981" fill-opacity="0.16" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="135" cy="88" r="44" fill="#f59e0b" fill-opacity="0.24" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <circle cx="135" cy="88" r="18" fill="#3b82f6" fill-opacity="0.7" stroke="#3b82f6" stroke-width="1.5"/>
+    <line x1="135" y1="88" x2="153" y2="88" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="135" y1="88" x2="167" y2="57" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="135" y1="88" x2="195" y2="118" stroke="currentColor" stroke-width="1.4"/>
+    <text class="lbl" x="142" y="83">a</text>
+    <text class="lbl" x="170" y="54">b</text>
+    <text class="lbl" x="198" y="123">c</text>
+    <text class="sub" x="220" y="74">εᵣ = 2.5</text>
+    <text class="sub" x="220" y="92">ρL = 50 nC/m</text>
+    
+        </svg>
+        <figcaption>Coaxial cable: a = 1 mm, b = 5 mm (εᵣ = 2.5), c = 6 mm (grounded)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="578.61" data-tol="2">
         <label>(b) <span class="math">V<sub>ab</sub></span> (V):</label>
         <input type="text" placeholder="Enter value">
@@ -134,12 +177,8 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (A — Gauss's Law in All 4 Regions):</span>
-          <div class="step-line">Inside the inner conductor (<span class="math">&rho;</div>
-          <div class="step-line">&lt; a</span>), inside the grounded outer conductor (<span class="math">b &lt;</div>
-          <div class="step-line">&rho; &lt; c</span>), and outside the cable (<span class="math">&rho;</div>
-          <div class="step-line">&gt; c</span>), <strong><span class="math"><span class="vec">E</span> = <span class="vec">D</span> = 0</span></strong>.</div>
-          <div class="step-line">In the dielectric (<span class="math">a &lt;</div>
-          <div class="step-line">&rho; &lt; b</span>), <span class="math"><span class="vec">D</span> = (7.958/&rho;)<span class="hat">a</span><sub>&rho;</sub> nC/m<sup>2</sup></span> and <span class="math"><span class="vec">E</span> = (359.51/&rho;)<span class="hat">a</span><sub>&rho;</sub> V/m</span>.</div>
+          <div class="step-line">Inside the inner conductor (<span class="math">&rho; &lt; a</span>), inside the grounded outer conductor (<span class="math">b &lt; &rho; &lt; c</span>), and outside the cable (<span class="math">&rho; &gt; c</span>), <strong><span class="math"><span class="vec">E</span> = <span class="vec">D</span> = 0</span></strong>.</div>
+          <div class="step-line">In the dielectric (<span class="math">a &lt; &rho; &lt; b</span>), <span class="math"><span class="vec">D</span> = (7.958/&rho;)<span class="hat">a</span><sub>&rho;</sub> nC/m<sup>2</sup></span> and <span class="math"><span class="vec">E</span> = (359.51/&rho;)<span class="hat">a</span><sub>&rho;</sub> V/m</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (A — Potential V_ab &amp; Capacitance C/L):</span>
           <div class="step-line">Integrating <span class="math">E</span> from <span class="math">b = 5 mm</span> to <span class="math">a = 1 mm</span> gives <svg class="math-svg" role="img" aria-label="Vab = (359.51 ln(5)/(1)) = 578.61 V" width="227" height="38" viewBox="0 0 227 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Vab =</text><text x="94.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">359.51 ln(5</text><line x1="47.0" y1="20" x2="142.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="94.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1)</text><text x="148.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 578.61 V</text></svg>.</div>
@@ -165,12 +204,9 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (B — Boundary Conditions, Angles &amp; Flux Densities):</span>
-          <div class="step-line">Tangential components stay equal (<svg class="math-svg" role="img" aria-label="E2x = (3, E2z&lt;)/(sub&gt;) = −2" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">E2x =</text><text x="79.9" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">3, E2z&lt;</text><line x1="47.0" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="79.9" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= −2</text></svg>) while <svg class="math-svg" role="img" aria-label="E2y = (4(2.5)/(4)) = 2.5" width="145" height="38" viewBox="0 0 145 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">E2y =</text><text x="72.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4(2.5</text><line x1="47.0" y1="20" x2="98.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="72.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4)</text><text x="104.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 2.5</text></svg>, giving <strong><span class="math"><span class="vec">E</span><sub>2</sub> = 3<span class="hat">a</span><sub>x</sub> + 2.5<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
+          <div class="step-line">Tangential components stay equal (<span class="math">E2x = 3, E2z = −2</span>) while <svg class="math-svg" role="img" aria-label="E2y = (4(2.5)/(4)) = 2.5" width="145" height="38" viewBox="0 0 145 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">E2y =</text><text x="72.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4(2.5</text><line x1="47.0" y1="20" x2="98.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="72.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">4)</text><text x="104.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 2.5</text></svg>, giving <strong><span class="math"><span class="vec">E</span><sub>2</sub> = 3<span class="hat">a</span><sub>x</sub> + 2.5<span class="hat">a</span><sub>y</sub> &minus; 2<span class="hat">a</span><sub>z</sub> V/m</span></strong>.</div>
           <div class="step-line">Angles from the normal are <span class="math">&theta;<sub>1</sub> = 42.03&deg;</span> and <span class="math">&theta;<sub>2</sub> = 55.26&deg;</span>.</div>
-          <div class="step-line">Flux densities are <span class="math"><span class="vec">D</span><sub>1</sub> = 66.40<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">44.27<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></span> and <span class="math"><span class="vec">D</span><sub>2</sub> = 106.25<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus;</div>
-          <div class="step-line">70.83<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></span>.</div>
+          <div class="step-line">Flux densities are <span class="math"><span class="vec">D</span><sub>1</sub> = 66.40<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus; 44.27<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></span> and <span class="math"><span class="vec">D</span><sub>2</sub> = 106.25<span class="hat">a</span><sub>x</sub> + 88.54<span class="hat">a</span><sub>y</sub> &minus; 70.83<span class="hat">a</span><sub>z</sub> pC/m<sup>2</sup></span>.</div>
         </div>
       </div>
     </article>
@@ -183,26 +219,42 @@
       </div>
       <h3>(A) Point Charge in Two Spherical Dielectric Regions</h3>
       <p><span class="math">Q = 20 nC</span> at origin. Region 1 (<span class="math">r &lt; 2 m</span>): <span class="math">&epsilon;<sub>r1</sub> = 2</span>. Region 2 (<span class="math">r &gt; 2 m</span>): <span class="math">&epsilon;<sub>r2</sub> = 5</span>. <strong>(a)</strong> Find <span class="math"><span class="vec">E</span></span> in both regions. <strong>(b)</strong> Verify continuity of <span class="math"><span class="vec">D</span></span>. <strong>(c)</strong> Work required to move a <span class="math">5 nC</span> charge from <span class="math">r = 1 m</span> to <span class="math">r = 4 m</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 175" width="320" height="175" role="img" aria-label="Point charge Q = 20 nC in two spherical dielectrics (r = 2 m boundary)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <circle cx="120" cy="88" r="66" fill="#10b981" fill-opacity="0.14" stroke="#3b82f6" stroke-width="2.5"/>
+    <text class="sub" x="195" y="76">r &lt; 2: εᵣ₁ = 2</text><text class="sub" x="195" y="94">r &gt; 2: εᵣ₂ = 5</text>
+    <circle cx="120" cy="88" r="24" fill="#3b82f6" fill-opacity="0.65" stroke="#3b82f6" stroke-width="1.5"/>
+    <line x1="120" y1="88" x2="144" y2="88" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="120" y1="88" x2="166" y2="41" stroke="currentColor" stroke-width="1.4"/>
+    <text class="lbl" x="130" y="83">r=2m</text>
+    <text class="lbl" x="170" y="39">Region 2</text>
+    
+        </svg>
+        <figcaption>Point charge Q = 20 nC in two spherical dielectrics (r = 2 m boundary)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="-269.63" data-tol="2">
         <label>(c) <span class="math">W<sub>ext</sub></span> (nJ):</label>
         <input type="text" placeholder="Enter value">
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (A — Fields &amp; Continuity of D):</span>
-          <div class="step-line">By spherical symmetry, <span class="math">D<sub>r</sub> = Q/(4&pi;r<sup>2</sup>)</span> everywhere, giving <span class="math"><span class="vec">E</span><sub>1</sub> = (89.88/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &lt;</div>
-          <div class="step-line">2</span>) and <span class="math"><span class="vec">E</span><sub>2</sub> = (35.95/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &gt;</div>
-          <div class="step-line">2</span>). At <span class="math">r = 2 m</span>, both sides yield <svg class="math-svg" role="img" aria-label="D1r = (D2r&lt;)/(sub&gt;) = 0.3979 nC/m2" width="205" height="38" viewBox="0 0 205 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">D1r =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">D2r&lt;</text><line x1="47.0" y1="20" x2="90.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text><text x="96.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.3979 nC/m2</text></svg> (continuous!).</div>
+          <div class="step-line">By spherical symmetry, <span class="math">D<sub>r</sub> = Q/(4&pi;r<sup>2</sup>)</span> everywhere, giving <span class="math"><span class="vec">E</span><sub>1</sub> = (89.88/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &lt; 2</span>) and <span class="math"><span class="vec">E</span><sub>2</sub> = (35.95/r<sup>2</sup>)<span class="hat">a</span><sub>r</sub> V/m</span> (<span class="math">r &gt; 2</span>).</div>
+          <div class="step-line">At <span class="math">r = 2 m</span>, both sides yield <span class="math">D1r = D2r = 0.3979 nC/m2</span> (continuous!).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (A — Piecewise Work Integral):</span>
-          <div class="step-line">Integrate <span class="math"><span class="vec">E</span></span> from <span class="math">r = 1</span> to <span class="math">2</span> and <span class="math">2</span> to <span class="math">4</span>: <span class="math">W<sub>ext</sub> = &minus;5&times;10<sup>&minus;9</sup>[89.88(1 &minus;</div>
-          <div class="step-line">&frac12;) + 35.95(&frac12;</div>
-          <div class="step-line">&minus; &frac14;)] = &minus;5&times;10<sup>&minus;9</sup>(53.93) = <strong>&minus;269.63 nJ</strong></span>.</div>
+          <div class="step-line">Integrate <span class="math"><span class="vec">E</span></span> from <span class="math">r = 1</span> to <span class="math">2</span> and <span class="math">2</span> to <span class="math">4</span>: <span class="math">W<sub>ext</sub> = &minus;5&times;10<sup>&minus;9</sup>[89.88(1 &minus; &frac12;) + 35.95(&frac12; &minus; &frac14;)] = &minus;5&times;10<sup>&minus;9</sup>(53.93) = <strong>&minus;269.63 nJ</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (B — Infinite Sheet &amp; Potential Difference):</span>
           <div class="step-line">Using a Gaussian pillbox gives <span class="math"><span class="vec">E</span> = &plusmn;&rho;<sub>s</sub>/(2&epsilon;<sub>0</sub>)<span class="hat">a</span><sub>z</sub> = &plusmn;<strong>2258.9<span class="hat">a</span><sub>z</sub> V/m</strong></span> and <span class="math">D(z = 2) = 20.0<span class="hat">a</span><sub>z</sub> nC/m<sup>2</sup></span>.</div>
-          <div class="step-line">Integrating over 5 m gives <span class="math">|V(0) &minus;</div>
-          <div class="step-line">V(5)| = 2258.9 &times;</div>
-          <div class="step-line">5 = <strong>11,294.3 V</strong></span>.</div>
+          <div class="step-line">Integrating over 5 m gives <span class="math">|V(0) &minus; V(5)| = 2258.9 &times; 5 = <strong>11,294.3 V</strong></span>.</div>
         </div>
       </div>
 
@@ -232,23 +284,45 @@
         <span class="badge">Ch. 7.2 Biot-Savart (Lesson 4)</span>
       </div>
       <p><strong>(a)</strong> Derive the magnetic induction <span class="math"><span class="vec">B</span></span> law at <span class="math">P(x, y, 0)</span> due to a current filament along the z-axis from <span class="math">z<sub>1</sub></span> to <span class="math">z<sub>2</sub></span>. <strong>(b)</strong> Calculate <span class="math">B</span> at <span class="math">P</span> a distance <span class="math">x = 2 cm</span> from the corner of an infinitely long wire bent at a right angle carrying <span class="math">I = 2 A</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 320 165" width="320" height="165" role="img" aria-label="Finite z-axis filament (z₁ to z₂) and angle definitions α₁, α₂ to point P" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <line class="dim" x1="90" y1="10" x2="90" y2="155"/>
+    <line x1="90" y1="28" x2="90" y2="132" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="85,40 90,28 95,40" fill="#ef4444"/>
+    <line class="dim" x1="90" y1="88" x2="245" y2="88"/>
+    <line x1="90" y1="28" x2="245" y2="88" stroke="#10b981" stroke-width="1.4"/>
+    <line x1="90" y1="132" x2="245" y2="88" stroke="#10b981" stroke-width="1.4"/>
+    <circle cx="245" cy="88" r="4" fill="#10b981"/>
+    <text class="lbl" x="80" y="32" text-anchor="end">z₂</text>
+    <text class="lbl" x="80" y="136" text-anchor="end">z₁</text>
+    <text class="lbl" x="253" y="92">P(ρ)</text>
+    <text class="sub" x="175" y="82">ρ</text>
+    <text class="sub" x="188" y="66">α₂</text>
+    <text class="sub" x="190" y="110">α₁</text>
+    <text class="lbl" x="102" y="45">I</text>
+    
+        </svg>
+        <figcaption>Finite z-axis filament (z₁ to z₂) and angle definitions α₁, α₂ to point P</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="10.0" data-tol="2">
         <label>(b) <span class="math">B</span> at <span class="math">P</span> (&mu;T):</label>
         <input type="text" placeholder="Enter value">
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Biot&ndash;Savart Setup):</span>
-          <div class="step-line">For a filament along the z-axis from <svg class="math-svg" role="img" aria-label="(z1&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z1&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> to <svg class="math-svg" role="img" aria-label="(z2&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">z2&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, <span class="math">d<span class="vec">L</span> = dz'<span class="hat">a</span><sub>z</sub></span> and <span class="math"><span class="vec">R</span> = &rho;<span class="hat">a</span><sub>&rho;</sub> &minus;</div>
-          <div class="step-line">z'<span class="hat">a</span><sub>z</sub></span>, where <span class="math">&rho;</div>
-          <div class="step-line">= &radic;(x<sup>2</sup> + y<sup>2</sup>)</span>.</div>
-          <div class="step-line">Their cross product is <span class="math">&rho;</div>
-          <div class="step-line">dz'<span class="hat">a</span><sub>&phi;</sub></span>.</div>
+          <div class="step-line">For a filament along the z-axis from <span class="math">z1</span> to <span class="math">z2</span>, <span class="math">d<span class="vec">L</span> = dz'<span class="hat">a</span><sub>z</sub></span> and <span class="math"><span class="vec">R</span> = &rho;<span class="hat">a</span><sub>&rho;</sub> &minus; z'<span class="hat">a</span><sub>z</sub></span>, where <span class="math">&rho; = &radic;(x<sup>2</sup> + y<sup>2</sup>)</span>.</div>
+          <div class="step-line">Their cross product is <span class="math">&rho; dz'<span class="hat">a</span><sub>&phi;</sub></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Angle Substitution):</span>
-          <div class="step-line">Substitute <span class="math">z' = &rho;</div>
-          <div class="step-line">tan&alpha;</span> to simplify the integral to <span class="math">&int;</div>
-          <div class="step-line">cos&alpha; d&alpha;</span>, yielding the standard finite-wire result <strong><span class="math"><span class="vec">B</span> = (&mu;<sub>0</sub>I / 4&pi;&rho;)(sin&alpha;<sub>2</sub> &minus;</div>
-          <div class="step-line">sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
+          <div class="step-line">Substitute <span class="math">z' = &rho; tan&alpha;</span> to simplify the integral to <span class="math">&int; cos&alpha; d&alpha;</span>, yielding the standard finite-wire result <strong><span class="math"><span class="vec">B</span> = (&mu;<sub>0</sub>I / 4&pi;&rho;)(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)<span class="hat">a</span><sub>&phi;</sub></span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — 90&deg;-Bent Wire at x = 2 cm):</span>
           <div class="step-line">Point <span class="math">P</span> lies on the line of the horizontal leg, so it contributes <strong>0</strong>.</div>
@@ -264,6 +338,31 @@
         <span class="badge">Ch. 7.5 Flux &middot; Ch. 8 M &middot; Ch. 9 Faraday (Lessons 5–7)</span>
       </div>
       <p>A rectangular loop (width <span class="math">w</span>, length <span class="math">L</span>) lies at distance <span class="math">h</span> from a long straight wire carrying <span class="math">I</span>. <strong>(a)</strong> Determine magnetic flux <span class="math">&Phi;</span> through the loop. <strong>(b)</strong> If <span class="math">I = a + bt</span> with <span class="math">b = 10 A/s, h = 1 cm, w = 10 cm, L = 100 cm</span>, find induced emf <span class="math">|&varepsilon;|</span> and direction of induced current. <strong>(c)</strong> Find mutual inductance <span class="math">M</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 155" width="360" height="155" role="img" aria-label="Long straight wire carrying I coplanar with rectangular loop (h, w, L)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <!-- Long wire -->
+    <line x1="65" y1="15" x2="65" y2="142" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="60,28 65,16 70,28" fill="#ef4444"/>
+    <text class="lbl" x="52" y="45" text-anchor="end">I</text>
+    <!-- Rectangular loop -->
+    <rect x="130" y="34" width="145" height="90" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2.2"/>
+    <line class="dim" x1="65" y1="78" x2="130" y2="78"/>
+    <text class="lbl" x="98" y="72" text-anchor="middle">h</text>
+    <text class="lbl" x="202" y="27" text-anchor="middle">w</text>
+    <text class="lbl" x="285" y="82">L</text>
+    <text class="sub" x="202" y="83" text-anchor="middle">B(ρ) = μ₀I / (2πρ)</text>
+    
+        </svg>
+        <figcaption>Long straight wire carrying I coplanar with rectangular loop (h, w, L)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="4.796" data-tol="2">
         <label>(b) Induced emf <span class="math">|&varepsilon;|</span> (&mu;V):</label>
         <input type="text" placeholder="Enter value">
@@ -274,9 +373,7 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Flux Integral):</span>
-          <div class="step-line">Integrate the wire field <span class="math">B(x) = &mu;<sub>0</sub>I / (2&pi;x)</span> across the loop area (<span class="math">h &le;</div>
-          <div class="step-line">x &le; h + w</span>, length <span class="math">L</span>): <span class="math">&Phi;</div>
-          <div class="step-line">= &int;<sub>h</sub><sup>h+w</sup> (&mu;<sub>0</sub>I / 2&pi;x) L dx = <strong>(&mu;<sub>0</sub>IL / 2&pi;) ln((h + w)/h) Wb</strong></span>.</div>
+          <div class="step-line">Integrate the wire field <span class="math">B(x) = &mu;<sub>0</sub>I / (2&pi;x)</span> across the loop area (<span class="math">h &le; x &le; h + w</span>, length <span class="math">L</span>): <span class="math">&Phi; = &int;<sub>h</sub><sup>h+w</sup> (&mu;<sub>0</sub>I / 2&pi;x) L dx = <strong>(&mu;<sub>0</sub>IL / 2&pi;) ln((h + w)/h) Wb</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b — Induced emf &amp; Lenz's Law Direction):</span>
           <div class="step-line">Differentiate with respect to time using <span class="math">dI/dt = b = 10 A/s</span>: <span class="math">|&varepsilon;| = (&mu;<sub>0</sub>bL / 2&pi;) ln(11) = (2&times;10<sup>&minus;7</sup>)(10)(1.0)(2.3979) = <strong>4.796 &mu;V</strong></span>.</div>
@@ -295,18 +392,43 @@
         <span class="badge">Ch. 7.3 Toroid &middot; Ch. 8 Inductance (Lessons 5–6)</span>
       </div>
       <p>A rectangular-cross-section toroid has <span class="math">N</span> turns, inner radius <span class="math">a</span>, outer radius <span class="math">b</span>, and height <span class="math">h</span>. <strong>(a)</strong> Derive <span class="math"><span class="vec">B</span></span> at radius <span class="math">r</span>. <strong>(b)</strong> Derive total flux <span class="math">&Phi;</span>. <strong>(c)</strong> Derive exact self-inductance <span class="math">L</span>. <strong>(d)</strong> Compute <span class="math">L</span> for <span class="math">N = 500, a = 10 cm, b = 12 cm, h = 1 cm</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 160" width="360" height="160" role="img" aria-label="Rectangular-cross-section toroid (N turns, radii a & b, height h)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <circle cx="115" cy="82" r="56" fill="none" stroke="#3b82f6" stroke-width="18" opacity="0.28"/>
+    <circle cx="115" cy="82" r="65" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="115" cy="82" r="47" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="115" y1="82" x2="162" y2="82" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="115" y1="82" x2="160" y2="37" stroke="currentColor" stroke-width="1.3"/>
+    <text class="lbl" x="135" y="77">a</text>
+    <text class="lbl" x="164" y="36">b</text>
+    <text class="sub" x="115" y="86" text-anchor="middle">N turns</text>
+    <!-- Cross section -->
+    <rect x="245" y="46" width="52" height="72" fill="#f59e0b" fill-opacity="0.2" stroke="#3b82f6" stroke-width="2"/>
+    <text class="sub" x="271" y="135" text-anchor="middle">b − a</text>
+    <text class="sub" x="304" y="86">h</text>
+    <text class="sub" x="271" y="36" text-anchor="middle">Cross-section</text>
+    
+        </svg>
+        <figcaption>Rectangular-cross-section toroid (N turns, radii a & b, height h)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="91.16" data-tol="2">
         <label>(d) Self-inductance <span class="math">L</span> (&mu;H):</label>
         <input type="text" placeholder="Enter value">
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (a — Magnetic Field Inside Toroid):</span>
-          <div class="step-line">By Ampere's law on a circle of radius <span class="math">r</span> inside the core (<span class="math">a &lt;</div>
-          <div class="step-line">r &lt; b</span>), <svg class="math-svg" role="img" aria-label="B(2πr) = (μ0&lt;)/(sub&gt;NI)" width="130" height="38" viewBox="0 0 130 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">B(2πr) =</text><text x="98.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">μ0&lt;</text><line x1="69.2" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="98.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;NI</text></svg>, giving <strong><span class="math">B = &mu;<sub>0</sub>NI / (2&pi;r)</span></strong> (and <span class="math">B = 0</span> outside the core).</div>
+          <div class="step-line">By Ampere's law on a circle of radius <span class="math">r</span> inside the core (<span class="math">a &lt; r &lt; b</span>), <span class="math">B(2πr) = μ0NI</span>, giving <strong><span class="math">B = &mu;<sub>0</sub>NI / (2&pi;r)</span></strong> (and <span class="math">B = 0</span> outside the core).</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (b &amp; c — Flux &amp; Exact Self-Inductance):</span>
-          <div class="step-line">Integrate over the rectangular cross-section: <span class="math">&Phi;</div>
-          <div class="step-line">= (&mu;<sub>0</sub>NIh / 2&pi;) ln(b/a)</span>.</div>
+          <div class="step-line">Integrate over the rectangular cross-section: <span class="math">&Phi; = (&mu;<sub>0</sub>NIh / 2&pi;) ln(b/a)</span>.</div>
           <div class="step-line step-eq">Multiply by <span class="math">N</span> and divide by <span class="math">I</span> to get <strong><svg class="math-svg" role="img" aria-label="L = (NΦ)/(I) = (μ0N2h / 2π) ln(b/a)" width="234" height="38" viewBox="0 0 234 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">L =</text><text x="46.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">NΦ</text><line x1="32.2" y1="20" x2="61.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="46.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">I</text><text x="67.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= (μ0N2h / 2π) ln(b/a)</text></svg></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (d — Numerical Evaluation):</span>

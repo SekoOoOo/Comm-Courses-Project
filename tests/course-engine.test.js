@@ -180,13 +180,17 @@ test("computeExamScore, buildPageTocModel, and resolveLessonRefs", () => {
 
   const lessonNav = engine.buildPageTocModel(
     "0001-capacitance-energy-multidielectrics.html",
-    [{ id: "core", title: "1. Core Concepts & Very Long Heading Name" }],
+    [
+      { id: "formulas", title: "1. Core Formulas" },
+      { id: "drills", title: "2. Written Drills" }
+    ],
     [{ id: "0", isStar: true, anchor: "" }, { id: "1", isStar: false, anchor: "d2" }],
     { "1": true }
   );
   assert.equal(lessonNav.length, 3);
   assert.equal(lessonNav[0].kind, "section");
-  assert.equal(lessonNav[0].label, "Core Concepts & Very L…");
+  assert.equal(lessonNav[0].anchor, "formulas");
+  assert.equal(lessonNav[0].label, "Formulas & Concepts");
   assert.equal(lessonNav[1].kind, "card");
   assert.equal(lessonNav[1].anchor, "drill-1");
   assert.equal(lessonNav[1].label, "D1 ★");
@@ -343,18 +347,20 @@ test("simulateCapacitorChange matches physics invariants for all scenarios", () 
   assert.equal(sepDisc["W_E"].val, "× 10");
 });
 
-test("getMasteredFiles marks lessons at or above 85% progress", () => {
+test("getMasteredFiles requires all starred solved and >= 50% progress (85% fallback if no stars)", () => {
   const store = createMemoryStorage();
   const topo = {
     cheatSheet: { file: "master-cheat-sheet.html", flashcards: 4 },
     lessons: [
       { file: "l1.html", regular: 2, starred: 4, isExam: false }, // 10 pts
-      { file: "l2.html", regular: 4, starred: 3, isExam: false }  // 10 pts
+      { file: "l2.html", regular: 4, starred: 3, isExam: false }, // 10 pts
+      { file: "l3.html", regular: 4, starred: 1, isExam: false }, // 6 pts
+      { file: "exam.html", regular: 2, starred: 0, isExam: true } // 2 pts (no stars)
     ]
   };
   const engine = createCourseEngine(store, topo);
 
-  // l1: 8/10 = 80% (not mastered)
+  // l1: 4/4 starred solved, 8/10 = 80% (>= 50%) -> mastered
   engine.saveLessonState("l1.html", [
     { id: "0", isStar: true },
     { id: "1", isStar: true },
@@ -364,7 +370,7 @@ test("getMasteredFiles marks lessons at or above 85% progress", () => {
     { id: "5", isStar: false }
   ], { "0": true, "1": true, "2": true, "3": true });
 
-  // l2: 9/10 = 90% (mastered)
+  // l2: only 2/3 starred solved, 4/4 regular -> 8/10 = 80% (>= 50%) -> NOT mastered
   engine.saveLessonState("l2.html", [
     { id: "0", isStar: true },
     { id: "1", isStar: true },
@@ -373,21 +379,37 @@ test("getMasteredFiles marks lessons at or above 85% progress", () => {
     { id: "4", isStar: false },
     { id: "5", isStar: false },
     { id: "6", isStar: false }
-  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true });
+  ], { "0": true, "1": true, "3": true, "4": true, "5": true, "6": true });
 
-  assert.deepEqual(engine.getMasteredFiles(), { "l2.html": true });
+  // l3: 1/1 starred solved, 0/4 regular -> 2/6 = 33% (< 50%) -> NOT mastered
+  engine.saveLessonState("l3.html", [
+    { id: "0", isStar: true },
+    { id: "1", isStar: false },
+    { id: "2", isStar: false },
+    { id: "3", isStar: false },
+    { id: "4", isStar: false }
+  ], { "0": true });
 
-  // Bump l1 to 9/10 = 90% -> mastered
-  engine.saveLessonState("l1.html", [
+  // exam: 0 starred, 2/2 = 100% (>= 85%) -> mastered
+  engine.saveLessonState("exam.html", [
+    { id: "0", isStar: false },
+    { id: "1", isStar: false }
+  ], { "0": true, "1": true });
+
+  assert.deepEqual(engine.getMasteredFiles(), { "l1.html": true, "exam.html": true });
+
+  // Solve the last starred problem in l2 -> now 3/3 starred and 100% -> mastered
+  engine.saveLessonState("l2.html", [
     { id: "0", isStar: true },
     { id: "1", isStar: true },
     { id: "2", isStar: true },
-    { id: "3", isStar: true },
+    { id: "3", isStar: false },
     { id: "4", isStar: false },
-    { id: "5", isStar: false }
-  ], { "0": true, "1": true, "2": true, "3": true, "4": true });
+    { id: "5", isStar: false },
+    { id: "6", isStar: false }
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true, "6": true });
 
-  assert.deepEqual(engine.getMasteredFiles(), { "l1.html": true, "l2.html": true });
+  assert.deepEqual(engine.getMasteredFiles(), { "l1.html": true, "l2.html": true, "exam.html": true });
 });
 
 test("buildTopbarModel resolves relative hrefs and Cheat Sheet 85% mastery", () => {
@@ -404,18 +426,22 @@ test("buildTopbarModel resolves relative hrefs and Cheat Sheet 85% mastery", () 
 
   const fromCheat = engine.buildTopbarModel("master-cheat-sheet.html");
   assert.equal(fromCheat.brand, "CS Brand");
-  assert.equal(fromCheat.links[0].href, "master-cheat-sheet.html");
-  assert.equal(fromCheat.links[0].isActive, true);
-  assert.equal(fromCheat.links[0].isMastered, true);
+  assert.equal(fromCheat.links[0].label, "Hub");
+  assert.equal(fromCheat.links[0].href, "../index.html");
+  assert.equal(fromCheat.links[0].isActive, false);
   assert.equal(fromCheat.links[1].href, "../lessons/0001-l1.html");
   assert.equal(fromCheat.links[1].isActive, false);
+  assert.equal(fromCheat.links[2].href, "master-cheat-sheet.html");
+  assert.equal(fromCheat.links[2].isActive, true);
+  assert.equal(fromCheat.links[2].isMastered, true);
 
   const fromL1 = engine.buildTopbarModel("0001-l1.html");
   assert.equal(fromL1.brand, "L1 Brand");
-  assert.equal(fromL1.links[0].href, "../reference/master-cheat-sheet.html");
-  assert.equal(fromL1.links[0].isMastered, true);
+  assert.equal(fromL1.links[0].href, "../index.html");
   assert.equal(fromL1.links[1].href, "0001-l1.html");
   assert.equal(fromL1.links[1].isActive, true);
+  assert.equal(fromL1.links[2].href, "../reference/master-cheat-sheet.html");
+  assert.equal(fromL1.links[2].isMastered, true);
 });
 
 test("exam timer pacing, countdown math, and persistence", () => {
@@ -442,4 +468,84 @@ test("exam timer pacing, countdown math, and persistence", () => {
   const reset = engine.resetExamTimer("0009-exam-final-61.html");
   assert.equal(reset.remainingSec, 180 * 60);
   assert.equal(reset.running, false);
+});
+
+test("buildTopbarProgressModel returns current page progress bar for lesson, exam, refresher, and cheat sheet", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // Mark 1 starred drill solved in Lesson 1 (4 starred = 8 pts, 2 regular = 2 pts -> total 10 pts; 1 starred = 2/10 = 20%)
+  engine.saveLessonState("0001-capacitance-energy-multidielectrics.html", [
+    { id: "0", isStar: true }, { id: "1", isStar: true },
+    { id: "2", isStar: true }, { id: "3", isStar: true },
+    { id: "4", isStar: false }, { id: "5", isStar: false },
+  ], { "0": true });
+  const l1 = engine.buildTopbarProgressModel("0001-capacitance-energy-multidielectrics.html");
+  assert.equal(l1.id, "lesson");
+  assert.equal(l1.label, "Lesson Progress");
+  assert.equal(l1.pct, 20);
+  assert.equal(l1.starPct, 20);
+  assert.equal(l1.regPct, 0);
+
+  // Exam page returns Exam Progress
+  const ex = engine.buildTopbarProgressModel("0009-exam-final-61.html");
+  assert.equal(ex.id, "exam");
+  assert.equal(ex.label, "Exam Progress");
+  assert.equal(ex.pct, 0);
+
+  // Refresher page returns Lesson Progress
+  const ref = engine.buildTopbarProgressModel("0008-ch2-5-rapid-refresher.html");
+  assert.equal(ref.id, "lesson");
+  assert.equal(ref.label, "Lesson Progress");
+  assert.equal(ref.pct, 0);
+
+  // Cheat sheet returns Cheat Sheet Progress
+  const cs = engine.buildTopbarProgressModel("master-cheat-sheet.html");
+  assert.equal(cs.id, "cheatsheet");
+  assert.equal(cs.label, "Cheat Sheet Progress");
+  assert.equal(cs.pct, 0);
+
+  // Unknown file returns null
+  assert.equal(engine.buildTopbarProgressModel("nonexistent.html"), null);
+});
+
+test("Hub page: resolvePageHref, buildTopbarModel, buildProgressPanelModel, and buildHubModel for index.html", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // Mark L1 100% solved (4 starred + 2 regular)
+  engine.saveLessonState("0001-capacitance-energy-multidielectrics.html", [
+    { id: "0", isStar: true }, { id: "1", isStar: true },
+    { id: "2", isStar: true }, { id: "3", isStar: true },
+    { id: "4", isStar: false }, { id: "5", isStar: false },
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true });
+
+  const hubTop = engine.buildTopbarModel("index.html");
+  assert.equal(hubTop.brand, "EM Exam Sprint · Course Hub");
+  assert.equal(hubTop.brandHref, "index.html");
+  assert.deepEqual(
+    hubTop.links.map((l) => l.label),
+    ["Hub", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "Ch. 2–5", "Cheat Sheet", "Final 61", "Mids 62/61"]
+  );
+  assert.equal(hubTop.links[0].isActive, true);
+  assert.equal(hubTop.links[1].href, "lessons/0001-capacitance-energy-multidielectrics.html");
+  assert.equal(hubTop.links[1].isMastered, true);
+  assert.equal(hubTop.links[9].href, "reference/master-cheat-sheet.html");
+
+  assert.equal(engine.buildTopbarModel("0001-capacitance-energy-multidielectrics.html").brandHref, "../index.html");
+  assert.equal(engine.buildTopbarModel("master-cheat-sheet.html").brandHref, "../index.html");
+
+  assert.deepEqual(
+    engine.buildProgressPanelModel("index.html").map((b) => b.id),
+    ["all-lessons", "revision"]
+  );
+
+  const hub = engine.buildHubModel();
+  assert.equal(hub.coreLessons.length, 7);
+  assert.equal(hub.coreLessons[0].pct, 100);
+  assert.equal(hub.coreLessons[0].isMastered, true);
+  assert.equal(hub.coreLessons[0].href, "lessons/0001-capacitance-energy-multidielectrics.html");
+  assert.equal(hub.revisionItems.length, 4);
+  assert.equal(hub.revisionItems[0].href, "reference/master-cheat-sheet.html");
+  assert.equal(hub.nextRecommended.file, "0002-coaxial-spherical-capacitors.html");
 });

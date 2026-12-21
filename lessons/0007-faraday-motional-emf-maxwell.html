@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lesson 7: Faraday's Law, Motional EMF &amp; Maxwell's Equations — EM Ch. 9</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -22,8 +23,20 @@
   </header>
 
   <!-- ==================== SECTION 1: CORE LAWS & DERIVATIONS ==================== -->
+
   <section id="laws">
     <h2>1. Core Laws &amp; Maxwell's Equations Derivation</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Decompose every Faraday problem into two distinct emf sources:</strong> Stationary loop + time-varying <code>B(t)</code> → <strong>transformer emf</strong> (<code>−dΦ/dt</code>). Conductor moving with velocity <code>v</code> in steady <code>B</code> → <strong>motional emf</strong> (<code>∫(v×B)·dL</code>). If both change at once, add them carefully with consistent orientation signs.</li>
+        <li><strong>Sliding bar in a non-uniform field <code>B(x)</code> recipe:</strong> (1) Differentiate position to get speed <code>v(t) = dx/dt</code>. (2) Plug in the requested time <code>t</code> to get <em>both</em> <code>x(t)</code> and <code>v(t)</code>. (3) Evaluate local field <code>B(x)</code> at that instant. (4) Compute <code>|emf| = B(x)·l·v</code> (checking that <code>v, B, l</code> are mutually perpendicular).</li>
+        <li><strong>Use Lenz’s law to guarantee the right sign/current direction:</strong> Ask "is the flux <em>increasing</em> or <em>decreasing</em>?" The induced current always flows in the direction whose own magnetic field fights that change (opposes an increase, reinforces a decrease).</li>
+        <li><strong>Shortcut for conduction vs. displacement current:</strong> In a lossy dielectric with sinusoidal field <code>E = E₀ cos(ωt)</code>, <code>I_c = σ E</code> and <code>I_d = ε ∂E/∂t</code> both share the exact same geometry factor. So the ratio of their amplitudes is simply <code>|I_c| / |I_d| = σ / (ωε)</code> — a 1-line check!</li>
+      </ol>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <h3>Faraday's, Lenz's &amp; Motional EMF</h3>
@@ -60,14 +73,38 @@
 
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge loc">Also in: Final 61 Q5(b) (Lesson 9)</span>
-        <span class="badge p2">Final 61 &middot; Q5(b)</span>
-        <span class="badge p1">Lecture 17–18 Examples</span>
+        <span class="badge">Final 61 &middot; Q5(b) &middot; Lecture 17–18 Examples</span>
       </div>
       <p><strong>Final 61 Q5(b):</strong> Long wire carries <span class="math">I(t) = a + bt</span> (<span class="math">b = 10 A/s</span>) next to a rectangular loop (<span class="math">h = 1 cm, w = 10 cm, L = 100 cm</span>). Find induced <span class="math">emf</span> and current direction.<br>
       <strong>Lec. Ex. 1 (250-turn coil):</strong> <span class="math">r = 5 cm, R = 8 &Omega;, B(t) = 0.6t T</span> upward. Find induced current magnitude.<br>
       <strong>Lec. Ex. 2 (Coil outside solenoid):</strong> 120-turn coil (<span class="math">r = 1.8 cm, R = 5.3 &Omega;</span>) around solenoid (<span class="math">r = 1.6 cm, n = 220/cm, i = 1.5 A &rarr; 0</span> in <span class="math">0.16 s</span>). Find <span class="math">i<sub>c</sub></span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 155" width="360" height="155" role="img" aria-label="Long straight wire carrying I coplanar with rectangular loop (h, w, L)" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <!-- Long wire -->
+    <line x1="65" y1="15" x2="65" y2="142" stroke="#3b82f6" stroke-width="3.5"/>
+    <polygon points="60,28 65,16 70,28" fill="#ef4444"/>
+    <text class="lbl" x="52" y="45" text-anchor="end">I</text>
+    <!-- Rectangular loop -->
+    <rect x="130" y="34" width="145" height="90" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2.2"/>
+    <line class="dim" x1="65" y1="78" x2="130" y2="78"/>
+    <text class="lbl" x="98" y="72" text-anchor="middle">h</text>
+    <text class="lbl" x="202" y="27" text-anchor="middle">w</text>
+    <text class="lbl" x="285" y="82">L</text>
+    <text class="sub" x="202" y="83" text-anchor="middle">B(ρ) = μ₀I / (2πρ)</text>
+    
+        </svg>
+        <figcaption>Long straight wire carrying I coplanar with rectangular loop (h, w, L)</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="4.796" data-unit="µV">
         <label>Final 61 Q5(b) emf:</label>
         <input type="text" placeholder="Enter value">
@@ -86,20 +123,16 @@
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Final 61 Q5(b):</span>
           <div class="step-line"><span class="math">emf = M(dI/dt) = (&mu;<sub>0</sub>Lb/2&pi;) ln((h+w)/h) = (2&times;10<sup>&minus;7</sup>)(1)(10) ln(11) = <strong>4.796 &mu;V</strong></span>.</div>
-          <div class="step-line">Increasing inward flux &rarr;</div>
-          <div class="step-line">induced current is <strong>counterclockwise (CCW)</strong>.</div>
+          <div class="step-line">Increasing inward flux &rarr; induced current is <strong>counterclockwise (CCW)</strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Lec. Ex. 1:</span>
-          <div class="step-line"><span class="math">|emf| = N(&pi;r<sup>2</sup>)(dB/dt) = 250(&pi;&middot;0.05<sup>2</sup>)(0.6) = 1.18 V</span> &rarr;</div>
-          <div class="step-line step-eq"><svg class="math-svg" role="img" aria-label="I = (1.18)/(8) = 0.147 A" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">I =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.18</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="81.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.147 A</text></svg> (clockwise from above).</div>
+          <div class="step-line"><span class="math">|emf| = N(&pi;r<sup>2</sup>)(dB/dt) = 250(&pi;&middot;0.05<sup>2</sup>)(0.6) = 1.18 V</span> &rarr; <svg class="math-svg" role="img" aria-label="I = (1.18)/(8) = 0.147 A" width="153" height="38" viewBox="0 0 153 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">I =</text><text x="54.0" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">1.18</text><line x1="32.2" y1="20" x2="75.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8</text><text x="81.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.147 A</text></svg> (clockwise from above).</div>
         </div>
         <div class="step-item"><span class="step-label">Lec. Ex. 2:</span>
-          <div class="step-line">Only the solenoid area <svg class="math-svg" role="img" aria-label="As = (π(0.016)2&lt;)/(sup&gt;)" width="130" height="38" viewBox="0 0 130 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">As =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">π(0.016)2&lt;</text><line x1="39.6" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text></svg> carries flux! <span class="math">i<sub>c</sub> = (N/R)&mu;<sub>0</sub>nA<sub>s</sub>|di<sub>s</sub>/dt| = <strong>4.72 mA</strong></span>.</div>
+          <div class="step-line">Only the solenoid area <span class="math">As = (π(0.016)2<)/(sup>)</span> carries flux! <span class="math">i<sub>c</sub> = (N/R)&mu;<sub>0</sub>nA<sub>s</sub>|di<sub>s</sub>/dt| = <strong>4.72 mA</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Lec. Ex. 3 (Moving Bar):</span>
-          <div class="step-line"><span class="math"><span class="vec">B</span>=0.04<span class="hat">a</span><sub>y</sub> T</span>, <span class="math"><span class="vec">U</span>=2.5sin(10<sup>3</sup>t)<span class="hat">a</span><sub>z</sub> m/s</span> &rarr;</div>
-          <div class="step-line"><span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">U</span>&times;<span class="vec">B</span> = &minus;0.10sin(10<sup>3</sup>t)<span class="hat">a</span><sub>x</sub> V/m</span> &rarr;</div>
-          <div class="step-line"><span class="math">v = &int;<sub>0</sub><sup>0.20</sup> E<sub>m</sub> dx = <strong>&minus;0.02sin(10<sup>3</sup>t) V</strong></span>.</div>
+          <div class="step-line"><span class="math"><span class="vec">B</span>=0.04<span class="hat">a</span><sub>y</sub> T</span>, <span class="math"><span class="vec">U</span>=2.5sin(10<sup>3</sup>t)<span class="hat">a</span><sub>z</sub> m/s</span> &rarr; <span class="math"><span class="vec">E</span><sub>m</sub> = <span class="vec">U</span>&times;<span class="vec">B</span> = &minus;0.10sin(10<sup>3</sup>t)<span class="hat">a</span><sub>x</sub> V/m</span> &rarr; <span class="math">v = &int;<sub>0</sub><sup>0.20</sup> E<sub>m</sub> dx = <strong>&minus;0.02sin(10<sup>3</sup>t) V</strong></span>.</div>
         </div>
       </div>
     </article>
@@ -112,11 +145,41 @@
     <!-- S9 P4 HIGHLIGHTED -->
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge trap">Sheet 9 &middot; P4 (Highlighted Exam Priority!)</span>
-        <span class="badge">Sliding Bar in Non-Uniform Field</span>
+        <span class="badge">Sheet 9 &middot; P4 &middot; Sliding Bar in Non-Uniform Field</span>
       </div>
       <p>The location of a sliding bar is <span class="math">x = 5t + 2t<sup>3</sup></span> (m), rail separation is <span class="math">20 cm</span>, and <span class="math"><span class="vec">B</span> = 0.8x<sup>2</sup><span class="hat">a</span><sub>z</sub> T</span>. Find the voltmeter reading (magnitude of induced emf) at (a) <span class="math">t = 0.4 s</span> and (b) <span class="math">x = 0.6 m</span>.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 145" width="360" height="145" role="img" aria-label="Sliding bar at x(t) = 5t + 2t³ on parallel rails (l = 20 cm) in non-uniform B(x) = 0.8x² âz" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+            .wire { stroke: currentColor; stroke-width: 2; fill: none; }
+            .dim { stroke: currentColor; stroke-width: 1; opacity: 0.6; stroke-dasharray: 3,3; fill: none; }
+          </style>
+          
+    <rect x="45" y="28" width="270" height="86" fill="#3b82f6" fill-opacity="0.06" stroke="none"/>
+    <!-- Rails -->
+    <polyline class="wire" points="65,36 295,36"/>
+    <polyline class="wire" points="65,106 295,106"/>
+    <line class="wire" x1="65" y1="36" x2="65" y2="106"/>
+    <!-- Voltmeter -->
+    <circle cx="65" cy="71" r="14" fill="var(--surface, #fff)" stroke="#3b82f6" stroke-width="2"/>
+    <text class="lbl" x="65" y="75" text-anchor="middle">V</text>
+    <!-- Moving bar -->
+    <line x1="215" y1="30" x2="215" y2="112" stroke="#10b981" stroke-width="4.5"/>
+    <line x1="219" y1="71" x2="262" y2="71" stroke="#ef4444" stroke-width="2"/>
+    <polygon points="262,67 270,71 262,75" fill="#ef4444"/>
+    <text class="lbl" x="248" y="62" text-anchor="middle">v(t)</text>
+    <text class="sub" x="215" y="128" text-anchor="middle">x(t)</text>
+    <text class="sub" x="140" y="74" text-anchor="middle">⊙ B(x) = 0.8x² âz</text>
+    <text class="sub" x="304" y="74">20 cm</text>
+    
+        </svg>
+        <figcaption>Sliding bar at x(t) = 5t + 2t³ on parallel rails (l = 20 cm) in non-uniform B(x) = 0.8x² âz</figcaption>
+      </figure>
+
       <div class="num-check" data-num-check data-answer="4.318" data-unit="V">
         <label>(a) Reading at t = 0.4 s:</label>
         <input type="text" placeholder="Enter value">
@@ -130,26 +193,23 @@
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (Formula — Motional emf):</span>
           <div class="step-line">Differentiate the bar position to get instantaneous speed: <svg class="math-svg" role="img" aria-label="v(t) = (dx)/(dt) = 5 + 6t2" width="160" height="38" viewBox="0 0 160 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">v(t) =</text><text x="68.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">dx</text><line x1="54.4" y1="20" x2="83.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="68.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">dt</text><text x="89.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5 + 6t2</text></svg>.</div>
-          <div class="step-line">Because rail separation is <span class="math">w = 0.20 m</span> and <svg class="math-svg" role="img" aria-label="B(x) = (0.8x2&lt;)/(sup&gt;)" width="115" height="38" viewBox="0 0 115 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">B(x) =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.8x2&lt;</text><line x1="54.4" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text></svg>, motional emf is <span class="math">emf = B(x) &middot;</div>
-          <div class="step-line">w &middot; v = (0.8x<sup>2</sup>)(0.20)v = <strong>0.16 x<sup>2</sup> v</strong></span>.</div>
+          <div class="step-line">Because rail separation is <span class="math">w = 0.20 m</span> and <span class="math">B(x) = 0.8x2</span>, motional emf is <span class="math">emf = B(x) &middot; w &middot; v = (0.8x<sup>2</sup>)(0.20)v = <strong>0.16 x<sup>2</sup> v</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (a — Evaluate at t = 0.4 s):</span>
-          <div class="step-line">Compute position and velocity at <span class="math">t = 0.4 s</span>: <span class="math">x = 5(0.4) + 2(0.4)<sup>3</sup> = 2 + 0.128 = 2.128 m</span> and <svg class="math-svg" role="img" aria-label="v = (5 + 6(0.4)2&lt;)/(sup&gt;) = 5.96 m/s" width="219" height="38" viewBox="0 0 219 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">v =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">5 + 6(0.4)2&lt;</text><line x1="32.2" y1="20" x2="135.0" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text><text x="141.0" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.96 m/s</text></svg>.</div>
-          <div class="step-line step-eq">Plug in: <svg class="math-svg" role="img" aria-label="emf = (0.16(2.1282&lt;)/(sup&gt;)(5.96)) = 4.318 V" width="227" height="38" viewBox="0 0 227 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">emf =</text><text x="98.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.16(2.1282&lt;</text><line x1="47.0" y1="20" x2="149.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="98.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;)(5.96)</text><text x="155.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 4.318 V</text></svg>.</div>
+          <div class="step-line">Compute position and velocity at <span class="math">t = 0.4 s</span>: <span class="math">x = 5(0.4) + 2(0.4)<sup>3</sup> = 2 + 0.128 = 2.128 m</span> and <span class="math">v = (5 + 6(0.4)2<)/(sup>) = 5.96 m/s</span>.</div>
+          <div class="step-line">Plug in: <span class="math">emf = 0.16(2.1282(5.96)) = 4.318 V</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (b — Evaluate at x = 0.6 m):</span>
-          <div class="step-line">First solve the cubic <span class="math">2t<sup>3</sup> + 5t &minus;</div>
-          <div class="step-line">0.6 = 0</span> numerically (try <span class="math">t &approx;</div>
-          <div class="step-line">0.12</span>) to get <span class="math">t = 0.1193 s</span>.</div>
-          <div class="step-line">Then <svg class="math-svg" role="img" aria-label="v = (5 + 6(0.1193)2&lt;)/(sup&gt;) = 5.085 m/s" width="249" height="38" viewBox="0 0 249 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">v =</text><text x="94.7" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">5 + 6(0.1193)2&lt;</text><line x1="32.2" y1="20" x2="157.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="94.7" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text><text x="163.2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.085 m/s</text></svg>, giving <svg class="math-svg" role="img" aria-label="emf = (0.16(0.62&lt;)/(sup&gt;)(5.085)) = 0.2929 V" width="234" height="38" viewBox="0 0 234 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">emf =</text><text x="98.4" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">0.16(0.62&lt;</text><line x1="47.0" y1="20" x2="149.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="98.4" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;)(5.085)</text><text x="155.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.2929 V</text></svg>.</div>
+          <div class="step-line">First solve the cubic <span class="math">2t<sup>3</sup> + 5t &minus; 0.6 = 0</span> numerically (try <span class="math">t &approx; 0.12</span>) to get <span class="math">t = 0.1193 s</span>.</div>
+          <div class="step-line">Then <span class="math">v = (5 + 6(0.1193)2<)/(sup>) = 5.085 m/s</span>, giving <span class="math">emf = 0.16(0.62(5.085)) = 0.2929 V</span>.</div>
         </div>
       </div>
     </article>
 
     <article class="card">
       <div class="meta-row">
-        <span class="badge p1">Sheet 9 &middot; P1, P2, P3, P5</span>
-        <span class="badge">Transformer, Rotating &amp; Moving Loops</span>
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Sheet 9 &middot; P1, P2, P3, P5 &middot; Transformer, Rotating &amp; Moving Loops</span>
       </div>
       <p><strong>P1:</strong> Circular loop <span class="math">&rho; = 15 cm, R = 250 &Omega;, B = 0.2 cos(120&pi;t) T</span>. Find amplitudes of <span class="math">V<sub>ab</sub>(t)</span> and <span class="math">I(t)</span>.<br>
       <strong>P2:</strong> <span class="math"><span class="vec">H</span> = 300cos(3&times;10<sup>8</sup>t &minus; y)<span class="hat">a</span><sub>z</sub> A/m</span> — emf around (a) <span class="math">1&times;1</span> square and (b) <span class="math">2&pi;&times;2&pi;</span> square.<br>
@@ -166,34 +226,29 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (P1 — Stationary Circular Loop):</span>
-          <div class="step-line">Area is <svg class="math-svg" role="img" aria-label="A = (π(0.15)2&lt;)/(sup&gt;) = 0.07069 m2" width="212" height="38" viewBox="0 0 212 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">A =</text><text x="72.5" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">π(0.15)2&lt;</text><line x1="32.2" y1="20" x2="112.8" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="72.5" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;</text><text x="118.8" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 0.07069 m2</text></svg>, so <span class="math">&Phi;(t) = 0.2(0.07069)cos(120&pi;t)</span>.</div>
+          <div class="step-line">Area is <span class="math">A = (π(0.15)2<)/(sup>) = 0.07069 m2</span>, so <span class="math">&Phi;(t) = 0.2(0.07069)cos(120&pi;t)</span>.</div>
           <div class="step-line">Differentiate using Faraday's law: <svg class="math-svg" role="img" aria-label="Vab(t) = (−dΦ)/(dt) = 5.330 sin(120πt) V" width="264" height="38" viewBox="0 0 264 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Vab(t) =</text><text x="87.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−dΦ</text><line x1="69.2" y1="20" x2="105.4" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="87.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">dt</text><text x="111.4" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 5.330 sin(120πt) V</text></svg>, and by Ohm's law <span class="math">I(t) = V<sub>ab</sub>/250 = <strong>21.32 sin(120&pi;t) mA</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (P2 — Spatial Wave Field):</span>
-          <div class="step-line">Compute <span class="math">B<sub>z</sub> = &mu;<sub>0</sub>H<sub>z</sub> = 300&mu;<sub>0</sub>cos(3&times;10<sup>8</sup>t &minus;</div>
-          <div class="step-line">y)</span>. For the <span class="math">2&pi;&times;2&pi;</span> square in part (b), integrating <span class="math">sin(3&times;10<sup>8</sup>t &minus;</div>
-          <div class="step-line">y)</span> over a complete <span class="math">2&pi;</span> spatial period cancels positive and negative half-cycles, giving <strong>exact zero</strong>!</div>
+          <div class="step-line">Compute <span class="math">B<sub>z</sub> = &mu;<sub>0</sub>H<sub>z</sub> = 300&mu;<sub>0</sub>cos(3&times;10<sup>8</sup>t &minus; y)</span>.</div>
+          <div class="step-line">For the <span class="math">2&pi;&times;2&pi;</span> square in part (b), integrating <span class="math">sin(3&times;10<sup>8</sup>t &minus; y)</span> over a complete <span class="math">2&pi;</span> spatial period cancels positive and negative half-cycles, giving <strong>exact zero</strong>!</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (P3 — Rotating Rectangular Loop):</span>
-          <div class="step-line">As the loop rotates at angular speed <span class="math">&omega;</span> in uniform field <svg class="math-svg" role="img" aria-label="(B0&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">B0&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg>, the linked flux is <svg class="math-svg" role="img" aria-label="Φ(t) = (abB0&lt;)/(sub&gt;cos(&amp;omega;t))" width="197" height="38" viewBox="0 0 197 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Φ(t) =</text><text x="124.3" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">abB0&lt;</text><line x1="54.4" y1="20" x2="194.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="124.3" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;cos(&amp;omega;t)</text></svg>.</div>
-          <div class="step-line step-eq">Taking <svg class="math-svg" role="img" aria-label="(−dΦ)/(dt)" width="41" height="38" viewBox="0 0 41 38" xmlns="http://www.w3.org/2000/svg"><text x="20.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−dΦ</text><line x1="2.0" y1="20" x2="38.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="20.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">dt</text></svg> gives the classic generator formula <strong><span class="math">emf = abB<sub>0</sub>&omega;</div>
-          <div class="step-line">sin(&omega;t)</span></strong>.</div>
+          <div class="step-line">As the loop rotates at angular speed <span class="math">&omega;</span> in uniform field <span class="math">B0</span>, the linked flux is <span class="math">Φ(t) = abB0cos(ωt)</span>.</div>
+          <div class="step-line">Taking <svg class="math-svg" role="img" aria-label="(−dΦ)/(dt)" width="41" height="38" viewBox="0 0 41 38" xmlns="http://www.w3.org/2000/svg"><text x="20.1" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">−dΦ</text><line x1="2.0" y1="20" x2="38.2" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="20.1" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">dt</text></svg> gives the classic generator formula <strong><span class="math">emf = abB<sub>0</sub>&omega; sin(&omega;t)</span></strong>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (P5 — Moving Square Loop):</span>
-          <div class="step-line">Total perimeter is <span class="math">1 m</span>, so loop resistance is <span class="math">R = 125 &Omega;/m &times;</div>
-          <div class="step-line">1 m = 125 &Omega;</span>.</div>
-          <div class="step-line">Because <svg class="math-svg" role="img" aria-label="(Bz&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Bz&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> does not depend on <span class="math">y</span>, motional emf is zero — this is pure transformer emf! Integrate <svg class="math-svg" role="img" aria-label="(Bz&lt;)/(sub&gt;)" width="48" height="38" viewBox="0 0 48 38" xmlns="http://www.w3.org/2000/svg"><text x="23.8" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">Bz&lt;</text><line x1="2.0" y1="20" x2="45.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="23.8" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sub&gt;</text></svg> over <span class="math">0 &lt;</div>
-          <div class="step-line">x &lt; 0.25</span>, differentiate w.r.t.</div>
-          <div class="step-line"><span class="math">t</span>, then compute <span class="math">P(t) = emf<sup>2</sup> / 125</span>.</div>
+          <div class="step-line">Total perimeter is <span class="math">1 m</span>, so loop resistance is <span class="math">R = 125 &Omega;/m &times; 1 m = 125 &Omega;</span>.</div>
+          <div class="step-line">Because <span class="math">Bz</span> does not depend on <span class="math">y</span>, motional emf is zero — this is pure transformer emf! Integrate <span class="math">Bz</span> over <span class="math">0 &lt; x &lt; 0.25</span>, differentiate w.r.t. <span class="math">t</span>, then compute <span class="math">P(t) = emf<sup>2</sup> / 125</span>.</div>
         </div>
       </div>
     </article>
 
     <article class="card is-starred" data-star="true">
       <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge p1">Sheet 9 &middot; P6, P7, P8, P9</span>
-        <span class="badge">Displacement Current, Quality Factor &amp; Maxwell's Eqs</span>
+        <span class="badge">Sheet 9 &middot; P6, P7, P8, P9 &middot; Displacement Current, Quality Factor &amp; Maxwell's Eqs</span>
       </div>
       <p><strong>P6:</strong> Coax (<span class="math">a=1.2 cm, b=4 cm, l=40 cm, &epsilon;=10<sup>&minus;11</sup>, &sigma;=10<sup>&minus;5</sup></span>), <span class="math"><span class="vec">E</span> = (10<sup>6</sup>/&rho;)cos(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span>. Find amplitudes of <span class="math">I<sub>c</sub>, I<sub>d</sub></span>, and quality factor <span class="math">Q</span>.<br>
       <strong>P8:</strong> Lossless (<span class="math">&mu;=3&times;10<sup>&minus;5</sup>, &epsilon;=1.2&times;10<sup>&minus;10</sup>, &sigma;=0</span>), <span class="math"><span class="vec">H</span>=2cos(10<sup>10</sup>t&minus;&beta;x)<span class="hat">a</span><sub>z</sub></span>. Find <span class="math">&beta;</span> and <span class="math">|E|</span>.<br>
@@ -220,31 +275,19 @@
       </div>
       <div class="steps-container" data-steps>
         <div class="step-item"><span class="step-label">Step 1 (P6 — Conduction vs. Displacement Current):</span>
-          <div class="step-line">Conduction current density is <span class="math"><span class="vec">J</span> = &sigma;<span class="vec">E</span> = (10/&rho;)cos(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span>;</div>
-          <div class="step-line">integrating over the cylinder (<span class="math">2&pi;&rho;l</span>) gives <svg class="math-svg" role="img" aria-label="Ic = (8πcos(105&lt;)/(sup&gt;t)) = 25.13 cos(105t) A" width="279" height="38" viewBox="0 0 279 38" xmlns="http://www.w3.org/2000/svg"><text x="2" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">Ic =</text><text x="83.6" y="15" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">8πcos(105&lt;</text><line x1="39.6" y1="20" x2="127.6" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="83.6" y="33" text-anchor="middle" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="12.5" fill="currentColor">sup&gt;t)</text><text x="133.6" y="24" font-family="ui-serif, Georgia, Cambria, 'Times New Roman', serif" font-size="13.5" fill="currentColor">= 25.13 cos(105t) A</text></svg>.</div>
-          <div class="step-line">Displacement current density is <span class="math"><span class="vec">J</span><sub>d</sub> = &epsilon;&part;<span class="vec">E</span>/&part;t = &minus;(1/&rho;)sin(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span> &rarr;</div>
-          <div class="step-line"><span class="math">I<sub>d</sub> = <strong>&minus;2.513 sin(10<sup>5</sup>t) A</strong></span>, so quality factor is <span class="math">Q = |I<sub>d</sub>|/|I<sub>c</sub>| = <strong>0.1</strong></span>.</div>
+          <div class="step-line">Conduction current density is <span class="math"><span class="vec">J</span> = &sigma;<span class="vec">E</span> = (10/&rho;)cos(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span>; integrating over the cylinder (<span class="math">2&pi;&rho;l</span>) gives <span class="math">Ic = 8πcos(105t) = 25.13 cos(105t) A</span>.</div>
+          <div class="step-line">Displacement current density is <span class="math"><span class="vec">J</span><sub>d</sub> = &epsilon;&part;<span class="vec">E</span>/&part;t = &minus;(1/&rho;)sin(10<sup>5</sup>t)<span class="hat">a</span><sub>&rho;</sub></span> &rarr; <span class="math">I<sub>d</sub> = <strong>&minus;2.513 sin(10<sup>5</sup>t) A</strong></span>, so quality factor is <span class="math">Q = |I<sub>d</sub>|/|I<sub>c</sub>| = <strong>0.1</strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 2 (P7 — Displacement Current from Curl H):</span>
-          <div class="step-line">In a charge-free dielectric (<span class="math">&sigma;</div>
-          <div class="step-line">= 0</span>), Maxwell's fourth equation gives <span class="math"><span class="vec">J</span><sub>d</sub> = &nabla;&times;<span class="vec">H</span> = (&part;H<sub>x</sub>/&part;z &minus;</div>
-          <div class="step-line">&part;H<sub>z</sub>/&part;x)<span class="hat">a</span><sub>y</sub> = <strong>(&beta;A<sub>1</sub> + 4A<sub>2</sub>) sin(4x) sin(&omega;t &minus;</div>
-          <div class="step-line">&beta;z)<span class="hat">a</span><sub>y</sub></strong></span>.</div>
+          <div class="step-line">In a charge-free dielectric (<span class="math">&sigma; = 0</span>), Maxwell's fourth equation gives <span class="math"><span class="vec">J</span><sub>d</sub> = &nabla;&times;<span class="vec">H</span> = (&part;H<sub>x</sub>/&part;z &minus; &part;H<sub>z</sub>/&part;x)<span class="hat">a</span><sub>y</sub> = <strong>(&beta;A<sub>1</sub> + 4A<sub>2</sub>) sin(4x) sin(&omega;t &minus; &beta;z)<span class="hat">a</span><sub>y</sub></strong></span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 3 (P8 — Lossless Medium Wave Constants):</span>
-          <div class="step-line">Compute phase constant <span class="math">&beta;</div>
-          <div class="step-line">= &omega;&radic;(&mu;&epsilon;) = 10<sup>10</sup>&radic;(3&times;10<sup>&minus;5</sup> &middot;</div>
-          <div class="step-line">1.2&times;10<sup>&minus;10</sup>) = 10<sup>10</sup>(6&times;10<sup>&minus;8</sup>) = <strong>600 rad/m</strong></span>.</div>
-          <div class="step-line">Intrinsic impedance is <span class="math">&eta;</div>
-          <div class="step-line">= &radic;(&mu;/&epsilon;) = 500 &Omega;</span>, so <span class="math">E<sub>y</sub> = &minus;1000cos(&dots;) V/m</span> and <span class="math">B<sub>z</sub> = 60cos(&dots;) &mu;T</span>.</div>
+          <div class="step-line">Compute phase constant <span class="math">&beta; = &omega;&radic;(&mu;&epsilon;) = 10<sup>10</sup>&radic;(3&times;10<sup>&minus;5</sup> &middot; 1.2&times;10<sup>&minus;10</sup>) = 10<sup>10</sup>(6&times;10<sup>&minus;8</sup>) = <strong>600 rad/m</strong></span>.</div>
+          <div class="step-line">Intrinsic impedance is <span class="math">&eta; = &radic;(&mu;/&epsilon;) = 500 &Omega;</span>, so <span class="math">E<sub>y</sub> = &minus;1000cos(&dots;) V/m</span> and <span class="math">B<sub>z</sub> = 60cos(&dots;) &mu;T</span>.</div>
         </div>
         <div class="step-item"><span class="step-label">Step 4 (P9 — Parallel-Plate Wave &amp; J_d):</span>
-          <div class="step-line">With <span class="math">&mu;<sub>r</sub> = 1, &epsilon;<sub>r</sub> = 20, &omega;</div>
-          <div class="step-line">= 10<sup>9</sup></span>, compute <span class="math">&beta;</div>
-          <div class="step-line">= 10<sup>9</sup>&radic;(&mu;<sub>0</sub> &middot;</div>
-          <div class="step-line">20&epsilon;<sub>0</sub>) = <strong>14.92 rad/m</strong></span>.</div>
-          <div class="step-line">Taking <span class="math"><span class="vec">J</span><sub>d</sub> = &minus;&part;H<sub>y</sub>/&part;z <span class="hat">a</span><sub>x</sub> = &minus;5&beta;sin(10<sup>9</sup>t &minus;</div>
-          <div class="step-line">&beta;z)<span class="hat">a</span><sub>x</sub></span> gives <strong><span class="math">&minus;74.6 sin(10<sup>9</sup>t)<span class="hat">a</span><sub>x</sub> A/m<sup>2</sup></span></strong> at <span class="math">z = 0</span>.</div>
+          <div class="step-line">With <span class="math">&mu;<sub>r</sub> = 1, &epsilon;<sub>r</sub> = 20, &omega; = 10<sup>9</sup></span>, compute <span class="math">&beta; = 10<sup>9</sup>&radic;(&mu;<sub>0</sub> &middot; 20&epsilon;<sub>0</sub>) = <strong>14.92 rad/m</strong></span>.</div>
+          <div class="step-line">Taking <span class="math"><span class="vec">J</span><sub>d</sub> = &minus;&part;H<sub>y</sub>/&part;z <span class="hat">a</span><sub>x</sub> = &minus;5&beta;sin(10<sup>9</sup>t &minus; &beta;z)<span class="hat">a</span><sub>x</sub></span> gives <strong><span class="math">&minus;74.6 sin(10<sup>9</sup>t)<span class="hat">a</span><sub>x</sub> A/m<sup>2</sup></span></strong> at <span class="math">z = 0</span>.</div>
         </div>
       </div>
     </article>
