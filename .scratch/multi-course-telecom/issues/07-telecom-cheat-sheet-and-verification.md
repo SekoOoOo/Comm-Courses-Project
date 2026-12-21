@@ -4,8 +4,8 @@
 
 **Blocked by:** 04: Telecommunication Part I lessons, 05: Telecommunication Part II lessons, 06: Telecommunication dedicated timed Exam lessons
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Telecom Master Cheat Sheet contains concise Part I & II formula/standards tables and interactive flashcards grouped by chapter/part
-- [ ] `flashcards` count and `starredFlashcardIds` in `COURSES_REGISTRY` match the HTML exactly
-- [ ] Both `fields-theory` and `telecommunication` courses and the root Main Dashboard pass `npm test` with 0 errors
+- [x] Telecom Master Cheat Sheet contains concise Part I & II formula/standards tables and interactive flashcards grouped by chapter/part
+- [x] `flashcards` count and `starredFlashcardIds` in `COURSES_REGISTRY` match the HTML exactly
+- [x] Both `fields-theory` and `telecommunication` courses and the root Main Dashboard pass `npm test` with 0 errors

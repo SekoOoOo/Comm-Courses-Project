@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Cheat Sheet — Telecommunication Systems (ELC3407)</title>
+  <title>Master Formula &amp; Standards Cheat Sheet — Telecommunication Systems (ELC3407)</title>
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../../assets/course.css">
 </head>
@@ -16,29 +16,225 @@
     <p class="kicker">Closed-Book Exam Reference &middot; Printable</p>
     <h1>Master Cheat Sheet: Telecommunication Systems (ELC3407)</h1>
     <div class="meta-row">
-      <span class="badge p1">Part I &amp; II Formulas</span>
-      <span class="badge p2">Flashcards Coming in Ticket 07</span>
+      <span class="badge p1">38 Concept &amp; Formula Flashcards</span>
+      <span class="badge p2">Part I &amp; II Quick Reference</span>
     </div>
   </header>
 
   <nav class="cheat-toc no-print" aria-label="Cheat sheet sections">
-    <a href="#flashcards">Flashcards</a>
+    <a href="#flashcards">Flashcards (38)</a>
+    <a href="#part1-rf">RF &amp; FDR</a>
+    <a href="#part1-net">NOMA / IRS / RAN / AI</a>
+    <a href="#part1-traffic">Teletraffic &amp; Switching</a>
+    <a href="#part2-tv">Analog &amp; Digital TV</a>
+    <a href="#part2-coding">Quantization &amp; Coding</a>
+    <a href="#part2-ecc">MPEG, LPC &amp; Hamming</a>
   </nav>
 
+  <!-- ==================== SECTION 1: FLASHCARDS ==================== -->
   <section id="flashcards" class="no-print">
-    <h2>1. Closed-Book Concept &amp; Formula Flashcards</h2>
-    <p>Flashcards for Part I (Wireless, RAN, AI/ML, Teletraffic, Switching) and Part II (Analog/Digital TV, Quantization, Huffman/MPEG, Hamming Codes) will be populated here.</p>
+    <h2>1. Closed-Book Core Concept &amp; Formula Flashcards</h2>
+    <p>Click any card to reveal the answer or formula. Mark <strong>Got It</strong> or <strong>Missed It</strong> — your progress is saved locally and updates the <strong>Cheat Sheet Progress</strong> and <strong>Revision Progress</strong> bars above.</p>
     <div data-flashcards="cheatsheet">
       <div class="fc-controls">
         <span class="fc-status">Got: 0 | Missed: 0</span>
         <button type="button" class="btn sm secondary fc-filter-missed">Drill Missed Only (0)</button>
         <button type="button" class="btn sm secondary fc-reset">Reset</button>
       </div>
+
+      <!-- Group 1: Part I RF / Spectrum / Interference / FDR (8 cards, 5 starred) -->
+      <div class="fc-group" data-chapter="part1-rf" data-chapter-label="Part I · RF &amp; FDR">
+        <h3 class="fc-group-title">Part I (L1): Wireless Propagation, Spectrum, Interference &amp; FDR</h3>
+        <div class="fc-grid">
+          <div class="fc-card is-starred" data-fc-id="p1rf-01" data-star="true"><div><div class="fc-front">SINR Definition</div></div><div class="fc-back"><span class="math">SINR = <span class="frac"><span class="num">S</span><span class="den">I + N</span></span></span> (Signal to Interference plus Noise Ratio)</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1rf-02" data-star="true"><div><div class="fc-front">Frequency Dependent Rejection (FDR)</div></div><div class="fc-back">Rejects unwanted interfering signal power using the overlap of transmitter emission spectrum and receiver filter selectivity.</div></div>
+          <div class="fc-card" data-fc-id="p1rf-03"><div><div class="fc-front">ITU vs. NTRA</div></div><div class="fc-back"><strong>ITU</strong>: international spectrum &amp; standards body.<br><strong>NTRA</strong>: Egypt&rsquo;s national telecom regulator.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1rf-04" data-star="true"><div><div class="fc-front">Multipath Deep Fading Cause</div></div><div class="fc-back">Destructive superposition of LOS, reflected, and scattered paths with different delays (&tau;<sub>1</sub>, &tau;<sub>2</sub>, &tau;<sub>3</sub>).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1rf-05" data-star="true"><div><div class="fc-front">CCI vs. ACI</div></div><div class="fc-back"><strong>CCI</strong>: same-frequency reuse interference.<br><strong>ACI</strong>: spectral leakage from neighboring frequency channels.</div></div>
+          <div class="fc-card" data-fc-id="p1rf-06"><div><div class="fc-front">In-Band vs. Out-of-Band Emission</div></div><div class="fc-back"><strong>In-Band</strong>: unwanted emission inside assigned BW.<br><strong>Out-of-Band</strong>: emission just outside assigned BW (causes ACI).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1rf-07" data-star="true"><div><div class="fc-front">In-Band Full-Duplex (IBFD) Challenge</div></div><div class="fc-back">Self-interference (SI) from own TX leaks directly into co-channel RX, requiring analog + digital cancellation.</div></div>
+          <div class="fc-card" data-fc-id="p1rf-08"><div><div class="fc-front">Radio Relay Link Use</div></div><div class="fc-back">Line-of-sight microwave point-to-point hops connecting core nodes, remote towers, or backhaul across distance.</div></div>
+        </div>
+      </div>
+
+      <!-- Group 2: Part I NOMA / IRS / RAN / AI (7 cards, 4 starred) -->
+      <div class="fc-group" data-chapter="part1-net" data-chapter-label="Part I · NOMA/IRS/AI">
+        <h3 class="fc-group-title">Part I (L2–L3): NOMA, IRS, RAN Architecture &amp; AI/ML</h3>
+        <div class="fc-grid">
+          <div class="fc-card is-starred" data-fc-id="p1net-01" data-star="true"><div><div class="fc-front">Power-Domain NOMA Principle</div></div><div class="fc-back">Superimposes users on the same freq/time/BW with different power levels; receiver decodes using <strong>SIC</strong> (Successive Interference Cancellation).</div></div>
+          <div class="fc-card" data-fc-id="p1net-02"><div><div class="fc-front">Spatial Multiplexing</div></div><div class="fc-back">Transmits independent data streams simultaneously over separate spatial beams on the same frequency and time slot.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1net-03" data-star="true"><div><div class="fc-front">IRS Received Signal Model</div></div><div class="fc-back"><span class="math">Y<sub>received</sub> = h<sub>r</sub>P<sub>r</sub> + h<sub>d</sub>P<sub>d</sub></span> (reflected IRS path via PIN-diode phase shifts + direct path).</div></div>
+          <div class="fc-card" data-fc-id="p1net-04"><div><div class="fc-front">Typical RAN Split: BBU vs. RRU</div></div><div class="fc-back"><strong>BBU</strong>: baseband processing (centralized).<br><strong>RRU</strong>: RF conversion &amp; amplification near the antenna.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1net-05" data-star="true"><div><div class="fc-front">Pilot-Based Channel Model &amp; LS Cost</div></div><div class="fc-back"><span class="math">y = Sh + n</span>;&nbsp; <span class="math">J(w) = &Vert;Y &minus; Sh&Vert;<sup>2</sup></span> (minimize squared error between received &amp; pilot-modeled signal).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1net-06" data-star="true"><div><div class="fc-front">Supervised vs. Unsupervised vs. RL</div></div><div class="fc-back"><strong>Supervised</strong>: labeled data.<br><strong>Unsupervised</strong>: unlabeled correlation/clustering.<br><strong>RL</strong>: agent, state S<sub>t</sub>, action, reward/penalty.</div></div>
+          <div class="fc-card" data-fc-id="p1net-07"><div><div class="fc-front">CNN / Autoencoder in Wireless PHY</div></div><div class="fc-back">Used for channel estimation, feature extraction, equalization, and direct end-to-end symbol detection.</div></div>
+        </div>
+      </div>
+
+      <!-- Group 3: Part I Teletraffic / Switching / Forecasting (8 cards, 5 starred) -->
+      <div class="fc-group" data-chapter="part1-traffic" data-chapter-label="Part I · Teletraffic">
+        <h3 class="fc-group-title">Part I (L4): Teletraffic, Erlang-B, Switching &amp; Demand Forecasting</h3>
+        <div class="fc-grid">
+          <div class="fc-card is-starred" data-fc-id="p1tr-01" data-star="true"><div><div class="fc-front">Traffic Intensity (Erlangs)</div></div><div class="fc-back"><span class="math">A = &lambda; &middot; h = &lambda; / &mu;</span> (call arrival rate &times; mean holding time).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1tr-02" data-star="true"><div><div class="fc-front">Erlang-B Blocking Formula B(A, n)</div></div><div class="fc-back"><span class="math">B(A, n) = <span class="frac"><span class="num">A<sup>n</sup>/n!</span><span class="den">&Sigma;<sub>k=0..n</sub> A<sup>k</sup>/k!</span></span></span> (M/M/n loss system, blocked calls cleared).</div></div>
+          <div class="fc-card" data-fc-id="p1tr-03"><div><div class="fc-front">Subscriber Distribution Hierarchy</div></div><div class="fc-back">Local Exchange (LE) &rarr; MDF &rarr; Feeder Cable &rarr; Cabinet / Pillar &rarr; Distribution Cable &rarr; Distribution Box &rarr; Drop Wire.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1tr-04" data-star="true"><div><div class="fc-front">Single-Stage Matrix Crosspoints</div></div><div class="fc-back"><span class="math">C = N<sup>2</sup></span> crosspoints for N&times;N non-blocking space switch (grows quadratically).</div></div>
+          <div class="fc-card" data-fc-id="p1tr-05"><div><div class="fc-front">3-Stage Space Switch (3-SSS)</div></div><div class="fc-back">Reduces crosspoints vs. single-stage N<sup>2</sup>; non-blocking when internal links satisfy Clos condition <span class="math">k &ge; 2n &minus; 1</span>.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1tr-06" data-star="true"><div><div class="fc-front">SPC Exchange Main Blocks</div></div><div class="fc-back">Call store register, common control processing unit, and program control memory (software-driven switching).</div></div>
+          <div class="fc-card" data-fc-id="p1tr-07"><div><div class="fc-front">SSN-7 &amp; SIGTRAN</div></div><div class="fc-back"><strong>SSN-7</strong>: common-channel signaling for call setup/control.<br><strong>SIGTRAN</strong>: transports SSN-7 signaling over IP networks.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p1tr-08" data-star="true"><div><div class="fc-front">3 Telephone Demand Forecasting Models</div></div><div class="fc-back">Industrial (linear): <span class="math">Y<sub>t</sub> = M + bt</span><br>Business (exp): <span class="math">Y<sub>k</sub> = M(1+b)<sup>k&minus;1</sup> &approx; Me<sup>bt</sup></span><br>Residential (logistic): <span class="math">Y<sub>t</sub> = <span class="frac"><span class="num">S</span><span class="den">1 + e<sup>&minus;(t&minus;t<sub>0</sub>)</sup></span></span></span></div></div>
+        </div>
+      </div>
+
+      <!-- Group 4: Part II Analog & Digital TV (7 cards, 4 starred) -->
+      <div class="fc-group" data-chapter="part2-tv" data-chapter-label="Part II · TV Systems">
+        <h3 class="fc-group-title">Part II (L5–L6): Analog TV, Scanning &amp; Digital TV Standards</h3>
+        <div class="fc-grid">
+          <div class="fc-card is-starred" data-fc-id="p2tv-01" data-star="true"><div><div class="fc-front">Analog TV Modulation Types</div></div><div class="fc-back">Video: <strong>VSB-AM</strong> (saves BW, simple RX).<br>Audio: <strong>FM</strong> (better noise immunity).</div></div>
+          <div class="fc-card" data-fc-id="p2tv-02"><div><div class="fc-front">Why Interlaced Scanning?</div></div><div class="fc-back">Splits each frame into 2 fields (odd/even lines) to double perceived field rate, eliminating flicker without doubling video BW.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2tv-03" data-star="true"><div><div class="fc-front">625-Line System Timing</div></div><div class="fc-back">Frame: 40 ms (25 fps). Field: 20 ms (50 Hz).<br>Total line: <strong>64 &mu;s</strong> (52 &mu;s active + 12 &mu;s blanking).</div></div>
+          <div class="fc-card" data-fc-id="p2tv-04"><div><div class="fc-front">Analog TV Carriers (P, C, S)</div></div><div class="fc-back"><strong>P</strong>: Picture (video) carrier.<br><strong>C</strong>: Color (chrominance) subcarrier.<br><strong>S</strong>: Sound (audio) FM carrier.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2tv-05" data-star="true"><div><div class="fc-front">Major DTV Broadcast Standards</div></div><div class="fc-back"><strong>DVB</strong> (Europe/Egypt), <strong>ATSC</strong> (North America), <strong>ISDB</strong> (Japan/Latin America).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2tv-06" data-star="true"><div><div class="fc-front">Raw Uncompressed Video Bit Rate</div></div><div class="fc-back"><span class="math">R<sub>b</sub> = W &times; H &times; fps &times; bits/pixel</span> (24 bpp for 8-bit RGB).</div></div>
+          <div class="fc-card" data-fc-id="p2tv-07"><div><div class="fc-front">DTV Middleware Layers</div></div><div class="fc-back">Applications &rarr; API &rarr; Middleware / App Manager &rarr; System Resources / Hardware.</div></div>
+        </div>
+      </div>
+
+      <!-- Group 5: Part II Quantization, Huffman, MPEG, LPC & Hamming (8 cards, 5 starred) -->
+      <div class="fc-group" data-chapter="part2-coding" data-chapter-label="Part II · Coding &amp; ECC">
+        <h3 class="fc-group-title">Part II (L7–L9): Quantization, Source Coding, MPEG-TS, LPC &amp; Hamming</h3>
+        <div class="fc-grid">
+          <div class="fc-card is-starred" data-fc-id="p2cd-01" data-star="true"><div><div class="fc-front">Sinusoidal Uniform Quantizer SQNR</div></div><div class="fc-back"><span class="math">SQNR<sub>dB</sub> = 6.02 n + 1.76 dB</span> (for n-bit uniform quantizer, full-scale sinusoid).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2cd-02" data-star="true"><div><div class="fc-front">Gaussian Uniform SQNR (P<sub>ov</sub> &lt; 1%)</div></div><div class="fc-back"><span class="math">SQNR<sub>dB</sub> &approx; 6.02 n &minus; 7.2 dB</span> (using 4&sigma; loading factor, ~3.45–4&sigma;).</div></div>
+          <div class="fc-card" data-fc-id="p2cd-03"><div><div class="fc-front">MMSE vs. Max-Entropy Quantizer</div></div><div class="fc-back"><strong>MMSE (Lloyd-Max)</strong>: minimizes distortion (highest SQNR).<br><strong>Max-Entropy</strong>: equal output probabilities (maximizes H(Y)).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2cd-04" data-star="true"><div><div class="fc-front">Entropy &amp; Huffman Efficiency</div></div><div class="fc-back"><span class="math">H = &minus;&Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</span> (bits/sym);&nbsp; <span class="math">&eta; = <span class="frac"><span class="num">H</span><span class="den">L<sub>avg</sub></span></span></span>.</div></div>
+          <div class="fc-card" data-fc-id="p2cd-05"><div><div class="fc-front">Stereo CD Audio Raw Bit Rate</div></div><div class="fc-back"><span class="math">2 &times; 44.1 kHz &times; 16 bits = 1.4112 Mbps</span> (vs. 128 kbps MP3 &rarr; ~11:1 ratio).</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2cd-06" data-star="true"><div><div class="fc-front">MPEG Transport Stream (TS) Packet</div></div><div class="fc-back">Fixed <strong>188 bytes</strong> (4-byte header + 184-byte payload; 1,504 bits/packet).</div></div>
+          <div class="fc-card" data-fc-id="p2cd-07"><div><div class="fc-front">LPC 20 ms Speech Frame Parameters</div></div><div class="fc-back">54 bits/20 ms = <strong>2.7 kbps</strong> (pitch 7 b, V/UV 1 b, gain 5 b, LPC coeff 41 b) &rarr; ~23.7 lines per 64 kbps PCM channel.</div></div>
+          <div class="fc-card is-starred" data-fc-id="p2cd-08" data-star="true"><div><div class="fc-front">Hamming (n, k) Code Properties</div></div><div class="fc-back"><span class="math">n = 2<sup>r</sup>&minus;1</span>, <span class="math">k = n&minus;r</span>, rate <span class="math">R<sub>c</sub> = k/n</span>. Single-error-correcting (<span class="math">d<sub>min</sub> = 3</span>, <span class="math">t = 1</span>). Ex: (31,26) has r=5.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: PART I RF & FDR ==================== -->
+  <section id="part1-rf">
+    <h2>2. Part I (L1): Spectrum Management, Interference &amp; FDR</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Concept / Metric</th><th>Formula / Definition</th><th>Exam Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Multipath Fading</strong></td><td>Superposition of LOS + scattered paths (&tau;<sub>1</sub>, &tau;<sub>2</sub>, &tau;<sub>3</sub>)</td><td>Constructive &rarr; peak; destructive &rarr; deep fade</td></tr>
+          <tr><td><strong>ITU / NTRA</strong></td><td>Global (ITU) &amp; Egypt national (NTRA) regulators</td><td>Allocate bands, prevent harmful interference</td></tr>
+          <tr><td><strong>SINR</strong></td><td><span class="math">S / (I + N)</span></td><td>Primary link quality metric for BER &amp; QoS</td></tr>
+          <tr><td><strong>CCI vs. ACI</strong></td><td>Co-channel (same f) vs. Adjacent-channel (out-of-band)</td><td>Mitigate with reuse distance, guard bands &amp; filtering</td></tr>
+          <tr><td><strong>FDR</strong></td><td>Frequency Dependent Rejection (TX spectrum &cap; RX filter)</td><td>Determines interference protection ratio vs. &Delta;f</td></tr>
+          <tr><td><strong>In-Band Full-Duplex</strong></td><td>Simultaneous TX/RX on same frequency &amp; time</td><td>Limited by self-interference (SI); needs cancellation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: PART I NOMA/IRS/RAN/AI ==================== -->
+  <section id="part1-net">
+    <h2>3. Part I (L2–L3): NOMA, IRS, RAN &amp; AI/ML Channel Estimation</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Topic</th><th>Key Formula / Architecture</th><th>Role / Distinction</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>NOMA + Spatial Mux</strong></td><td>Same freq/time/BW, power-domain superposition</td><td>Receiver applies SIC to separate users</td></tr>
+          <tr><td><strong>IRS (PIN Diodes)</strong></td><td><span class="math">Y<sub>received</sub> = h<sub>r</sub>P<sub>r</sub> + h<sub>d</sub>P<sub>d</sub></span></td><td>Programmable reflections enhance space diversity</td></tr>
+          <tr><td><strong>Typical vs. Basic RAN</strong></td><td>RF TX &middot; BBU (Baseband) &middot; RRU (Remote Radio)</td><td>Separates baseband &amp; RF; connects to Core Node</td></tr>
+          <tr><td><strong>ML Paradigms</strong></td><td>Supervised (labeled), Unsupervised (trends), RL (S<sub>t</sub>, action, reward)</td><td>RL agent interacts with wireless environment</td></tr>
+          <tr><td><strong>Pilot LS Estimation</strong></td><td><span class="math">y = Sh + n</span>;&nbsp; <span class="math">J(w) = &Vert;Y &minus; Sh&Vert;<sup>2</sup></span></td><td>CNN/autoencoders also perform direct detection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: PART I TELETRAFFIC & SWITCHING ==================== -->
+  <section id="part1-traffic">
+    <h2>4. Part I (L4): Teletraffic, Switching &amp; Demand Forecasting</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Topic</th><th>Formula / Hierarchy</th><th>Key Exam Check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Traffic Intensity</strong></td><td><span class="math">A = &lambda; &middot; h</span> (Erlangs)</td><td>M/M/k loss system; GoS = blocking probability</td></tr>
+          <tr><td><strong>Erlang-B</strong></td><td><span class="math">B(A,n) = (A<sup>n</sup>/n!) / &Sigma;<sub>k=0..n</sub>(A<sup>k</sup>/k!)</span></td><td>Blocked calls cleared (no queue)</td></tr>
+          <tr><td><strong>Subscriber Network</strong></td><td>LE &rarr; MDF &rarr; Feeder &rarr; Cabinet &rarr; Pillar &rarr; Dist. Box</td><td>Final segment to subscriber is the drop wire</td></tr>
+          <tr><td><strong>SPC &amp; Switching</strong></td><td>1-stage: <span class="math">N<sup>2</sup></span> crosspoints; 3-SSS &amp; TST</td><td>3-SSS lowers crosspoints; SPC uses call store + CPU</td></tr>
+          <tr><td><strong>Industrial Forecast</strong></td><td><span class="math">Y<sub>t</sub> = M + bt</span></td><td>Linear growth model</td></tr>
+          <tr><td><strong>Business Forecast</strong></td><td><span class="math">Y<sub>k</sub> = M(1+b)<sup>k&minus;1</sup> &approx; Me<sup>bt</sup></span></td><td>Exponential growth model</td></tr>
+          <tr><td><strong>Residential Forecast</strong></td><td><span class="math">Y<sub>t</sub> = S / (1 + e<sup>&minus;(t&minus;t<sub>0</sub>)</sup>)</span></td><td>Logistic S-curve saturation at S</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: PART II ANALOG & DIGITAL TV ==================== -->
+  <section id="part2-tv">
+    <h2>5. Part II (L5–L6): Analog TV Timing &amp; Digital TV Standards</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Parameter / Standard</th><th>Value / Specification</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>625-Line System (PAL)</strong></td><td>25 fps, 50 fields/s, 40 ms frame, 20 ms field</td><td>64 &mu;s line = 52 &mu;s active + 12 &mu;s blanking</td></tr>
+          <tr><td><strong>525-Line System (NTSC)</strong></td><td>30 fps, 60 fields/s, 4:3 aspect ratio</td><td>63.5 &mu;s line; interlaced to cut flicker</td></tr>
+          <tr><td><strong>Modulation &amp; Carriers</strong></td><td>Video: <strong>VSB-AM</strong> (P); Color: C; Audio: <strong>FM</strong> (S)</td><td>VSB saves BW; FM resists impulse noise</td></tr>
+          <tr><td><strong>DTV Standards</strong></td><td><strong>DVB</strong> (Europe/Egypt), <strong>ATSC</strong> (USA), <strong>ISDB</strong> (Japan)</td><td>Middleware: Apps &rarr; API &rarr; App Mgr &rarr; Resources</td></tr>
+          <tr><td><strong>Raw Video Bit Rate</strong></td><td><span class="math">R<sub>b</sub> = W &times; H &times; fps &times; 24</span> (8-bit RGB)</td><td>SDTV &ll; HDTV (1080p) &ll; UHDTV (4K)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: PART II QUANTIZATION & SOURCE CODING ==================== -->
+  <section id="part2-coding">
+    <h2>6. Part II (L7–L8): Quantization, SQNR &amp; Huffman Coding</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Formula / Concept</th><th>Expression</th><th>Exam Trap / Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sinusoid Uniform SQNR</strong></td><td><span class="math">SQNR<sub>dB</sub> = 6.02 n + 1.76 dB</span></td><td>Full-scale sinusoid, n bits/sample</td></tr>
+          <tr><td><strong>Gaussian Uniform SQNR</strong></td><td><span class="math">SQNR<sub>dB</sub> &approx; 6.02 n &minus; 7.2 dB</span></td><td>For overload probability P<sub>ov</sub> &lt; 1%</td></tr>
+          <tr><td><strong>Quantizer Types</strong></td><td>Uniform &middot; MMSE (Lloyd-Max) &middot; Max-Entropy</td><td>MMSE maximizes SQNR; Max-Entropy maximizes H(Y)</td></tr>
+          <tr><td><strong>Source Entropy</strong></td><td><span class="math">H = &minus;&Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</span> bits/symbol</td><td>Lower bound on average codeword length</td></tr>
+          <tr><td><strong>Huffman Efficiency</strong></td><td><span class="math">&eta; = H / L<sub>avg</sub></span>, where <span class="math">L<sub>avg</sub> = &Sigma; p<sub>i</sub> l<sub>i</sub></span></td><td>Optimal prefix-free binary code</td></tr>
+          <tr><td><strong>Stereo CD Audio Rate</strong></td><td><span class="math">2 &times; 44.1 kHz &times; 16 = 1.4112 Mbps</span></td><td>128 kbps MP3 &rarr; ~11:1 compression ratio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7: PART II MPEG, LPC & HAMMING ==================== -->
+  <section id="part2-ecc">
+    <h2>7. Part II (L8–L9): MPEG-TS, LPC Speech &amp; Hamming ECC</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>System</th><th>Key Numbers / Formulas</th><th>Sheet 3 Verification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>MPEG-TS Packet</strong></td><td>188 bytes = 1,504 bits (4 B header + 184 B payload)</td><td>20 Mbps &times; 2 hr = 144 Gb &rarr; 95.74&times;10<sup>6</sup> packets</td></tr>
+          <tr><td><strong>LPC Speech Encoder</strong></td><td>20 ms frame: pitch (7) + V/UV (1) + gain (5) + coeffs (41) = 54 b</td><td>54 b / 0.02 s = <strong>2.7 kbps</strong> (~23.7 lines/64k PCM)</td></tr>
+          <tr><td><strong>Hamming (n, k) Code</strong></td><td><span class="math">n = 2<sup>r</sup>&minus;1</span>, <span class="math">k = n&minus;r</span>, <span class="math">d<sub>min</sub> = 3</span>, <span class="math">t = 1</span></td><td>(31,26): r=5, R<sub>c</sub>=26/31; QPSK E<sub>b</sub>/N<sub>0</sub>=10 dB</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <footer class="lesson-footer">
-    <p>Telecommunication Systems (ELC3407) · Master Cheat Sheet Shell</p>
+    <p>Telecommunication Systems (ELC3407) &middot; Master Cheat Sheet &middot; 38 Flashcards (23 Starred)</p>
   </footer>
 </main>
 

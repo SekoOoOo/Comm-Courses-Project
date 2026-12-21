@@ -53,7 +53,21 @@
       title: "Telecommunication Systems",
       subtitle: "Part I & Part II · RF, TV, MPEG & Error Control",
       brand: "Telecom Exam Sprint",
-      cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", brand: "Telecom Exam Sprint", title: "Master Cheat Sheet", subtitle: "Part I & II formulas, standards & flashcards", flashcards: 0, starredFlashcardIds: [] },
+      cheatSheet: {
+        file: "master-cheat-sheet.html",
+        navLabel: "Cheat Sheet",
+        brand: "Telecom Exam Sprint",
+        title: "Master Cheat Sheet",
+        subtitle: "Part I & II formulas, standards & 38 interactive flashcards",
+        flashcards: 38,
+        starredFlashcardIds: [
+          "p1rf-01", "p1rf-02", "p1rf-04", "p1rf-05", "p1rf-07",
+          "p1net-01", "p1net-03", "p1net-05", "p1net-06",
+          "p1tr-01", "p1tr-02", "p1tr-04", "p1tr-06", "p1tr-08",
+          "p2tv-01", "p2tv-03", "p2tv-05", "p2tv-06",
+          "p2cd-01", "p2cd-02", "p2cd-04", "p2cd-06", "p2cd-08"
+        ]
+      },
       lessons: [
         { file: "0001-wireless-spectrum-interference.html",   navLabel: "L1", brand: "Telecom Exam Sprint · Lesson 1 of 9", title: "Wireless Spectrum, Interference & FDR",              subtitle: "Multipath fading, ITU/NTRA spectrum management, CCI/ACI, In-Band FDR & radio relay", regular: 4, starred: 2, isExam: false },
         { file: "0002-noma-irs-ran-access.html",              navLabel: "L2", brand: "Telecom Exam Sprint · Lesson 2 of 9", title: "NOMA, IRS, RAN & Last Mile Networks",                subtitle: "Power-domain NOMA & SIC, spatial multiplexing, IRS with PIN diodes, split RAN & last mile", regular: 3, starred: 2, isExam: false },
