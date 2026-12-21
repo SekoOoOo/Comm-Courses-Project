@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: DTV Standards, Resolution &amp; Video Bandwidth — Telecommunication Part II</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part II &middot; Television Systems &middot; Lecture 2, Sheet 2 Q1–Q2 &amp; Midterm B59</p>
+    <h1>DTV Standards, Screen Geometry &amp; Video Bandwidth</h1>
+    <div class="meta-row">
+      <span class="badge p1">2 Resolution Drills</span>
+      <span class="badge p2">1 Bandwidth Drill</span>
+      <span class="badge">1 Architecture Drill</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="concept-1">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Convert diagonal size to width and height using the aspect ratio:</strong> For aspect ratio <code>a:b</code> and diagonal <code>D</code>, use <code>W = D × a / √(a² + b²)</code> and <code>H = D × b / √(a² + b²)</code>. For 4:3 the denominator is exactly <code>5</code>; for 16:9 it is <code>√337 ≈ 18.358</code>.</li>
+        <li><strong>Apply the Kell factor for vertical resolution:</strong> Discrete scan lines slightly reduce effective vertical detail, so <code>N_V = k × N_active</code> with <code>k ≈ 0.7</code>. For a 525-line system, use <code>N_active ≈ 485</code> lines.</li>
+        <li><strong>Match horizontal to vertical pixel pitch:</strong> For square pixels (equal H and V resolution in lines/mm), multiply vertical resolution by the aspect ratio: <code>N_H = N_V × (W / H)</code>. This gives the required pixels per active line.</li>
+        <li><strong>Compute raw RGB video bit rate directly:</strong> <code>R_raw = W_px × H_px × f_fps × b_pp</code> where 8-bit RGB uses <code>b_pp = 3 × 8 = 24 bits/pixel</code>. Always state units clearly in Mbps or Gbps so the need for MPEG/H.264 compression is obvious.</li>
+        <li><strong>Know the three DTV standards &amp; middleware layers:</strong> DVB (Europe/Egypt), ATSC (North America), and ISDB (Japan). Receiver software stacks separate hardware <em>Resources</em> from <em>Middleware / App Manager</em>, standardized <em>APIs</em>, and interactive <em>Applications</em>.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Screen Geometry &amp; Raw Rate</h3>
+        <div class="eq-block">
+          <span class="math">W = D &middot; a / &radic;(a<sup>2</sup>+b<sup>2</sup>)</span>,&nbsp;&nbsp;
+          <span class="math">H = D &middot; b / &radic;(a<sup>2</sup>+b<sup>2</sup>)</span><br>
+          <span class="math">N<sub>V</sub> = k &middot; N<sub>active</sub></span>,&nbsp;&nbsp;
+          <span class="math">N<sub>H</sub> = N<sub>V</sub> &middot; (W/H)</span><br>
+          <span class="math">R<sub>raw</sub> = W<sub>px</sub> &times; H<sub>px</sub> &times; f<sub>fps</sub> &times; 24 bps</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Standard DTV Formats (30 fps, 24 b/px RGB)</h3>
+        <ul>
+          <li><strong>SDTV (480p):</strong> 720 &times; 480 &rarr; <strong>248.8 Mbps</strong></li>
+          <li><strong>HDTV (1080p):</strong> 1920 &times; 1080 &rarr; <strong>1.493 Gbps</strong></li>
+          <li><strong>UHDTV (4K):</strong> 3840 &times; 2160 &rarr; <strong>5.972 Gbps</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Sheet 2 &amp; Midterm B59 Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 2 Q1 &middot; 40-in 4:3, 525-Line TV</span>
+      </div>
+      <p>A 40-inch diagonal television has a 4:3 aspect ratio and uses a 525-line system with <code>485</code> active lines and Kell factor <code>k = 0.7</code>. Find its width, height, effective vertical resolution, and required pixels per line for equal horizontal and vertical resolution.</p>
+      <div class="num-check" data-num-check data-answer="32" data-tol="2" data-unit="in">
+        <label>(a) Screen width W:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">in</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="24" data-tol="2" data-unit="in">
+        <label>(b) Screen height H:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">in</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="340" data-tol="2" data-unit="lines">
+        <label>(c) Vertical resolution N_V:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="453" data-tol="2" data-unit="pixels">
+        <label>(d) Horizontal pixels per line N_H:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">pixels</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Dimensions):</span>
+          <div class="step-line">For a 4:3 aspect ratio, <code>√(4² + 3²) = 5</code>. Thus <code>W = 40 × (4/5) = <strong>32 in</strong></code> and <code>H = 40 × (3/5) = <strong>24 in</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Vertical Resolution with Kell Factor):</span>
+          <div class="step-line">Discrete scan lines reduce effective vertical detail by the Kell factor <code>k = 0.7</code>, so <code>N_V = 0.7 × 485 = 339.5 ≈ <strong>340 lines</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Horizontal Pixels for Square Pitch):</span>
+          <div class="step-line">For equal horizontal and vertical resolution (square pixels), scale by the aspect ratio: <code>N_H = 339.5 × (4/3) = 452.7 ≈ <strong>453 pixels/line</strong></code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Sheet 2 Q2 &middot; 40-in 16:9 HDTV Geometry</span>
+      </div>
+      <p>Repeat the screen dimension calculation for a 40-inch diagonal 16:9 HDTV display and compare the viewing area to the 40-inch 4:3 screen.</p>
+      <div class="num-check" data-num-check data-answer="34.86" data-tol="2" data-unit="in">
+        <label>(a) Width W (16:9):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">in</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="19.61" data-tol="2" data-unit="in">
+        <label>(b) Height H (16:9):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">in</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Aspect-Ratio Scale Factor):</span>
+          <div class="step-line">For a 16:9 widescreen display, compute the diagonal factor <code>√(16² + 9²) = √(256 + 81) = √337 ≈ 18.358</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Width &amp; Height):</span>
+          <div class="step-line">Scale the 40-in diagonal: <code>W = 40 × 16 / 18.358 = <strong>34.86 in</strong></code> and <code>H = 40 × 9 / 18.358 = <strong>19.61 in</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Area Comparison):</span>
+          <div class="step-line">The 4:3 area is <code>32 × 24 = 768 in²</code> while the 16:9 area is <code>34.86 × 19.61 = 683.6 in²</code>. At equal diagonal size, 16:9 is wider for cinematic immersion but has ~11% less total area.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Midterm B59 Part II &middot; SDTV / HDTV / UHDTV Raw Bandwidth</span>
+      </div>
+      <p>Calculate the uncompressed raw bit rate (8-bit RGB = 24 bits/pixel, 30 frames/s) for (a) SDTV (720&times;480), (b) HDTV (1920&times;1080), and (c) UHDTV (3840&times;2160). Comment on why compression is mandatory.</p>
+      <div class="num-check" data-num-check data-answer="248.8" data-tol="2" data-unit="Mbps">
+        <label>(a) SDTV raw rate:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">Mbps</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="1.493" data-tol="2" data-unit="Gbps">
+        <label>(b) HDTV raw rate:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">Gbps</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="5.972" data-tol="2" data-unit="Gbps">
+        <label>(c) UHDTV raw rate:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">Gbps</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (SDTV &amp; HDTV Raw Bit Rates):</span>
+          <div class="step-line">SDTV: <code>720 × 480 × 30 × 24 = 248,832,000 bps ≈ <strong>248.8 Mbps</strong></code>.</div>
+          <div class="step-line">HDTV: <code>1920 × 1080 × 30 × 24 = 1,492,992,000 bps ≈ <strong>1.493 Gbps</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (UHDTV / 4K Raw Bit Rate):</span>
+          <div class="step-line">UHDTV doubles both horizontal and vertical pixel counts relative to HDTV, so the bit rate quadruples: <code>3840 × 2160 × 30 × 24 = <strong>5.972 Gbps</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Why Compression Is Mandatory):</span>
+          <div class="step-line">A standard 6–8 MHz broadcast RF channel supports roughly 20–30 Mbps. Uncompressed video exceeds channel capacity by 10&times; to 200&times;, so MPEG-2/H.264/HEVC compression and chroma subsampling (4:2:0) are essential.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 2 &middot; DTV Middleware Architecture</span>
+      </div>
+      <p>Draw and briefly explain the four stacked software layers of a Digital TV (DTV) set-top-box middleware architecture.</p>
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 360 160" width="360" height="160" role="img" aria-label="DTV Middleware 4-layer stack">
+          <rect x="60" y="14" width="240" height="28" rx="4" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb"/>
+          <text x="180" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Applications (EPG, Interactive TV)</text>
+          <rect x="60" y="48" width="240" height="26" rx="4" fill="#0ea5e9" fill-opacity="0.2" stroke="#0ea5e9"/>
+          <text x="180" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">API (Standard Interface)</text>
+          <rect x="60" y="80" width="240" height="32" rx="4" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b"/>
+          <text x="180" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Middleware / Application Manager</text>
+          <rect x="60" y="118" width="240" height="28" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/>
+          <text x="180" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Resources (Tuner, Decoder, OS, HW)</text>
+        </svg>
+      </figure>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Resources Layer):</span>
+          <div class="step-line">Provides the underlying hardware platform—RF tuner, channel demodulator, MPEG/H.264 hardware decoder, memory, and real-time OS (RTOS) device drivers.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Middleware / Application Manager):</span>
+          <div class="step-line">Sits above hardware to decouple software from vendor-specific chipsets, managing application lifecycle, graphics compositing, and broadcast signaling.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (API &amp; Applications Layers):</span>
+          <div class="step-line">Exposes standardized interfaces (e.g., MHP/DVB) so portable interactive applications—such as Electronic Program Guides (EPGs) and teletext—run on any certified receiver.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Television System_2.pdf</code>, <code>sheet 2 2026.pdf</code> (Q1–Q2), &amp; <code>1st midterm 3rd year b59.pdf</code>.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

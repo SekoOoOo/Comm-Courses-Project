@@ -7,39 +7,120 @@
 (function (root) {
   "use strict";
 
-  var COURSE_TOPOLOGY = {
-    cheatSheet: {
-      file: "master-cheat-sheet.html",
-      navLabel: "Cheat Sheet",
+  var COURSES_REGISTRY = [
+    {
+      slug: "fields-theory",
+      status: "active",
+      storagePrefix: "em",
+      code: "ELC34xx",
+      title: "Fields Theory (Electromagnetics)",
+      subtitle: "Ch. 6–9 · Batch 62 · Electrostatics, Magnetostatics & Maxwell",
       brand: "EM Exam Sprint · Ch. 6–9",
-      title: "Master Cheat Sheet",
-      subtitle: "Ch. 2–9 formulas & 48 interactive flashcards",
-      flashcards: 48,
-      starredFlashcardIds: [
-        "ch25-01", "ch25-02", "ch25-03", "ch25-04", "ch25-05",
-        "ch6-03",  "ch6-04",  "ch6-05",  "ch6-06",  "ch6-07", "ch6-08",
-        "ch6-10",  "ch6-11",  "ch6-12",  "ch6-13",  "ch6-15", "ch6-16", "ch6-17",
-        "ch7-01",  "ch7-02",  "ch7-03",  "ch7-04",  "ch7-05", "ch7-06", "ch7-08", "ch7-09",
-        "ch8-01",  "ch8-02",  "ch8-04",  "ch8-05",
-        "ch9-01",  "ch9-02",  "ch9-04",  "ch9-05"
+      hubBrand: "EM Exam Sprint · Course Hub",
+      expectedFlashcardChapters: ["ch25", "ch6", "ch7", "ch8", "ch9"],
+      requireStarredOnCoreLessons: true,
+      requireSheetExamHeroBadges: true,
+      cheatSheet: {
+        file: "master-cheat-sheet.html",
+        navLabel: "Cheat Sheet",
+        brand: "EM Exam Sprint · Ch. 6–9",
+        title: "Master Cheat Sheet",
+        subtitle: "Ch. 2–9 formulas & 48 interactive flashcards",
+        flashcards: 48,
+        starredFlashcardIds: [
+          "ch25-01", "ch25-02", "ch25-03", "ch25-04", "ch25-05",
+          "ch6-03",  "ch6-04",  "ch6-05",  "ch6-06",  "ch6-07", "ch6-08",
+          "ch6-10",  "ch6-11",  "ch6-12",  "ch6-13",  "ch6-15", "ch6-16", "ch6-17",
+          "ch7-01",  "ch7-02",  "ch7-03",  "ch7-04",  "ch7-05", "ch7-06", "ch7-08", "ch7-09",
+          "ch8-01",  "ch8-02",  "ch8-04",  "ch8-05",
+          "ch9-01",  "ch9-02",  "ch9-04",  "ch9-05"
+        ]
+      },
+      lessons: [
+        { file: "0001-capacitance-energy-multidielectrics.html", navLabel: "L1",         brand: "EM Exam Sprint · Lesson 1 of 7",     title: "Capacitance, Energy & Multi-Dielectrics", subtitle: "Ch. 6.1–6.3 · Battery rules, series/parallel slabs", regular: 2, starred: 4, isExam: false },
+        { file: "0002-coaxial-spherical-capacitors.html",        navLabel: "L2",         brand: "EM Exam Sprint · Lesson 2 of 7",     title: "Coaxial & Spherical Capacitors", subtitle: "Ch. 6.4 · Cylindrical, spherical & wedge geometries", regular: 4, starred: 3, isExam: false },
+        { file: "0003-poisson-laplace.html",                     navLabel: "L3",         brand: "EM Exam Sprint · Lesson 3 of 7",     title: "Poisson & Laplace Equations", subtitle: "Ch. 6.5 · ∇V, ∇²V in 3 coordinate systems", regular: 2, starred: 3, isExam: false },
+        { file: "0004-biot-savart.html",                         navLabel: "L4",         brand: "EM Exam Sprint · Lesson 4 of 7",     title: "Biot–Savart Law", subtitle: "Ch. 7.1–7.2 · Filaments, loops, Helmholtz & disks", regular: 5, starred: 4, isExam: false },
+        { file: "0005-ampere-curl-flux-potentials.html",         navLabel: "L5",         brand: "EM Exam Sprint · Lesson 5 of 7",     title: "Ampère’s Law, Curl, Flux & Potentials", subtitle: "Ch. 7.3–7.5 · Coax, toroids, curl J & wire-loop flux", regular: 5, starred: 4, isExam: false },
+        { file: "0006-magnetic-forces-inductance-circuits.html", navLabel: "L6",         brand: "EM Exam Sprint · Lesson 6 of 7",     title: "Magnetic Forces, Inductance & Circuits", subtitle: "Ch. 8 · Lorentz force, L, M & air-gap reluctance", regular: 2, starred: 3, isExam: false },
+        { file: "0007-faraday-motional-emf-maxwell.html",        navLabel: "L7",         brand: "EM Exam Sprint · Lesson 7 of 7",     title: "Faraday, Motional EMF & Maxwell", subtitle: "Ch. 9 · Transformer/motional emf & displacement current", regular: 1, starred: 3, isExam: false },
+        { file: "0008-ch2-5-rapid-refresher.html",               navLabel: "Ch. 2–5",    brand: "EM Exam Sprint · Ch. 2–5 Refresher", title: "Ch. 2–5 Rapid Refresher", subtitle: "Part I essentials · Superposition, Gauss & boundaries", regular: 4, starred: 0, isExam: false, isRefresher: true },
+        { file: "0009-exam-final-61.html",                       navLabel: "Final 61",   brand: "EM Exam Sprint · Final 61",          title: "Final Exam 61 (Timed)", subtitle: "100 marks · 180 min · Full Part I & Part II", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
+        { file: "0010-exam-mid-62-61.html",                      navLabel: "Mids 62/61", brand: "EM Exam Sprint · Mids 62/61",        title: "Midterms 62 & 61 (Timed)", subtitle: "65 marks · 120 min · Electrostatics practice", regular: 6, starred: 0, isExam: true, totalMarks: 65,  durationMinutes: 120 }
       ]
     },
-    lessons: [
-      { file: "0001-capacitance-energy-multidielectrics.html", navLabel: "L1",         brand: "EM Exam Sprint · Lesson 1 of 7",     title: "Capacitance, Energy & Multi-Dielectrics", subtitle: "Ch. 6.1–6.3 · Battery rules, series/parallel slabs", regular: 2, starred: 4, isExam: false },
-      { file: "0002-coaxial-spherical-capacitors.html",        navLabel: "L2",         brand: "EM Exam Sprint · Lesson 2 of 7",     title: "Coaxial & Spherical Capacitors", subtitle: "Ch. 6.4 · Cylindrical, spherical & wedge geometries", regular: 4, starred: 3, isExam: false },
-      { file: "0003-poisson-laplace.html",                     navLabel: "L3",         brand: "EM Exam Sprint · Lesson 3 of 7",     title: "Poisson & Laplace Equations", subtitle: "Ch. 6.5 · ∇V, ∇²V in 3 coordinate systems", regular: 2, starred: 3, isExam: false },
-      { file: "0004-biot-savart.html",                         navLabel: "L4",         brand: "EM Exam Sprint · Lesson 4 of 7",     title: "Biot–Savart Law", subtitle: "Ch. 7.1–7.2 · Filaments, loops, Helmholtz & disks", regular: 5, starred: 4, isExam: false },
-      { file: "0005-ampere-curl-flux-potentials.html",         navLabel: "L5",         brand: "EM Exam Sprint · Lesson 5 of 7",     title: "Ampère’s Law, Curl, Flux & Potentials", subtitle: "Ch. 7.3–7.5 · Coax, toroids, curl J & wire-loop flux", regular: 5, starred: 4, isExam: false },
-      { file: "0006-magnetic-forces-inductance-circuits.html", navLabel: "L6",         brand: "EM Exam Sprint · Lesson 6 of 7",     title: "Magnetic Forces, Inductance & Circuits", subtitle: "Ch. 8 · Lorentz force, L, M & air-gap reluctance", regular: 2, starred: 3, isExam: false },
-      { file: "0007-faraday-motional-emf-maxwell.html",        navLabel: "L7",         brand: "EM Exam Sprint · Lesson 7 of 7",     title: "Faraday, Motional EMF & Maxwell", subtitle: "Ch. 9 · Transformer/motional emf & displacement current", regular: 1, starred: 3, isExam: false },
-      { file: "0008-ch2-5-rapid-refresher.html",               navLabel: "Ch. 2–5",    brand: "EM Exam Sprint · Ch. 2–5 Refresher", title: "Ch. 2–5 Rapid Refresher", subtitle: "Part I essentials · Superposition, Gauss & boundaries", regular: 4, starred: 0, isExam: false, isRefresher: true },
-      { file: "0009-exam-final-61.html",                       navLabel: "Final 61",   brand: "EM Exam Sprint · Final 61",          title: "Final Exam 61 (Timed)", subtitle: "100 marks · 180 min · Full Part I & Part II", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
-      { file: "0010-exam-mid-62-61.html",                      navLabel: "Mids 62/61", brand: "EM Exam Sprint · Mids 62/61",        title: "Midterms 62 & 61 (Timed)", subtitle: "65 marks · 120 min · Electrostatics practice", regular: 6, starred: 0, isExam: true, totalMarks: 65,  durationMinutes: 120 }
-    ]
-  };
+    {
+      slug: "telecommunication",
+      status: "active",
+      storagePrefix: "telecom",
+      code: "ELC3407",
+      title: "Telecommunication Systems",
+      subtitle: "Part I & Part II · RF, TV, MPEG & Error Control",
+      brand: "Telecom Exam Sprint",
+      expectedFlashcardChapters: ["part1-rf", "part1-net", "part1-traffic", "part2-tv", "part2-coding"],
+      requireStarredOnCoreLessons: true,
+      cheatSheet: {
+        file: "master-cheat-sheet.html",
+        navLabel: "Cheat Sheet",
+        brand: "Telecom Exam Sprint",
+        title: "Master Cheat Sheet",
+        subtitle: "Part I & II formulas, standards & 38 interactive flashcards",
+        flashcards: 38,
+        starredFlashcardIds: [
+          "p1rf-01", "p1rf-02", "p1rf-04", "p1rf-05", "p1rf-07",
+          "p1net-01", "p1net-03", "p1net-05", "p1net-06",
+          "p1tr-01", "p1tr-02", "p1tr-04", "p1tr-06", "p1tr-08",
+          "p2tv-01", "p2tv-03", "p2tv-05", "p2tv-06",
+          "p2cd-01", "p2cd-02", "p2cd-04", "p2cd-06", "p2cd-08"
+        ]
+      },
+      lessons: [
+        { file: "0001-wireless-spectrum-interference.html",   navLabel: "L1", brand: "Telecom Exam Sprint · Lesson 1 of 9", title: "Wireless Spectrum, Interference & FDR",              subtitle: "Multipath fading, ITU/NTRA spectrum management, CCI/ACI, In-Band FDR & radio relay", regular: 4, starred: 2, isExam: false },
+        { file: "0002-noma-irs-ran-access.html",              navLabel: "L2", brand: "Telecom Exam Sprint · Lesson 2 of 9", title: "NOMA, IRS, RAN & Last Mile Networks",                subtitle: "Power-domain NOMA & SIC, spatial multiplexing, IRS with PIN diodes, split RAN & last mile", regular: 3, starred: 2, isExam: false },
+        { file: "0003-ai-ml-channel-estimation.html",         navLabel: "L3", brand: "Telecom Exam Sprint · Lesson 3 of 9", title: "AI/ML & Wireless Channel Estimation",                subtitle: "Supervised/unsupervised/RL paradigms, LS pilot estimation, DNN/CNN & ML equalization", regular: 3, starred: 2, isExam: false },
+        { file: "0004-teletraffic-switching-forecasting.html",navLabel: "L4", brand: "Telecom Exam Sprint · Lesson 4 of 9", title: "Teletraffic, Switching & Forecasting",               subtitle: "Erlang-B GoS, subscriber distribution, SPC/3-SSS/TST switching & demand forecasting", regular: 3, starred: 3, isExam: false },
+        { file: "0005-analog-tv-scanning.html",               navLabel: "L5", brand: "Telecom Exam Sprint · Lesson 5 of 9", title: "Analog TV Fundamentals, Scanning & Interlacing",     subtitle: "Scanning, raster, sync pulses, 4:3 aspect ratio, VSB-AM/FM & 625-line timing (Sheet 1)", regular: 2, starred: 2, isExam: false },
+        { file: "0006-dtv-standards-bandwidth.html",          navLabel: "L6", brand: "Telecom Exam Sprint · Lesson 6 of 9", title: "DTV Standards, Screen Geometry & Video Bandwidth",   subtitle: "4:3 vs 16:9 resolution, Kell factor, SDTV/HDTV/UHDTV raw rates & middleware (Sheet 2 Q1–Q2)", regular: 2, starred: 2, isExam: false },
+        { file: "0007-sampling-quantization-sqnr.html",       navLabel: "L7", brand: "Telecom Exam Sprint · Lesson 7 of 9", title: "Sampling, Uniform/MMSE/Max-Entropy Quantization & SQNR", subtitle: "Sinusoid & Gaussian SQNR, 4-level uniform quantizer & Lloyd-Max vs max-entropy (Sheet 2 Q3–Q6)", regular: 2, starred: 1, isExam: false },
+        { file: "0008-source-coding-huffman-mpeg.html",       navLabel: "L8", brand: "Telecom Exam Sprint · Lesson 8 of 9", title: "Entropy, Huffman Coding, Audio Compression & MPEG-TS", subtitle: "Huffman trees, efficiency, CD/MP3 compression ratio & 188-byte MPEG-TS BER (Sheet 3 Q2–Q5)", regular: 2, starred: 2, isExam: false },
+        { file: "0009-lpc-error-control-hamming.html",        navLabel: "L9", brand: "Telecom Exam Sprint · Lesson 9 of 9", title: "LPC Speech Coding & Hamming Error Control Coding",   subtitle: "20 ms LPC bit rate vs 64 kbps PCM & (31,26) Hamming code over QPSK/AWGN (Sheet 3 Q6–Q7)", regular: 0, starred: 2, isExam: false },
+        { file: "0010-exam-mid-b58.html",                    navLabel: "Mid B58",   brand: "Telecom Exam Sprint · Mid B58",   title: "Midterm Exam B58 (Timed)",         subtitle: "30 marks · 60 min · FDR, IBFD & Analog TV",          regular: 4, starred: 0, isExam: true, totalMarks: 30,  durationMinutes: 60 },
+        { file: "0011-exam-mid-b59.html",                    navLabel: "Mid B59",   brand: "Telecom Exam Sprint · Mid B59",   title: "Midterm Exam B59 (Timed)",         subtitle: "30 marks · 60 min · Interference, Relay & DTV",      regular: 3, starred: 0, isExam: true, totalMarks: 30,  durationMinutes: 60 },
+        { file: "0012-exam-final-b58.html",                  navLabel: "Final B58", brand: "Telecom Exam Sprint · Final B58", title: "Final Exam B58 (Timed)",           subtitle: "100 marks · 180 min · Full Part I & Part II",        regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
+        { file: "0013-exam-final-b59.html",                  navLabel: "Final B59", brand: "Telecom Exam Sprint · Final B59", title: "Final Exam B59 & Older Part II (Timed)", subtitle: "100 marks · 180 min · RAN, Switching, Quantizers & TV", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 }
+      ]
+    },
+    { slug: "antenna", status: "coming_soon", storagePrefix: "antenna", code: "", title: "Antenna", subtitle: "Coming soon", brand: "Antenna", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "control-systems", status: "coming_soon", storagePrefix: "ctrl", code: "", title: "Control Systems", subtitle: "Coming soon", brand: "Control Systems", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "digital-electronics", status: "coming_soon", storagePrefix: "de", code: "", title: "Digital Electronics", subtitle: "Coming soon", brand: "Digital Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "opto-electronics", status: "coming_soon", storagePrefix: "opto", code: "", title: "Opto-Electronics", subtitle: "Coming soon", brand: "Opto-Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "project-management", status: "coming_soon", storagePrefix: "pm", code: "", title: "Project Management", subtitle: "Coming soon", brand: "Project Management", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] }
+  ];
 
-  var FC_STORAGE_KEY = "em_cheatsheet_fc_v1";
+  var COURSE_TOPOLOGY = COURSES_REGISTRY[0];
+
   var DARK_STORAGE_KEY = "em_dark_mode";
+
+  var SiteRoutes = {
+    toDashboard: function (pageKind) {
+      if (pageKind === "hub") return "../../index.html";
+      if (pageKind === "lesson" || pageKind === "reference") return "../../../index.html";
+      return "index.html";
+    },
+    toHub: function (pageKind) {
+      if (pageKind === "lesson" || pageKind === "reference") return "../index.html";
+      return "index.html";
+    },
+    toCourseHub: function (slug) {
+      return "courses/" + slug + "/index.html";
+    },
+    toAsset: function (pageKind, assetName) {
+      if (pageKind === "dashboard") return "assets/" + assetName;
+      if (pageKind === "hub") return "../../assets/" + assetName;
+      if (pageKind === "lesson" || pageKind === "reference") return "../../../assets/" + assetName;
+      return "assets/" + assetName;
+    }
+  };
 
   function pct(num, den) {
     if (!den) return 0;
@@ -51,6 +132,10 @@
      ------------------------------------------------------------------------ */
   function createCourseEngine(storageAdapter, topology) {
     var topo = topology || COURSE_TOPOLOGY;
+    var prefix = topo.storagePrefix || "em";
+    var solvedPrefix = prefix + "_solved_v2::";
+    var fcStorageKey = prefix + "_cheatsheet_fc_v1";
+    var timerPrefix = prefix + "_exam_timer_v1::";
     var store = storageAdapter || {
       getItem: function () { return null; },
       setItem: function () {}
@@ -101,12 +186,12 @@
     }
 
     function loadLessonState(file, legacyPathname) {
-      var v2Key = "em_solved_v2::" + file;
+      var v2Key = solvedPrefix + file;
       var data = readJSON(v2Key, null);
       if (data && typeof data === "object" && Array.isArray(data.solvedIds)) {
         return data;
       }
-      if (legacyPathname) {
+      if (prefix === "em" && legacyPathname) {
         var legacy = readJSON("em_solved::" + legacyPathname, null);
         if (legacy && typeof legacy === "object") {
           var ids = Object.keys(legacy).filter(function (k) { return !!legacy[k]; });
@@ -160,7 +245,7 @@
         earnedMarks: earnedMarks,
         totalMarks: totalMarks
       };
-      writeJSON("em_solved_v2::" + file, state);
+      writeJSON(solvedPrefix + file, state);
       return state;
     }
 
@@ -328,7 +413,7 @@
     }
 
     function loadFlashcardState() {
-      var data = readJSON(FC_STORAGE_KEY, null);
+      var data = readJSON(fcStorageKey, null);
       return (data && typeof data === "object") ? data : {};
     }
 
@@ -339,7 +424,7 @@
       } else {
         delete fcState[id];
       }
-      writeJSON(FC_STORAGE_KEY, fcState);
+      writeJSON(fcStorageKey, fcState);
       return fcState;
     }
 
@@ -351,7 +436,7 @@
     }
 
     function resetFlashcardState() {
-      writeJSON(FC_STORAGE_KEY, {});
+      writeJSON(fcStorageKey, {});
       return {};
     }
 
@@ -632,7 +717,7 @@
       var isCheatSheet = currentFile === topo.cheatSheet.file;
       var currentMeta = findLessonMeta(currentFile);
       var brand = isHub
-        ? "EM Exam Sprint · Course Hub"
+        ? (topo.hubBrand || ((topo.brand || topo.title || "Course") + " · Course Hub"))
         : (isCheatSheet
           ? topo.cheatSheet.brand
           : (currentMeta ? currentMeta.brand : topo.cheatSheet.brand));
@@ -669,9 +754,34 @@
         });
       }
       if (!cheatInserted) links.push(cheatLink);
+      var lessonDropdown = [];
+      var examDropdown = [];
+      for (var d = 0; d < topo.lessons.length; d++) {
+        var lm = topo.lessons[d];
+        var dItem = {
+          file: lm.file,
+          label: lm.navLabel,
+          title: lm.title || lm.navLabel,
+          href: resolvePageHref(currentFile, lm.file),
+          isActive: lm.file === currentFile,
+          isMastered: !!mastered[lm.file]
+        };
+        if (lm.isExam) examDropdown.push(dItem);
+        else lessonDropdown.push(dItem);
+      }
+      var adj = isHub ? { prev: null, next: null } : getAdjacentPages(currentFile);
+      var pageKind = isHub ? "hub" : (isCheatSheet ? "reference" : "lesson");
+      var dashboardHref = SiteRoutes.toDashboard(pageKind);
       return {
         brand: brand,
         brandHref: resolvePageHref(currentFile, "index.html"),
+        dashboardHref: dashboardHref,
+        hubLink: links[0],
+        cheatSheetLink: cheatLink,
+        lessonDropdown: lessonDropdown,
+        examDropdown: examDropdown,
+        prev: adj.prev,
+        next: adj.next,
         links: links
       };
     }
@@ -752,7 +862,7 @@
     function loadExamTimer(file) {
       var meta = findLessonMeta(file);
       var defaultSec = (meta && meta.durationMinutes) ? meta.durationMinutes * 60 : 0;
-      var data = readJSON("em_exam_timer_v1::" + file, null);
+      var data = readJSON(timerPrefix + file, null);
       if (data && typeof data === "object" && typeof data.remainingSec === "number") {
         return {
           remainingSec: Math.max(0, data.remainingSec),
@@ -764,7 +874,7 @@
     }
 
     function saveExamTimer(file, state) {
-      writeJSON("em_exam_timer_v1::" + file, {
+      writeJSON(timerPrefix + file, {
         remainingSec: Math.max(0, Math.floor(Number(state.remainingSec || 0))),
         running: !!state.running,
         updatedAt: Number(state.updatedAt || 0)
@@ -864,13 +974,135 @@
     };
   }
 
+  function buildDashboardModel(storageAdapter, coursesRegistry) {
+    var registry = coursesRegistry || COURSES_REGISTRY;
+    var active = [];
+    var comingSoon = [];
+    for (var i = 0; i < registry.length; i++) {
+      var c = registry[i];
+      if (c.status === "active") {
+        var eng = createCourseEngine(storageAdapter, c);
+        var stats = eng.computeProgressStats();
+        var mastered = eng.getMasteredFiles(85);
+        var totalMasterable = (c.lessons ? c.lessons.length : 0) + (c.cheatSheet ? 1 : 0);
+        var masteredCount = Object.keys(mastered).length;
+        active.push({
+          slug: c.slug,
+          code: c.code || "",
+          title: c.title || c.slug,
+          subtitle: c.subtitle || "",
+          href: SiteRoutes.toCourseHub(c.slug),
+          allLessonsPct: stats.allLessonsPct,
+          revisionPct: stats.revisionPct,
+          masteredCount: masteredCount,
+          totalMasterable: totalMasterable
+        });
+      } else {
+        comingSoon.push({
+          slug: c.slug,
+          code: c.code || "",
+          title: c.title || c.slug,
+          subtitle: c.subtitle || "Coming soon"
+        });
+      }
+    }
+    return { active: active, comingSoon: comingSoon };
+  }
+
+  /* ------------------------------------------------------------------------
+     Subbar Controller (DOM-adapter seam for topbar drawers)
+     ------------------------------------------------------------------------ */
+  function createSubbarController(navHost, doc) {
+    var entries = [];
+
+    function closeAll() {
+      entries.forEach(function (entry) {
+        entry.subbar.classList.remove("is-open");
+        entry.btn.classList.remove("is-active");
+        entry.btn.setAttribute("aria-expanded", "false");
+      });
+      navHost.classList.remove("has-open-subbar");
+    }
+
+    function add(label, key, items) {
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "topbar-subbar-btn";
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("data-subbar-toggle", key);
+      btn.textContent = label + " ▾";
+
+      var subbar = doc.createElement("div");
+      subbar.className = "topbar-subbar";
+      subbar.setAttribute("data-subbar", key);
+      subbar.setAttribute("role", "navigation");
+      subbar.setAttribute("aria-label", label + " navigation");
+      items.forEach(function (item) {
+        var a = doc.createElement("a");
+        a.href = item.href;
+        a.setAttribute("data-nav-file", item.file);
+        a.textContent = item.label;
+        if (item.title && item.title !== item.label) {
+          a.title = item.title;
+        }
+        if (item.isActive) a.classList.add("is-active");
+        if (item.isMastered) a.classList.add("is-mastered");
+        subbar.appendChild(a);
+      });
+
+      var entry = { btn: btn, subbar: subbar };
+      entries.push(entry);
+
+      btn.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var willOpen = !subbar.classList.contains("is-open");
+        closeAll();
+        if (willOpen) {
+          subbar.classList.add("is-open");
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-expanded", "true");
+          navHost.classList.add("has-open-subbar");
+        }
+      });
+
+      return entry;
+    }
+
+    function mountSubbars() {
+      entries.forEach(function (entry) {
+        navHost.appendChild(entry.subbar);
+      });
+    }
+
+    function bindGlobalDismiss() {
+      doc.addEventListener("click", function (e) {
+        if (!navHost.contains(e.target)) closeAll();
+      });
+      doc.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAll();
+      });
+    }
+
+    return {
+      add: add,
+      closeAll: closeAll,
+      mountSubbars: mountSubbars,
+      bindGlobalDismiss: bindGlobalDismiss
+    };
+  }
+
   /* ------------------------------------------------------------------------
      Node.js / CommonJS export
      ------------------------------------------------------------------------ */
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
+      COURSES_REGISTRY: COURSES_REGISTRY,
       COURSE_TOPOLOGY: COURSE_TOPOLOGY,
-      createCourseEngine: createCourseEngine
+      SiteRoutes: SiteRoutes,
+      createCourseEngine: createCourseEngine,
+      createSubbarController: createSubbarController,
+      buildDashboardModel: buildDashboardModel
     };
   }
 
@@ -897,6 +1129,7 @@
     };
   }
 
+  var ICON_BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
   var ICON_SUN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
   var ICON_MOON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
   var ICON_PRINT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
@@ -923,36 +1156,7 @@
     });
   }
 
-  function mountTopbar(engine, file) {
-    var navHost = document.querySelector("nav.topbar[data-topbar]");
-    if (!navHost) return;
-
-    var model = engine.buildTopbarModel(file);
-
-    var brand = document.createElement("div");
-    brand.className = "topbar-brand";
-    var brandLink = document.createElement("a");
-    brandLink.className = "topbar-brand-link";
-    brandLink.href = model.brandHref || "index.html";
-    brandLink.textContent = model.brand;
-    brand.appendChild(brandLink);
-
-    var linksWrap = document.createElement("div");
-    linksWrap.className = "topbar-nav";
-
-    model.links.forEach(function (item) {
-      var a = document.createElement("a");
-      a.href = item.href;
-      a.textContent = item.label;
-      a.setAttribute("data-nav-file", item.file);
-      if (item.isActive) a.classList.add("active");
-      if (item.isMastered) a.classList.add("is-mastered");
-      linksWrap.appendChild(a);
-    });
-
-    var actionsWrap = document.createElement("div");
-    actionsWrap.className = "topbar-actions";
-
+  function createDarkModeButton(engine) {
     var darkBtn = document.createElement("button");
     darkBtn.type = "button";
     darkBtn.id = "dark-mode-toggle";
@@ -962,7 +1166,101 @@
       applyDarkMode(next);
       engine.setDarkMode(next);
     });
-    actionsWrap.appendChild(darkBtn);
+    return darkBtn;
+  }
+
+  function mountTopbar(engine, file) {
+    var navHost = document.querySelector("nav.topbar[data-topbar]");
+    if (!navHost) return;
+
+    var isDashboard = document.body && document.body.getAttribute("data-page") === "dashboard";
+    if (isDashboard) {
+      var dBrand = document.createElement("span");
+      dBrand.className = "topbar-brand";
+      dBrand.textContent = "3rd Year · Before-Exam Courses";
+
+      var dNav = document.createElement("div");
+      dNav.className = "topbar-nav";
+      var dActions = document.createElement("div");
+      dActions.className = "topbar-actions";
+      dActions.appendChild(createDarkModeButton(engine));
+      dNav.appendChild(dActions);
+
+      navHost.innerHTML = "";
+      navHost.appendChild(dBrand);
+      navHost.appendChild(dNav);
+      applyDarkMode(engine.getDarkMode());
+      return;
+    }
+
+    var model = engine.buildTopbarModel(file);
+
+    var leftWrap = document.createElement("div");
+    leftWrap.className = "topbar-left";
+
+    var backLink = document.createElement("a");
+    backLink.className = "topbar-back topbar-icon-btn";
+    backLink.href = model.dashboardHref || "index.html";
+    backLink.setAttribute("aria-label", "Back to Main Dashboard");
+    backLink.setAttribute("title", "Back to Main Dashboard");
+    backLink.innerHTML = ICON_BACK;
+    leftWrap.appendChild(backLink);
+
+    var brand = document.createElement("span");
+    brand.className = "topbar-brand";
+    brand.textContent = model.brand;
+    leftWrap.appendChild(brand);
+
+    var linksWrap = document.createElement("div");
+    linksWrap.className = "topbar-nav";
+
+    if (model.hubLink) {
+      var hubA = document.createElement("a");
+      hubA.href = model.hubLink.href;
+      hubA.textContent = "Hub";
+      hubA.setAttribute("data-nav-file", model.hubLink.file);
+      if (model.hubLink.isActive) hubA.classList.add("active");
+      linksWrap.appendChild(hubA);
+    }
+
+    if (model.prev) {
+      var prevA = document.createElement("a");
+      prevA.href = model.prev.href;
+      prevA.textContent = "← Prev";
+      prevA.title = model.prev.label;
+      linksWrap.appendChild(prevA);
+    }
+
+    if (model.next) {
+      var nextA = document.createElement("a");
+      nextA.href = model.next.href;
+      nextA.textContent = "Next →";
+      nextA.title = model.next.label;
+      linksWrap.appendChild(nextA);
+    }
+
+    var subbarCtrl = createSubbarController(navHost, document);
+    if (model.lessonDropdown && model.lessonDropdown.length) {
+      linksWrap.appendChild(subbarCtrl.add("Lessons", "lessons", model.lessonDropdown).btn);
+    }
+
+    if (model.examDropdown && model.examDropdown.length) {
+      linksWrap.appendChild(subbarCtrl.add("Exams", "exams", model.examDropdown).btn);
+    }
+
+    if (model.cheatSheetLink) {
+      var csA = document.createElement("a");
+      csA.href = model.cheatSheetLink.href;
+      csA.textContent = model.cheatSheetLink.label || "Cheat Sheet";
+      csA.setAttribute("data-nav-file", model.cheatSheetLink.file);
+      if (model.cheatSheetLink.isActive) csA.classList.add("active");
+      if (model.cheatSheetLink.isMastered) csA.classList.add("is-mastered");
+      linksWrap.appendChild(csA);
+    }
+
+    var actionsWrap = document.createElement("div");
+    actionsWrap.className = "topbar-actions";
+    actionsWrap.appendChild(createDarkModeButton(engine));
 
     var printBtn = document.createElement("button");
     printBtn.type = "button";
@@ -978,8 +1276,10 @@
     linksWrap.appendChild(actionsWrap);
 
     navHost.innerHTML = "";
-    navHost.appendChild(brand);
+    navHost.appendChild(leftWrap);
     navHost.appendChild(linksWrap);
+    subbarCtrl.mountSubbars();
+    subbarCtrl.bindGlobalDismiss();
 
     applyDarkMode(engine.getDarkMode());
     updateTopbarMastery(engine);
@@ -1180,6 +1480,8 @@
       panel.id = "course-progress-panel";
       panel.className = "progress-panel no-print";
       hero.parentNode.insertBefore(panel, hero.nextSibling);
+    } else {
+      panel.classList.add("progress-panel");
     }
 
     var bars = engine.buildProgressPanelModel(file);
@@ -1197,68 +1499,6 @@
 
     updateTopbarMastery(engine);
     updateTopbarProgressBar(engine, file);
-  }
-
-  function initTopbarProgressObserver(nav, panel) {
-    if (!panel || !nav || panel.dataset.topbarObserved === "1") return;
-    panel.dataset.topbarObserved = "1";
-
-    var getOffset = function () { return nav.offsetHeight || 56; };
-    var setVisible = function (visible) {
-      var bar = document.getElementById("topbar-progress");
-      if (bar) bar.classList.toggle("is-visible", visible);
-    };
-
-    if (typeof IntersectionObserver !== "undefined") {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          setVisible(!entry.isIntersecting);
-        });
-      }, {
-        rootMargin: "-" + getOffset() + "px 0px 0px 0px",
-        threshold: 0
-      });
-      observer.observe(panel);
-    } else {
-      var onScroll = function () {
-        setVisible(panel.getBoundingClientRect().bottom <= getOffset());
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
-  }
-
-  function updateTopbarProgressBar(engine, file) {
-    var nav = document.querySelector("nav.topbar");
-    if (!nav) return;
-
-    var model = engine.buildTopbarProgressModel(file);
-    var existing = document.getElementById("topbar-progress");
-    if (!model) {
-      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-      return;
-    }
-
-    var bar = existing;
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "topbar-progress";
-      bar.className = "topbar-progress no-print";
-      bar.setAttribute("role", "progressbar");
-      bar.setAttribute("aria-valuemin", "0");
-      bar.setAttribute("aria-valuemax", "100");
-      nav.appendChild(bar);
-    }
-
-    bar.setAttribute("aria-valuenow", String(model.pct));
-    bar.setAttribute("aria-label", model.label);
-    bar.title = model.label + ": " + model.summaryText;
-    bar.innerHTML =
-      '<div class="prog-fill-star" style="width:' + model.starPct.toFixed(1) + '%"></div>' +
-      '<div class="prog-fill-reg" style="width:' + model.regPct.toFixed(1) + '%"></div>';
-
-    var panel = document.getElementById("course-progress-panel");
-    initTopbarProgressObserver(nav, panel);
   }
 
   function initExamTimer(engine, file) {
@@ -1786,10 +2026,62 @@
     main.appendChild(nav);
   }
 
+  function findCourseBySlug(slug) {
+    for (var i = 0; i < COURSES_REGISTRY.length; i++) {
+      if (COURSES_REGISTRY[i].slug === slug) return COURSES_REGISTRY[i];
+    }
+    return COURSE_TOPOLOGY;
+  }
+
+  function renderMainDashboard(container, model) {
+    if (!container || !model) return;
+    var activeHtml = (model.active || []).map(function (c) {
+      return '<a class="dash-card" href="' + c.href + '">' +
+        '<div class="dash-card-head">' +
+          '<span class="dash-card-title">' + c.title + '</span>' +
+          (c.code ? '<span class="badge">' + c.code + '</span>' : '') +
+        '</div>' +
+        '<div class="dash-card-sub">' + c.subtitle + '</div>' +
+        '<div class="dash-stats">' +
+          '<span>Lessons <strong>' + c.allLessonsPct + '%</strong></span>' +
+          '<span>Revision <strong>' + c.revisionPct + '%</strong></span>' +
+          '<span>Mastered <strong>' + c.masteredCount + '/' + c.totalMasterable + '</strong></span>' +
+        '</div>' +
+        '<div class="prog-track">' +
+          '<div class="prog-fill prog-fill-all-lessons" style="width:' + c.allLessonsPct + '%"></div>' +
+        '</div>' +
+      '</a>';
+    }).join("");
+
+    var comingHtml = (model.comingSoon || []).map(function (c) {
+      return '<div class="dash-card is-coming-soon" aria-disabled="true">' +
+        '<div class="dash-card-head">' +
+          '<span class="dash-card-title">' + c.title + '</span>' +
+          '<span class="badge">Coming Soon</span>' +
+        '</div>' +
+        '<div class="dash-card-sub">' + c.subtitle + '</div>' +
+      '</div>';
+    }).join("");
+
+    container.innerHTML =
+      '<div class="dash-grid">' + activeHtml + comingHtml + '</div>';
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    var engine = createCourseEngine(createBrowserStorageAdapter(), COURSE_TOPOLOGY);
+    var storage = createBrowserStorageAdapter();
+    var isDashboard = document.body && document.body.getAttribute("data-page") === "dashboard";
+    var courseSlug = document.body ? document.body.getAttribute("data-course") : "";
+    var activeTopology = courseSlug ? findCourseBySlug(courseSlug) : COURSE_TOPOLOGY;
+    var engine = createCourseEngine(storage, activeTopology);
     var file = currentFileName();
     mountTopbar(engine, file);
+    if (isDashboard) {
+      var dashHost = document.querySelector("[data-dashboard]");
+      if (dashHost) {
+        renderMainDashboard(dashHost, buildDashboardModel(storage, COURSES_REGISTRY));
+      }
+      return;
+    }
     initNumericChecks(engine);
     initSteps();
     var cardData = extractCardSpecs();
@@ -1838,9 +2130,13 @@
       '</a>';
     }
 
+    var coreHeading = hub.coreLessons.length >= 2
+      ? "Core Lessons (" + hub.coreLessons[0].navLabel + "–" + hub.coreLessons[hub.coreLessons.length - 1].navLabel + ")"
+      : "Core Lessons";
+
     host.innerHTML =
       continueHtml +
-      '<h2 class="hub-section-title">Core Lessons (L1–L7)</h2>' +
+      '<h2 class="hub-section-title">' + coreHeading + '</h2>' +
       '<div class="hub-grid">' + hub.coreLessons.map(renderCard).join("") + '</div>' +
       '<h2 class="hub-section-title">Revision &amp; Timed Exams</h2>' +
       '<div class="hub-grid">' + hub.revisionItems.map(renderCard).join("") + '</div>';

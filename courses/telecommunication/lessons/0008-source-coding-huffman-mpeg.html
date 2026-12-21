@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Source Coding, Huffman &amp; MPEG TS — Telecommunication Part II</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part II &middot; Compression &amp; Transport &middot; Lectures 4–5 &amp; Sheet 3 Q2–Q5</p>
+    <h1>Entropy, Huffman Coding, Audio Compression &amp; MPEG-TS</h1>
+    <div class="meta-row">
+      <span class="badge p1">2 Huffman Drills</span>
+      <span class="badge p2">2 Rate / BER Drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="concept-1">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Compute source entropy before building the code:</strong> <code>H(X) = −Σ pᵢ log₂(pᵢ)</code> sets the Shannon lower bound on average codeword length <code>L_avg</code>. If your Huffman tree gives <code>L_avg &lt; H</code>, you made an arithmetic error.</li>
+        <li><strong>Build the binary Huffman tree bottom-up:</strong> Sort probabilities descending, repeatedly merge the two smallest probabilities into one parent node, and assign <code>0</code>/<code>1</code> branches. Compute <code>L_avg = Σ pᵢ lᵢ</code> and efficiency <code>η = H / L_avg</code>.</li>
+        <li><strong>Compare compressed audio against CD-quality PCM:</strong> Standard stereo CD audio is <code>44.1 kHz × 16 bits × 2 channels = 1411.2 kbps</code>. Compression ratio is simply <code>CR = R_uncompressed / R_compressed</code>.</li>
+        <li><strong>Memorize the MPEG Transport Stream (TS) packet size:</strong> Every MPEG-TS packet is exactly <code>188 bytes = 1504 bits</code> (4-byte header + 184-byte payload). Divide total movie bits by <code>1504</code> for packet count, and divide <code>1</code> by total bits per day for the required BER.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Entropy &amp; Coding Efficiency</h3>
+        <div class="eq-block">
+          <span class="math">H = &minus;&Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</span><br>
+          <span class="math">L<sub>avg</sub> = &Sigma; p<sub>i</sub> l<sub>i</sub></span>,&nbsp;&nbsp;
+          <span class="math">&eta; = H / L<sub>avg</sub></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>MPEG-TS &amp; CD Audio</h3>
+        <div class="eq-block">
+          <span class="math">1 TS packet = 188 B = 1504 bits</span><br>
+          <span class="math">R<sub>CD</sub> = 44.1k &times; 16 &times; 2 = 1411.2 kbps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Sheet 3 Drills (Q2–Q5)</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 3 Q2 &middot; Binary Huffman Code</span>
+      </div>
+      <p>Construct a binary Huffman code for a discrete source with probabilities <code>p = (0.3, 0.3, 0.2, 0.1, 0.1)</code>. Find the source entropy <code>H</code>, average codeword length <code>L_avg</code>, and coding efficiency <code>η</code>.</p>
+      <div class="num-check" data-num-check data-answer="2.171" data-tol="2" data-unit="bits/sym">
+        <label>(a) Entropy H:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">bits/sym</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="2.20" data-tol="2" data-unit="bits/sym">
+        <label>(b) Average length L_avg:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">bits/sym</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="98.68" data-tol="2" data-unit="%">
+        <label>(c) Efficiency η:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">%</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Entropy):</span>
+          <div class="step-line"><code>H = −[2(0.3 log₂0.3) + 0.2 log₂0.2 + 2(0.1 log₂0.1)] = 1.0422 + 0.4644 + 0.6644 = <strong>2.171 bits/symbol</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Huffman Merges &amp; Lengths):</span>
+          <div class="step-line">Merge <code>0.1 + 0.1 = 0.2</code> → <code>(0.3, 0.3, 0.2, 0.2)</code> → merge <code>0.2 + 0.2 = 0.4</code> → <code>(0.4, 0.3, 0.3)</code> → merge <code>0.3 + 0.3 = 0.6</code> → root <code>1.0</code>.</div>
+          <div class="step-line">Codeword lengths are <code>(2, 2, 2, 3, 3)</code>, so <code>L_avg = 0.3(2)+0.3(2)+0.2(2)+0.1(3)+0.1(3) = <strong>2.20 bits/symbol</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Efficiency &amp; Sanity Check):</span>
+          <div class="step-line">Compute coding efficiency as <code>η = H / L_avg = 2.171 / 2.20 = <strong>98.68%</strong></code>. Always verify <code>L_avg &ge; H</code> (Shannon bound).</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Sheet 3 Q3 &middot; Dyadic Probability Huffman</span>
+      </div>
+      <p>For the 7-symbol source <code>{3/8, 3/16, 3/16, 1/8, 1/16, 1/32, 1/32}</code>, compute the Huffman codeword lengths and check whether it achieves high efficiency.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Bottom-Up Merge):</span>
+          <div class="step-line">Repeatedly combine the two smallest probabilities: <code>1/32 + 1/32 = 1/16</code> → <code>1/16 + 1/16 = 1/8</code> → <code>1/8 + 1/8 = 1/4</code> → <code>3/16 + 3/16 = 3/8</code> → <code>1/4 + 3/8 = 5/8</code> → <code>5/8 + 3/8 = 1</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Average Length):</span>
+          <div class="step-line">Reading tree depths gives code lengths <code>(1, 3, 3, 3, 4, 5, 5)</code>. Thus <code>L_avg = 3/8(1) + 6/16(3) + 1/8(3) + 1/16(4) + 2/32(5) = <strong>2.4375 bits/symbol</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Efficiency Check):</span>
+          <div class="step-line">Because most symbol probabilities are exact powers of two (dyadic), the tree sits very close to the Shannon entropy bound, yielding high coding efficiency with minimal redundancy.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Sheet 3 Q4 &middot; Stereo Audio Compression Ratio</span>
+      </div>
+      <p>A stereo MP3 player streams audio at <code>128 kbps</code>. Compare this to uncompressed CD-quality stereo audio (44.1 kHz, 16-bit/sample, 2 channels) to find the compression ratio.</p>
+      <div class="num-check" data-num-check data-answer="11.025" data-tol="2" data-unit=":1">
+        <label>Compression ratio CR:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">:1</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Uncompressed CD Bit Rate):</span>
+          <div class="step-line">Multiply sampling rate, bit depth, and number of stereo channels: <code>R_CD = 44,100 samples/s × 16 bits/sample × 2 channels = 1,411,200 bps = <strong>1411.2 kbps</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Compression Ratio):</span>
+          <div class="step-line">Divide the uncompressed PCM rate by the compressed MP3 stream rate: <code>CR = 1411.2 kbps / 128 kbps = <strong>11.025 : 1</strong></code> (roughly 91% data reduction).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Perceptual Audio Note):</span>
+          <div class="step-line">MP3 achieves this ~11:1 ratio using psychoacoustic masking—discarding frequency components that the human ear cannot perceive—plus entropy (Huffman) coding.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 3 Q5 &middot; MPEG-TS Packets &amp; BER</span>
+      </div>
+      <p>An MPEG-2 Transport Stream uses <code>188-byte</code> packets to carry a <code>20 Mbps</code>, 2-hour movie. Find (a) the total number of TS packets (in millions), and (b) the maximum BER to allow at most 1 dropped packet per day (24 h).</p>
+      <div class="num-check" data-num-check data-answer="95.74" data-tol="2" data-unit="M packets">
+        <label>(a) TS packets:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">M packets</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="5.79e-13" data-tol="2" data-unit="BER">
+        <label>(b) Required BER:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">(bits)</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Total Movie Bits &amp; Packet Size):</span>
+          <div class="step-line">Movie duration = <code>2 × 3600 = 7200 s</code>. Total bits = <code>20 × 10⁶ × 7200 = 1.44 × 10¹¹ bits</code>.</div>
+          <div class="step-line">Each MPEG-2 TS packet is <code>188 bytes × 8 = 1504 bits</code> (4-byte header + 184-byte payload).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Total Packet Count):</span>
+          <div class="step-line">Divide total movie bits by bits per packet: <code>N_pkts = 1.44 × 10¹¹ / 1504 = <strong>95.74 × 10⁶ packets</strong></code> (95.74 million TS packets).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Required BER):</span>
+          <div class="step-line">Bits transmitted per day = <code>20 × 10⁶ × 86,400 = 1.728 × 10¹² bits</code>. Allowing at most 1 bit error per day gives <code>BER ≤ 1 / 1.728 × 10¹² = <strong>5.79 × 10⁻¹³</strong></code>.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Lecture 4.pdf</code>, <code>Lecture 5.pdf</code>, &amp; <code>Sheet 3 2026.pdf</code> (Q2–Q5).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Sampling, Quantization &amp; SQNR — Telecommunication Part II</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part II &middot; Digital Signal Conversion &middot; Lecture 3, Sheet 2 Q3–Q6 &amp; Sheet 3 Q1</p>
+    <h1>Sampling, Uniform/MMSE/Max-Entropy Quantization &amp; SQNR</h1>
+    <div class="meta-row">
+      <span class="badge p1">2 SQNR Drills</span>
+      <span class="badge p2">1 Quantizer Design Drill</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="concept-1">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Use the exact 6.02n rule for uniform quantizers:</strong> Each added bit doubles the number of levels <code>L = 2^n</code> and raises SQNR by <code>6.02 dB</code>. For a full-scale sinusoid, <code>SQNR = 6.02n + 1.76 dB</code>; for a uniform PDF input, <code>SQNR = 6.02n dB</code>.</li>
+        <li><strong>Account for crest factor / overload on Gaussian signals:</strong> A Gaussian signal has unbounded tails, so choose loading factor <code>μ = V_max / σ</code> to keep <code>P_overload = 2Q(μ)</code> below the target (e.g., <code>P &lt; 1% → μ ≈ 2.58</code>). Then <code>SQNR = 6.02n + 4.77 − 20 log₁₀(μ) dB</code>.</li>
+        <li><strong>Know the Lloyd-Max (MMSE) optimality conditions:</strong> For any fixed number of levels <code>L</code>, optimal reconstruction levels sit at the <em>centroid</em> of each interval (<code>r_i = E[X | X ∈ I_i]</code>), and decision boundaries sit at the <em>midpoint</em> between adjacent levels (<code>t_i = (r_i + r_{i+1})/2</code>).</li>
+        <li><strong>Contrast Uniform vs. MMSE vs. Max-Entropy quantizers:</strong> Uniform is simplest and works best for flat PDFs; MMSE concentrates levels in high-probability regions to maximize SQNR; Max-Entropy sets equal probability per bin (<code>p_i = 1/L</code>) to maximize output entropy <code>H = log₂ L</code> at a slight SQNR penalty.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>SQNR Formulas</h3>
+        <div class="eq-block">
+          <span class="math">SQNR<sub>sin</sub> = 6.02n + 1.76 dB</span><br>
+          <span class="math">SQNR<sub>unif</sub> = 6.02n dB</span><br>
+          <span class="math">SQNR<sub>Gauss</sub> = 6.02n + 4.77 &minus; 20 log<sub>10</sub>(V<sub>max</sub>/&sigma;) dB</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lloyd-Max (MMSE) Conditions</h3>
+        <div class="eq-block">
+          <span class="math">t<sub>i</sub> = (r<sub>i</sub> + r<sub>i+1</sub>) / 2</span><br>
+          <span class="math">r<sub>i</sub> = E[X | t<sub>i&minus;1</sub> &le; X &lt; t<sub>i</sub>]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Sheet 2 &amp; Sheet 3 Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 3 Q1 &middot; 8-Bit Uniform SQNR (Sinusoid &amp; Gaussian)</span>
+      </div>
+      <p>Calculate the SQNR in dB for an 8-bit uniform quantizer when the input is (a) a full-scale sinusoid, and (b) a zero-mean Gaussian signal with overload probability <code>P_overload &lt; 1%</code> (use <code>V_max / σ = 2.58</code>).</p>
+      <div class="num-check" data-num-check data-answer="49.92" data-tol="2" data-unit="dB">
+        <label>(a) Sinusoid SQNR:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">dB</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="44.70" data-tol="2" data-unit="dB">
+        <label>(b) Gaussian SQNR:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">dB</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Sinusoid SQNR):</span>
+          <div class="step-line">For a full-scale sinusoidal input with <span class="math">n = 8</span> bits, apply the standard uniform quantizer formula: <code>SQNR = 6.02(8) + 1.76 = 48.16 + 1.76 = <strong>49.92 dB</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Gaussian Overload Factor):</span>
+          <div class="step-line">Because a Gaussian PDF has unbounded tails, set the loading factor from the tail bound: <code>P_overload = 2Q(V_max/σ) &lt; 0.01 → Q(μ) &lt; 0.005 → μ = 2.58</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Gaussian SQNR):</span>
+          <div class="step-line">Substitute <code>μ = 2.58</code> into <code>SQNR = 6.02(8) + 4.77 − 20 log₁₀(2.58) = 48.16 + 4.77 − 8.23 = <strong>44.70 dB</strong></code> (about 5.2 dB below the full-scale sinusoid).</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Sheet 2 Q3 &middot; 4-Level Uniform Quantizer</span>
+      </div>
+      <p>A zero-mean uniformly distributed signal spans <code>[−1, 1]</code> and is quantized by a 4-level uniform quantizer (<code>L = 4</code>). Compute the step size <code>Δ</code> and theoretical SQNR in dB.</p>
+      <div class="num-check" data-num-check data-answer="0.5" data-tol="2" data-unit="V">
+        <label>(a) Step size Δ:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">V</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="12.04" data-tol="2" data-unit="dB">
+        <label>(b) SQNR:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">dB</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Step Size &amp; Levels):</span>
+          <div class="step-line">Divide the total peak-to-peak range by <code>L = 4</code>: <code>Δ = (1 − (−1)) / 4 = <strong>0.5 V</strong></code>, with mid-rise reconstruction levels at <code>{−0.75, −0.25, +0.25, +0.75} V</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Signal &amp; Quantization Noise Variance):</span>
+          <div class="step-line">For a uniform signal on <code>[−1, 1]</code>, signal variance is <code>σ_x² = 4/12 = 1/3</code>; quantization error is uniform on <code>[−Δ/2, Δ/2]</code>, so <code>σ_q² = Δ²/12 = 0.25/12 = 1/48</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (SQNR in dB):</span>
+          <div class="step-line">Take the ratio and convert to decibels: <code>SQNR = (1/3)/(1/48) = 16 → 10 log₁₀(16) = <strong>12.04 dB</strong></code>, which matches the <code>6.02n</code> rule for <code>n = log₂(4) = 2 bits</code>.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Sheet 2 Q4–Q6 &middot; Uniform vs. MMSE vs. Max-Entropy</span>
+      </div>
+      <p>Compare the design criteria, output entropy, and SQNR trade-offs of a 4-level (a) Uniform, (b) MMSE (Lloyd-Max), and (c) Maximum-Entropy quantizer for a non-uniform symmetric PDF (e.g., Gaussian or Laplacian).</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Uniform Quantizer):</span>
+          <div class="step-line">Equal spacing <code>Δ</code>. Lowest complexity, but wastes outer levels in low-probability tails → lowest SQNR on peaked PDFs and lower output entropy than <code>log₂(4) = 2 bits</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (MMSE / Lloyd-Max Quantizer):</span>
+          <div class="step-line">Iteratively places decision thresholds at midpoints and levels at conditional centroids. Achieves the <strong>highest possible SQNR</strong> for a fixed number of levels <code>L = 4</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Maximum-Entropy Quantizer):</span>
+          <div class="step-line">Chooses thresholds so each bin has equal probability <code>p_i = 1/4</code>, guaranteeing maximum output entropy <code>H = 2 bits/sample</code> (useful before fixed-length coding). Its SQNR beats uniform but is slightly lower than MMSE.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Lecture 3.pdf</code>, <code>sheet 2 2026.pdf</code> (Q3–Q6), &amp; <code>Sheet 3 2026.pdf</code> (Q1).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

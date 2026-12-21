@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2: NOMA, IRS, RAN &amp; Last Mile — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lectures 3–4 &middot; Next-Gen Access &amp; RAN Architecture</p>
+    <h1>NOMA, IRS, RAN &amp; Last Mile Networks</h1>
+    <div class="meta-row">
+      <span class="badge p1">4 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Distinguish NOMA from OMA by resource sharing:</strong> Orthogonal Multiple Access (OMA) separates users in time, frequency, or code. Power-domain NOMA serves multiple users simultaneously on the <em>exact same time/frequency/bandwidth</em> by assigning higher power to the weak (far) user and decoding via Successive Interference Cancellation (SIC).</li>
+        <li><strong>Model IRS as a programmable passive reflector:</strong> An Intelligent Reflecting Surface (IRS) uses an array of low-cost elements controlled by PIN diodes to adjust phase shifts dynamically, creating a controllable virtual LOS path when the direct link is blocked.</li>
+        <li><strong>Write the combined IRS received signal clearly:</strong> Always express the total received signal as the sum of the direct path and the IRS-reflected path: <code>Y_received = h_r P_r + h_d P_d</code> (plus noise), highlighting how coherent phase alignment maximizes SNR.</li>
+        <li><strong>Map the RAN block diagram from antenna to core:</strong> Follow the exact signal flow from the RF transmitter / antenna through the Remote Radio Unit (RRU), Baseband Unit (BBU), and finally into the Core Node / Local Exchange (switching, signaling, transmission, and numbering).</li>
+        <li><strong>Compare Basic vs. Typical RAN architectures:</strong> Basic RAN is tightly coupled, vendor-dependent, and proprietary. Modern split/typical RAN separates RRU and BBU (often connected via optical fronthaul), enabling centralized processing, easier upgrades, and lower site power/cost.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>NOMA &amp; Spatial Multiplexing</h3>
+        <ul>
+          <li>Superposition coding at the transmitter mixes user signals with different power weights.</li>
+          <li><strong>Near user</strong> decodes far user first, subtracts it (SIC), then decodes its own signal.</li>
+          <li><strong>Spatial Multiplexing</strong> sends independent beams on the same frequency/time/BW to boost capacity.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Last Mile Wireless Networks</h3>
+        <ul>
+          <li>Connects end-user premises to the nearest aggregation node/exchange.</li>
+          <li>Options include Fixed Wireless Access (FWA), cellular/5G, Wi-Fi, and microwave point-to-multipoint.</li>
+          <li>Chosen when trenching fiber is too slow or costly.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <!-- DRILL 1 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 3 &middot; Core Concept</span>
+      </div>
+      <p><strong>Power-Domain NOMA &amp; SIC:</strong> Explain how NOMA serves a near user and a far user simultaneously over the same frequency and time resources. Which user gets higher transmit power, and how does SIC recover both signals?</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Power Allocation):</span>
+          <div class="step-line">The <strong>far (weak-channel) user</strong> is allocated higher transmit power so it can decode its signal directly while treating the weaker near-user signal as noise.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Successive Interference Cancellation):</span>
+          <div class="step-line">The <strong>near (strong-channel) user</strong> first decodes the high-power far-user signal, reconstructs and subtracts it from the composite received waveform, and then decodes its own low-power signal cleanly.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Key Contrast with OMA):</span>
+          <div class="step-line">Unlike OFDMA/TDMA/CDMA which split resources orthogonally, power-domain NOMA serves both users on the exact same time–frequency block, increasing sum throughput and user fairness at the cost of SIC receiver complexity.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 2 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 3 &middot; IRS Model</span>
+      </div>
+      <p><strong>Intelligent Reflecting Surface (IRS):</strong> Draw a schematic of an IRS-assisted wireless link with a direct path and reflected path. Explain the role of PIN diodes and write the received signal expression.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 380 125" width="380" height="125" role="img" aria-label="IRS-assisted wireless link diagram" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+          </style>
+          <rect x="20" y="65" width="32" height="40" rx="3" fill="#3b82f6" opacity="0.85"/>
+          <text class="lbl" x="36" y="57" text-anchor="middle">BS (Tx)</text>
+          <rect x="328" y="65" width="32" height="40" rx="3" fill="#10b981" opacity="0.85"/>
+          <text class="lbl" x="344" y="57" text-anchor="middle">User (Rx)</text>
+          <rect x="160" y="14" width="60" height="16" rx="2" fill="#f59e0b" opacity="0.85"/>
+          <text class="lbl" x="190" y="26" text-anchor="middle" fill="#111">IRS Array</text>
+          <line x1="52" y1="86" x2="328" y2="86" stroke="#3b82f6" stroke-width="2"/>
+          <text class="sub" x="190" y="102" text-anchor="middle">Direct path (h_d P_d)</text>
+          <polyline points="52,78 190,30 328,78" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+          <text class="sub" x="190" y="54" text-anchor="middle">Reflected path (h_r P_r)</text>
+        </svg>
+        <figcaption>Figure 2.1: IRS creates a programmable reflected path alongside the direct channel.</figcaption>
+      </figure>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (PIN Diode Control):</span>
+          <div class="step-line">Each reflecting element integrates a <strong>PIN diode</strong> that switches its phase response (e.g., 0&deg; or 180&deg;), steering the reflected wave constructively toward the target receiver without needing active RF chains.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Received Signal):</span>
+          <div class="step-line"><span class="math">Y<sub>received</sub> = h<sub>r</sub>P<sub>r</sub> + h<sub>d</sub>P<sub>d</sub></span> (plus thermal noise), where coherent phase alignment between the direct (<span class="math">h<sub>d</sub>P<sub>d</sub></span>) and reflected (<span class="math">h<sub>r</sub>P<sub>r</sub></span>) paths maximizes received SNR.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Why IRS Is Practical):</span>
+          <div class="step-line">Because the array is nearly passive (no power amplifiers or mixers per element), it consumes very little power, operates in full-duplex without self-interference, and restores coverage when the direct LOS path is obstructed.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 3 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 4 &middot; Final B59</span>
+      </div>
+      <p><strong>Typical RAN vs. Basic RAN:</strong> Compare the Basic (legacy) RAN architecture with the Typical split RAN (BBU + RRU). What are the four core functions performed by the Core Node / Local Exchange?</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Basic vs. Typical RAN):</span>
+          <div class="step-line"><strong>Basic RAN:</strong> Proprietary, vendor-dependent, all hardware co-located at the base station site.</div>
+          <div class="step-line"><strong>Typical Split RAN:</strong> Separates the <strong>RRU</strong> (Remote Radio Unit, near the antenna) from the <strong>BBU</strong> (Baseband Unit, centralized or in equipment rooms), reducing feeder loss and simplifying upgrades.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Core Node / LE Functions):</span>
+          <div class="step-line">The four core functions are: (1) <strong>Switching</strong>, (2) <strong>Signaling</strong>, (3) <strong>Transmission</strong>, and (4) <strong>Numbering</strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Fronthaul Advantage):</span>
+          <div class="step-line">Connecting the mast-top RRU to a centralized BBU via optical fiber fronthaul cuts coaxial RF loss, lowers site cooling power, and enables coordinated baseband processing across multiple cells.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 4 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 4 &middot; Midterm B59</span>
+      </div>
+      <p><strong>Last Mile Wireless Networks:</strong> What is meant by the "Last Mile" in telecommunications, and why are wireless solutions widely used for last-mile deployment?</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Definition):</span>
+          <div class="step-line">The Last Mile is the final access link connecting the service provider's central office or distribution node directly to the end subscriber's home or business premises.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Advantages of Wireless Last Mile):</span>
+          <div class="step-line">Rapid deployment without trenching streets, lower capital expenditure in sparse or difficult terrain, easy scalability, and native support for mobile/roaming users.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Examples &amp; Trade-off):</span>
+          <div class="step-line">Common technologies include Fixed Wireless Access (FWA), 4G/5G cellular, Wi-Fi, and microwave point-to-multipoint links, trading slightly lower peak stability than fiber for much faster rollout.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 5 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 3 &middot; Spatial Multiplexing</span>
+      </div>
+      <p><strong>Spatial Multiplexing &amp; Space Diversity:</strong> Differentiate between spatial multiplexing and space diversity in multi-antenna wireless systems.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Spatial Multiplexing):</span>
+          <div class="step-line"><strong>Spatial Multiplexing</strong> transmits <em>different</em> independent data streams simultaneously from multiple antennas/beams on the same frequency and time slot to <strong>increase data rate (capacity)</strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Space Diversity):</span>
+          <div class="step-line"><strong>Space Diversity</strong> transmits or receives <em>redundant copies</em> of the same signal across spatially separated antennas so that independent fading paths <strong>improve reliability and lower BER</strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Exam Comparison):</span>
+          <div class="step-line">Use multiplexing when SNR is high and you want higher throughput (bits/s/Hz); use diversity when the channel suffers deep fading and you need link robustness (diversity gain).</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lectures <code>lec.3.pdf</code>–<code>lec.4.pdf</code>, Midterm B59, Final B59.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

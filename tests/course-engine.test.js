@@ -2,7 +2,15 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { COURSE_TOPOLOGY, createCourseEngine } = require("../assets/drills.js");
+const {
+  COURSE_TOPOLOGY,
+  COURSES_REGISTRY,
+  SiteRoutes,
+  createCourseEngine,
+  createSubbarController,
+  buildDashboardModel
+} = require("../assets/drills.js");
+const { resolveDeclarations } = require("../scripts/lib/course-css-inspector.js");
 
 function createMemoryStorage(seed = {}) {
   const map = new Map(Object.entries(seed));
@@ -548,4 +556,398 @@ test("Hub page: resolvePageHref, buildTopbarModel, buildProgressPanelModel, and 
   assert.equal(hub.revisionItems.length, 4);
   assert.equal(hub.revisionItems[0].href, "reference/master-cheat-sheet.html");
   assert.equal(hub.nextRecommended.file, "0002-coaxial-spherical-capacitors.html");
+});
+
+test("COURSES_REGISTRY exports active Fields Theory, Telecom placeholder, and 5 Coming Soon subjects", () => {
+  assert.ok(Array.isArray(COURSES_REGISTRY));
+  assert.equal(COURSES_REGISTRY.length, 7);
+
+  const bySlug = Object.fromEntries(COURSES_REGISTRY.map((c) => [c.slug, c]));
+  assert.equal(bySlug["fields-theory"].status, "active");
+  assert.equal(bySlug["fields-theory"].storagePrefix, "em");
+  assert.equal(bySlug["fields-theory"], COURSE_TOPOLOGY);
+
+  assert.equal(bySlug["telecommunication"].status, "active");
+  assert.equal(bySlug["telecommunication"].storagePrefix, "telecom");
+  assert.equal(bySlug["telecommunication"].code, "ELC3407");
+
+  const comingSoonSlugs = [
+    "antenna",
+    "control-systems",
+    "digital-electronics",
+    "opto-electronics",
+    "project-management"
+  ];
+  for (const s of comingSoonSlugs) {
+    assert.equal(bySlug[s].status, "coming_soon", `${s} should be coming_soon`);
+  }
+});
+
+test("createCourseEngine isolates solved, flashcard, and timer keys by storagePrefix while sharing em_dark_mode", () => {
+  const store = createMemoryStorage();
+  const emTopo = {
+    slug: "fields-theory",
+    storagePrefix: "em",
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2 },
+    lessons: [{ file: "l1.html", regular: 2, starred: 0, isExam: false }]
+  };
+  const telTopo = {
+    slug: "telecommunication",
+    storagePrefix: "telecom",
+    cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2 },
+    lessons: [{ file: "l1.html", regular: 2, starred: 0, isExam: false }]
+  };
+
+  const em = createCourseEngine(store, emTopo);
+  const tel = createCourseEngine(store, telTopo);
+
+  em.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true });
+  tel.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true, "1": true });
+  em.setFlashcardState("c1", "got");
+  tel.setFlashcardState("c1", "missed");
+
+  assert.deepEqual(em.loadLessonState("l1.html").solvedIds, ["0"]);
+  assert.deepEqual(tel.loadLessonState("l1.html").solvedIds, ["0", "1"]);
+  assert.equal(em.loadFlashcardState().c1, "got");
+  assert.equal(tel.loadFlashcardState().c1, "missed");
+
+  assert.ok(store.getItem("em_solved_v2::l1.html"));
+  assert.ok(store.getItem("telecom_solved_v2::l1.html"));
+  assert.ok(store.getItem("em_cheatsheet_fc_v1"));
+  assert.ok(store.getItem("telecom_cheatsheet_fc_v1"));
+
+  // Dark mode is shared globally via em_dark_mode
+  tel.setDarkMode(true);
+  assert.equal(em.getDarkMode(), true);
+  assert.equal(store.getItem("em_dark_mode"), "1");
+});
+
+test("buildDashboardModel returns active cards with live stats and comingSoon cards", () => {
+  const store = createMemoryStorage();
+  const registry = [
+    {
+      slug: "fields-theory",
+      status: "active",
+      storagePrefix: "em",
+      code: "ELC34xx",
+      title: "Fields Theory (Electromagnetics)",
+      subtitle: "Ch. 6–9",
+      brand: "EM",
+      cheatSheet: { file: "master-cheat-sheet.html", flashcards: 2, starredFlashcardIds: [] },
+      lessons: [
+        { file: "l1.html", regular: 2, starred: 0, isExam: false },
+        { file: "e1.html", regular: 2, starred: 0, isExam: true }
+      ]
+    },
+    {
+      slug: "antenna",
+      status: "coming_soon",
+      storagePrefix: "antenna",
+      code: "",
+      title: "Antenna",
+      subtitle: "Coming soon",
+      brand: "Antenna",
+      cheatSheet: { file: "master-cheat-sheet.html", flashcards: 0, starredFlashcardIds: [] },
+      lessons: []
+    }
+  ];
+
+  const em = createCourseEngine(store, registry[0]);
+  em.saveLessonState("l1.html", [{ id: "0", isStar: false }, { id: "1", isStar: false }], { "0": true, "1": true });
+  em.setFlashcardState("c1", "got");
+  em.setFlashcardState("c2", "got");
+
+  const model = buildDashboardModel(store, registry);
+  assert.equal(model.active.length, 1);
+  assert.equal(model.comingSoon.length, 1);
+
+  const card = model.active[0];
+  assert.equal(card.slug, "fields-theory");
+  assert.equal(card.code, "ELC34xx");
+  assert.equal(card.title, "Fields Theory (Electromagnetics)");
+  assert.equal(card.subtitle, "Ch. 6–9");
+  assert.equal(card.href, "courses/fields-theory/index.html");
+  assert.equal(card.allLessonsPct, 100);
+  assert.equal(card.revisionPct, 50); // Cheat Sheet 100%, E1 0% -> 50%
+  assert.equal(card.masteredCount, 2); // l1 + cheatSheet mastered
+  assert.equal(card.totalMasterable, 3); // l1 + e1 + cheatSheet
+
+  assert.equal(model.comingSoon[0].slug, "antenna");
+  assert.equal(model.comingSoon[0].title, "Antenna");
+});
+
+test("buildTopbarModel exposes unified dashboardHref, prev/next, Lessons dropdown, Exams dropdown, and Cheat Sheet link", () => {
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  // Mark L1 100% solved
+  engine.saveLessonState("0001-capacitance-energy-multidielectrics.html", [
+    { id: "0", isStar: true }, { id: "1", isStar: true },
+    { id: "2", isStar: true }, { id: "3", isStar: true },
+    { id: "4", isStar: false }, { id: "5", isStar: false },
+  ], { "0": true, "1": true, "2": true, "3": true, "4": true, "5": true });
+
+  const fromHub = engine.buildTopbarModel("index.html");
+  assert.equal(fromHub.dashboardHref, "../../index.html");
+  assert.equal(fromHub.hubLink.isActive, true);
+  assert.equal(fromHub.lessonDropdown.length, 8); // L1–L7 + Ch. 2–5 refresher
+  assert.equal(fromHub.lessonDropdown[0].isMastered, true);
+  assert.equal(fromHub.examDropdown.length, 2); // Final 61 + Mids 62/61
+  assert.equal(fromHub.cheatSheetLink.href, "reference/master-cheat-sheet.html");
+  assert.equal(fromHub.prev, null);
+  assert.equal(fromHub.next, null);
+
+  const fromL1 = engine.buildTopbarModel("0001-capacitance-energy-multidielectrics.html");
+  assert.equal(fromL1.dashboardHref, "../../../index.html");
+  assert.equal(fromL1.lessonDropdown[0].isActive, true);
+  assert.equal(fromL1.lessonDropdown[0].isMastered, true);
+  assert.equal(fromL1.prev.href, "../reference/master-cheat-sheet.html");
+  assert.equal(fromL1.next.href, "0002-coaxial-spherical-capacitors.html");
+
+  const fromCS = engine.buildTopbarModel("master-cheat-sheet.html");
+  assert.equal(fromCS.dashboardHref, "../../../index.html");
+  assert.equal(fromCS.cheatSheetLink.isActive, true);
+  assert.equal(fromCS.prev, null);
+  assert.equal(fromCS.next.href, "../lessons/0001-capacitance-energy-multidielectrics.html");
+});
+
+test("Telecom Hub topbar brand is derived from topology, never hardcoded to EM Exam Sprint", () => {
+  const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
+  assert.ok(telecom, "telecommunication course must exist");
+  const engine = createCourseEngine(createMemoryStorage(), telecom);
+  const fromHub = engine.buildTopbarModel("index.html");
+  assert.equal(fromHub.brand, "Telecom Exam Sprint · Course Hub");
+  assert.ok(!fromHub.brand.includes("EM Exam Sprint"));
+});
+
+test("SiteRoutes returns exact relative paths for all 4 page kinds", () => {
+  assert.equal(SiteRoutes.toDashboard("dashboard"), "index.html");
+  assert.equal(SiteRoutes.toDashboard("hub"), "../../index.html");
+  assert.equal(SiteRoutes.toDashboard("lesson"), "../../../index.html");
+  assert.equal(SiteRoutes.toDashboard("reference"), "../../../index.html");
+
+  assert.equal(SiteRoutes.toHub("hub"), "index.html");
+  assert.equal(SiteRoutes.toHub("lesson"), "../index.html");
+  assert.equal(SiteRoutes.toHub("reference"), "../index.html");
+
+  assert.equal(SiteRoutes.toCourseHub("telecommunication"), "courses/telecommunication/index.html");
+
+  assert.equal(SiteRoutes.toAsset("dashboard", "drills.js"), "assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("hub", "drills.js"), "../../assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("lesson", "drills.js"), "../../../assets/drills.js");
+  assert.equal(SiteRoutes.toAsset("reference", "drills.js"), "../../../assets/drills.js");
+});
+
+test("Telecommunication end-to-end link resolution for 13 lessons, Cheat Sheet, Hub, and Dashboard", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.resolve(__dirname, "..");
+  const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
+  assert.equal(telecom.lessons.length, 13);
+
+  const engine = createCourseEngine(createMemoryStorage(), telecom);
+  const checkFromPage = (pageFile, dirRel) => {
+    const model = engine.buildTopbarModel(pageFile);
+    const checkHref = (href, label) => {
+      const target = path.resolve(root, dirRel, href);
+      assert.ok(fs.existsSync(target), `Missing target for ${label} from ${pageFile}: ${href} -> ${target}`);
+    };
+    checkHref(model.dashboardHref, "dashboard");
+    checkHref(model.hubLink.href, "hub");
+    checkHref(model.cheatSheetLink.href, "cheatSheet");
+    model.lessonDropdown.forEach((item) => checkHref(item.href, `lesson:${item.label}`));
+    model.examDropdown.forEach((item) => checkHref(item.href, `exam:${item.label}`));
+    if (model.prev) checkHref(model.prev.href, "prev");
+    if (model.next) checkHref(model.next.href, "next");
+  };
+
+  checkFromPage("index.html", "courses/telecommunication");
+  checkFromPage(telecom.cheatSheet.file, "courses/telecommunication/reference");
+  telecom.lessons.forEach((l) => checkFromPage(l.file, "courses/telecommunication/lessons"));
+});
+
+function createDomStub() {
+  function makeEl(tag) {
+    const classes = new Set();
+    const attrs = {};
+    const listeners = {};
+    const children = [];
+    const el = {
+      tagName: tag.toUpperCase(),
+      href: "",
+      type: "",
+      textContent: "",
+      title: "",
+      className: "",
+      children,
+      classList: {
+        add: (...names) => names.forEach((n) => classes.add(n)),
+        remove: (...names) => names.forEach((n) => classes.delete(n)),
+        contains: (n) => classes.has(n),
+        toggle: (n, force) => {
+          if (force === undefined) {
+            if (classes.has(n)) classes.delete(n);
+            else classes.add(n);
+          } else if (force) classes.add(n);
+          else classes.delete(n);
+        }
+      },
+      setAttribute: (k, v) => { attrs[k] = String(v); },
+      getAttribute: (k) => attrs[k] || null,
+      appendChild: (child) => { children.push(child); return child; },
+      contains: (target) => el === target || children.some((c) => c.contains(target)),
+      addEventListener: (ev, fn) => { (listeners[ev] = listeners[ev] || []).push(fn); },
+      dispatch: (ev, payload = {}) => {
+        (listeners[ev] || []).forEach((fn) => fn(payload));
+      }
+    };
+    return el;
+  }
+  const docListeners = {};
+  const doc = {
+    createElement: (tag) => makeEl(tag),
+    addEventListener: (ev, fn) => { (docListeners[ev] = docListeners[ev] || []).push(fn); },
+    dispatch: (ev, payload = {}) => {
+      (docListeners[ev] || []).forEach((fn) => fn(payload));
+    }
+  };
+  return { doc, makeEl };
+}
+
+test("topbar buttons share 34px pill height and back button is a 34px circle", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const css = fs.readFileSync(path.resolve(__dirname, "../assets/course.css"), "utf8");
+
+  const navBtn = resolveDeclarations(css, ".topbar-nav a");
+  assert.equal(navBtn.height, "34px");
+  assert.equal(navBtn["border-radius"], "999px");
+
+  const navButton = resolveDeclarations(css, ".topbar-nav button");
+  assert.equal(navButton.height, "34px");
+  assert.equal(navButton["border-radius"], "999px");
+
+  const back = resolveDeclarations(css, ".topbar-back");
+  assert.equal(back.width, "34px");
+  assert.equal(back.height, "34px");
+  assert.equal(back["border-radius"], "50%");
+});
+
+test("theme tokens keep Fields Theory default and apply PO1 palette to Telecommunication", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const css = fs.readFileSync(path.resolve(__dirname, "../assets/course.css"), "utf8");
+
+  const root = resolveDeclarations(css, ":root");
+  assert.equal(root["--navy"], "#1e3a8a");
+  assert.equal(root["--amber-border"], "#d97706");
+  assert.equal(root["--topbar-bg"], "#1e3a8a");
+
+  const dark = resolveDeclarations(css, "body.dark-mode");
+  assert.equal(dark["--topbar-bg"], "#0d1320");
+  assert.equal(dark["--topbar-ctrl-hover-bg"], "#2563eb");
+  assert.equal(dark["--topbar-ctrl-hover-fg"], "#ffffff");
+
+  const tcLight = resolveDeclarations(css, 'body[data-course="telecommunication"]');
+  assert.equal(tcLight["--navy"], "#4c1d95");
+  assert.equal(tcLight["--amber-border"], "#ea580c");
+  assert.equal(tcLight["--bg"], "#fcfbfe");
+  assert.equal(tcLight["--topbar-bg"], "#4c1d95");
+
+  const tcDark = resolveDeclarations(css, 'body.dark-mode[data-course="telecommunication"]');
+  assert.equal(tcDark["--navy"], "#c4b5fd");
+  assert.equal(tcDark["--amber-border"], "#f97316");
+  assert.equal(tcDark["--bg"], "#120f1d");
+  assert.equal(tcDark["--topbar-bg"], "#231247");
+  assert.equal(tcDark["--topbar-ctrl-hover-bg"], "#7c3aed");
+  assert.equal(tcDark["--topbar-ctrl-hover-fg"], "#ffffff");
+});
+
+test("all topbar controls, subbars, drills, and back arrow share hover token seam", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const css = fs.readFileSync(path.resolve(__dirname, "../assets/course.css"), "utf8");
+
+  for (const sel of [
+    ".topbar-back:hover",
+    ".topbar-nav a:hover",
+    ".topbar-nav button:hover",
+    ".topbar-nav a.active",
+    ".topbar-subbar a:hover",
+    ".topbar-subbar a.is-active",
+    ".topbar-drills a:hover",
+    ".topbar-drills a:active"
+  ]) {
+    const decl = resolveDeclarations(css, sel);
+    assert.equal(decl.background, "var(--topbar-ctrl-hover-bg)", `Expected hover bg token on ${sel}`);
+    assert.equal(decl.color, "var(--topbar-ctrl-hover-fg)", `Expected hover fg token on ${sel}`);
+    assert.equal(decl["border-color"], "var(--topbar-ctrl-hover-border)", `Expected hover border token on ${sel}`);
+  }
+
+  // Dead dropdown CSS is deleted
+  assert.equal(Object.keys(resolveDeclarations(css, ".topbar-dropdown-menu")).length, 0);
+
+  // Subbar and drills share container layout and link styling
+  assert.equal(resolveDeclarations(css, ".topbar-subbar").flex, "0 0 100%");
+  assert.equal(resolveDeclarations(css, ".topbar-subbar")["justify-content"], "center");
+  assert.equal(resolveDeclarations(css, ".topbar-drills").flex, "0 0 100%");
+  assert.equal(resolveDeclarations(css, ".topbar-subbar a")["border-radius"], "5px");
+  assert.equal(resolveDeclarations(css, ".topbar-drills a")["border-radius"], "5px");
+});
+
+test("createSubbarController manages mutually exclusive drawers, Escape, and outside click", () => {
+  const { doc, makeEl } = createDomStub();
+  const navHost = makeEl("nav");
+  const ctrl = createSubbarController(navHost, doc);
+
+  const lessons = ctrl.add("Lessons", "lessons", [
+    { href: "l1.html", file: "l1.html", label: "L1", isActive: true }
+  ]);
+  const exams = ctrl.add("Exams", "exams", [
+    { href: "e1.html", file: "e1.html", label: "E1", isMastered: true }
+  ]);
+  navHost.appendChild(lessons.btn);
+  navHost.appendChild(exams.btn);
+  ctrl.mountSubbars();
+  ctrl.bindGlobalDismiss();
+
+  assert.equal(lessons.btn.className, "topbar-subbar-btn");
+  assert.equal(lessons.btn.getAttribute("aria-expanded"), "false");
+
+  // Open Lessons
+  lessons.btn.dispatch("click", { stopPropagation() {} });
+  assert.equal(lessons.subbar.classList.contains("is-open"), true);
+  assert.equal(lessons.btn.getAttribute("aria-expanded"), "true");
+  assert.equal(navHost.classList.contains("has-open-subbar"), true);
+
+  // Opening Exams closes Lessons
+  exams.btn.dispatch("click", { stopPropagation() {} });
+  assert.equal(lessons.subbar.classList.contains("is-open"), false);
+  assert.equal(exams.subbar.classList.contains("is-open"), true);
+  assert.equal(navHost.classList.contains("has-open-subbar"), true);
+
+  // Escape closes all
+  doc.dispatch("keydown", { key: "Escape" });
+  assert.equal(exams.subbar.classList.contains("is-open"), false);
+  assert.equal(navHost.classList.contains("has-open-subbar"), false);
+
+  // Re-open and dismiss with outside click
+  lessons.btn.dispatch("click", { stopPropagation() {} });
+  doc.dispatch("click", { target: makeEl("div") });
+  assert.equal(lessons.subbar.classList.contains("is-open"), false);
+  assert.equal(navHost.classList.contains("has-open-subbar"), false);
+});
+
+test("dark-mode secondary buttons (used in .fc-controls) use theme tokens instead of hardcoded slate blue", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const css = fs.readFileSync(path.resolve(__dirname, "../assets/course.css"), "utf8");
+
+  const sec = resolveDeclarations(css, "body.dark-mode .btn.secondary");
+  assert.equal(sec.background, "var(--surface-alt)");
+  assert.equal(sec["border-color"], "var(--border)");
+
+  const secHover = resolveDeclarations(css, "body.dark-mode .btn.secondary:hover");
+  assert.equal(secHover.background, "var(--toc-hover)");
+  assert.equal(secHover.color, "var(--ink)");
 });

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: Teletraffic, Switching &amp; Forecasting — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lectures 7–9 &middot; Teletraffic, SPC Switching &amp; Forecasting</p>
+    <h1>Teletraffic, Switching &amp; Forecasting</h1>
+    <div class="meta-row">
+      <span class="badge p1">3 Regular drills</span>
+      <span class="badge star">3 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Apply Erlang-B directly for blocked-calls-cleared (M/M/k/k) systems:</strong> Given offered traffic <code>A = &lambda;/&mu;</code> (in Erlangs) and <code>n</code> trunks, compute blocking probability <code>B(A, n) = (Aⁿ/n!) / &Sigma;(Aⁱ/i!)</code> to verify Grade of Service (GoS) targets such as 1% or 3%.</li>
+        <li><strong>Trace the Subscriber Distribution Network from LE to home:</strong> Memorize the hierarchy inside the Local Exchange (LE) access loop: Main Distribution Frame (MDF) &rarr; Feeder cable &rarr; Cabinet &rarr; Branch cable &rarr; Pillar &rarr; Distribution cable &rarr; Distribution Box (DB) &rarr; Subscriber drop wire.</li>
+        <li><strong>Count crosspoints carefully in single-stage vs. 3-stage switches:</strong> A single-stage non-blocking matrix of size <code>N &times; N</code> requires <code>N²</code> crosspoints. A 3-stage space switch (3-SSS) with <code>r = N/n</code> outer switches and <code>k</code> middle switches uses <code>C₃ = 2rnk + kr²</code>, and is strictly non-blocking when <code>k = 2n &minus; 1</code>.</li>
+        <li><strong>Know the SPC exchange architecture:</strong> Stored Program Control (SPC) replaces hardwired relay logic with software control consisting of a call store register (temporary call state), common control processing (CPU), and program control memory.</li>
+        <li><strong>Match each demand forecasting model to its subscriber sector:</strong> Industrial uses <em>linear</em> growth (<code>Yₜ = M + bt</code>), Business uses <em>exponential</em> growth (<code>Yₖ = M(1+b)ᵏ⁻¹</code>), and Residential uses <em>logistic (S-curve)</em> growth toward saturation <code>S</code> (<code>Yₜ = S / (1 + e⁻⁽ᵗ⁻ᵗ⁰⁾)</code>).</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Erlang-B &amp; Switching Formulas</h3>
+        <ul>
+          <li><strong>Erlang-B:</strong> <span class="math">B(A, n) = (A<sup>n</sup>/n!) / &Sigma;<sub>i=0..n</sub> (A<sup>i</sup>/i!)</span></li>
+          <li><strong>Single-stage matrix:</strong> <span class="math">C<sub>1</sub> = N<sup>2</sup></span> crosspoints</li>
+          <li><strong>3-Stage Clos (3-SSS):</strong> <span class="math">C<sub>3</sub> = 2rnk + kr<sup>2</sup></span>, non-blocking for <span class="math">k = 2n &minus; 1</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Demand Forecasting Models</h3>
+        <ul>
+          <li><strong>Industrial (Linear):</strong> <span class="math">Y<sub>t</sub> = M + b t</span></li>
+          <li><strong>Business (Exponential):</strong> <span class="math">Y<sub>k</sub> = M(1 + b)<sup>k&minus;1</sup></span></li>
+          <li><strong>Residential (Logistic):</strong> <span class="math">Y<sub>t</sub> = S / (1 + e<sup>&minus;(t&minus;t<sub>0</sub>)</sup>)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <!-- DRILL 1: Numerical Erlang-B -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 7 &middot; Final B58 Q4 &amp; Final B59 Q3</span>
+      </div>
+      <p><strong>Erlang-B Blocking Probability:</strong> A small junction group has <span class="math">n = 3</span> trunks and receives an offered traffic of <span class="math">A = 2</span> Erlangs under a blocked-calls-cleared (<span class="math">M/M/k/k</span>) model. Calculate the Grade of Service (blocking probability) <span class="math">B(2, 3)</span> in percent.</p>
+
+      <div class="num-check" data-num-check data-answer="21.05" data-tol="2" data-unit="%">
+        <label>Blocking probability B(2, 3):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">%</span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Numerator):</span>
+          <div class="step-line">Compute the top term of the Erlang-B formula for <span class="math">n = 3</span> trunks and <span class="math">A = 2</span> Erlangs: <span class="math">A<sup>n</sup>/n! = 2<sup>3</sup> / 3! = 8 / 6 = 4/3 &approx; 1.3333</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Denominator):</span>
+          <div class="step-line">Sum all states from <span class="math">i = 0</span> to <span class="math">n = 3</span>: <span class="math">1 + A + A<sup>2</sup>/2! + A<sup>3</sup>/3! = 1 + 2 + 2 + 4/3 = 19/3 &approx; 6.3333</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Ratio &amp; GoS Interpretation):</span>
+          <div class="step-line"><span class="math">B(2, 3) = (4/3) / (19/3) = 4/19 &approx; 0.2105 = <strong>21.05%</strong></span>. Because 21% blocking exceeds typical 1%–3% GoS targets, more junction trunks are required.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 2: Numerical 3-SSS Crosspoints -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 8 &middot; Final B59 Q5</span>
+      </div>
+      <p><strong>Single-Stage vs. 3-Stage Space Switching (3-SSS):</strong> A strictly non-blocking switch connects <span class="math">N = 1000</span> inlets to <span class="math">N = 1000</span> outlets. Compare the total crosspoints of a single-stage matrix with a 3-stage Clos switch using <span class="math">n = 10</span> lines per input switch (<span class="math">r = 100</span> outer switches per stage).</p>
+
+      <div class="num-check" data-num-check data-answer="1000000" data-tol="2" data-unit="crosspoints">
+        <label>Single-stage crosspoints C&#8321;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">crosspoints</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="228000" data-tol="2" data-unit="crosspoints">
+        <label>3-Stage Clos crosspoints C&#8323;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">crosspoints</span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Single-Stage Matrix):</span>
+          <div class="step-line">A direct non-blocking <span class="math">N &times; N</span> crossbar requires one crosspoint per inlet–outlet pair: <span class="math">C<sub>1</sub> = N<sup>2</sup> = 1000<sup>2</sup> = <strong>1,000,000 crosspoints</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Clos Non-Blocking Condition):</span>
+          <div class="step-line">For strictly non-blocking operation in a 3-stage Clos switch, <span class="math">k = 2n &minus; 1 = 2(10) &minus; 1 = 19</span> middle switches are needed.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (3-Stage Total &amp; Savings):</span>
+          <div class="step-line"><span class="math">C<sub>3</sub> = 2rnk + kr<sup>2</sup> = 2(100)(10)(19) + 19(100<sup>2</sup>) = 38,000 + 190,000 = <strong>228,000 crosspoints</strong></span>, giving a 77.2% reduction compared with the single-stage matrix.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 3: Numerical Demand Forecasting -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 9 &middot; Final B59 Q2</span>
+      </div>
+      <p><strong>Telephone Demand Forecasting:</strong> Compute the forecasted demand for each sector:<br>
+        (a) <strong>Industrial (linear):</strong> <span class="math">M = 120, b = 15/yr</span> at <span class="math">t = 8</span>.<br>
+        (b) <strong>Business (exponential):</strong> <span class="math">M = 200, b = 0.10</span> at <span class="math">k = 4</span>.<br>
+        (c) <strong>Residential (logistic):</strong> saturation <span class="math">S = 10000, t<sub>0</sub> = 5</span> at <span class="math">t = 5</span>.
+      </p>
+
+      <div class="num-check" data-num-check data-answer="240" data-tol="2" data-unit="lines">
+        <label>(a) Industrial Y&#8328;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="266.2" data-tol="2" data-unit="lines">
+        <label>(b) Business Y&#8324;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="5000" data-tol="2" data-unit="lines">
+        <label>(c) Residential Y&#8325;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Industrial — Linear):</span>
+          <div class="step-line">Substitute <span class="math">M = 120, b = 15, t = 8</span> into the linear model <span class="math">Y<sub>t</sub> = M + bt</span> to obtain <span class="math">Y<sub>8</sub> = 120 + 15(8) = <strong>240 lines</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Business — Exponential):</span>
+          <div class="step-line">Substitute <span class="math">M = 200, b = 0.10, k = 4</span> into <span class="math">Y<sub>k</sub> = M(1 + b)<sup>k&minus;1</sup></span> to obtain <span class="math">Y<sub>4</sub> = 200(1.10)<sup>3</sup> = 200(1.331) = <strong>266.2 lines</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Residential — Logistic):</span>
+          <div class="step-line">At the inflection point <span class="math">t = t<sub>0</sub> = 5</span>, the exponent vanishes (<span class="math">e<sup>0</sup> = 1</span>), so <span class="math">Y<sub>5</sub> = 10000 / (1 + 1) = <strong>5000 lines</strong></span> (exactly half of saturation <span class="math">S</span>).</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 4 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 7 &middot; Access Network</span>
+      </div>
+      <p><strong>Subscriber Distribution Network:</strong> Trace the physical cabling hierarchy from the Local Exchange (LE) MDF to the subscriber telephone.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Exchange to Cabinet):</span>
+          <div class="step-line">Pairs leave the Local Exchange (LE) via the <strong>Main Distribution Frame (MDF)</strong>, then travel underground in high-capacity <strong>Feeder Cables</strong> to a street <strong>Cabinet</strong>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Cabinet to Pillar):</span>
+          <div class="step-line">From the cabinet, medium-sized <strong>Branch Cables</strong> fan out to local <strong>Pillars</strong> that provide flexibility points for cross-connecting subscriber pairs.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Pillar to Subscriber):</span>
+          <div class="step-line">Smaller <strong>Distribution Cables</strong> terminate at a <strong>Distribution Box (DB)</strong> near buildings, from which an individual <strong>Subscriber Drop Wire</strong> runs to the telephone handset.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 5 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 8 &middot; SPC &amp; TST</span>
+      </div>
+      <p><strong>SPC Exchange &amp; TST Switching:</strong> Name the three core software/control blocks of a Stored Program Control (SPC) exchange and explain what TST stands for in digital switching.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (SPC Blocks):</span>
+          <div class="step-line">(1) <strong>Call Store Register</strong> (holds active call states), (2) <strong>Common Control Processing</strong> (executes switching logic), and (3) <strong>Program Control Memory</strong> (stores exchange software instructions).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (TST Switching):</span>
+          <div class="step-line"><strong>TST</strong> stands for <strong>Time–Space–Time</strong> switching: an input time switch reorders time slots, a central space switch routes between highways, and an output time switch places each sample into its destination time slot.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Advantage of SPC):</span>
+          <div class="step-line">Unlike hardwired electromechanical exchanges, SPC allows new subscriber services, routing rules, and diagnostics to be added by updating software in Program Control Memory without rewiring hardware.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 6 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge">Lecture 7 &middot; GoS &amp; Traffic</span>
+      </div>
+      <p><strong>Definition of Erlang &amp; Grade of Service (GoS):</strong> Define one Erlang of traffic and state why a lower GoS value (e.g., 1% vs. 3%) requires more junction trunks.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Definition of 1 Erlang):</span>
+          <div class="step-line"><strong>1 Erlang</strong> equals one circuit continuously occupied for one full hour. It is a dimensionless ratio <span class="math">A = &lambda;/&mu;</span> of mean arrival rate <span class="math">&lambda;</span> to service rate <span class="math">&mu;</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Grade of Service):</span>
+          <div class="step-line"><strong>GoS</strong> is the probability that an arriving call is blocked and cleared during the busy hour because all <span class="math">n</span> trunks are busy, computed using Erlang-B <span class="math">B(A, n)</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Trunk Provisioning):</span>
+          <div class="step-line">A lower GoS target (e.g., 1% instead of 3%) demands higher link availability, so the network operator must provision additional reserve trunks to absorb random traffic peaks for the same offered load.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lectures <code>lec.7.pdf</code>–<code>lec.9.pdf</code>, Final B58, Final B59.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>
