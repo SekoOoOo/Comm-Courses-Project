@@ -10,6 +10,7 @@
   var COURSES_REGISTRY = [
     {
       slug: "fields-theory",
+      batch: "Batch 62",
       status: "active",
       storagePrefix: "em",
       code: "ELC34xx",
@@ -51,6 +52,7 @@
     },
     {
       slug: "telecommunication",
+      batch: "Batch 61",
       status: "active",
       storagePrefix: "telecom",
       code: "ELC3407",
@@ -90,11 +92,11 @@
         { file: "0013-exam-final-b59.html",                  navLabel: "Final B59", brand: "Telecom Exam Sprint · Final B59", title: "Final Exam B59 & Older Part II (Timed)", subtitle: "100 marks · 180 min · RAN, Switching, Quantizers & TV", regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 }
       ]
     },
-    { slug: "antenna", status: "coming_soon", storagePrefix: "antenna", code: "", title: "Antenna", subtitle: "Coming soon", brand: "Antenna", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
-    { slug: "control-systems", status: "coming_soon", storagePrefix: "ctrl", code: "", title: "Control Systems", subtitle: "Coming soon", brand: "Control Systems", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
-    { slug: "digital-electronics", status: "coming_soon", storagePrefix: "de", code: "", title: "Digital Electronics", subtitle: "Coming soon", brand: "Digital Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
-    { slug: "opto-electronics", status: "coming_soon", storagePrefix: "opto", code: "", title: "Opto-Electronics", subtitle: "Coming soon", brand: "Opto-Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
-    { slug: "project-management", status: "coming_soon", storagePrefix: "pm", code: "", title: "Project Management", subtitle: "Coming soon", brand: "Project Management", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] }
+    { slug: "antenna", batch: "Batch 61", status: "coming_soon", storagePrefix: "antenna", code: "", title: "Antenna", subtitle: "Coming soon", brand: "Antenna", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "control-systems", batch: "Batch 61", status: "coming_soon", storagePrefix: "ctrl", code: "", title: "Control Systems", subtitle: "Coming soon", brand: "Control Systems", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "digital-electronics", batch: "Batch 61", status: "coming_soon", storagePrefix: "de", code: "", title: "Digital Electronics", subtitle: "Coming soon", brand: "Digital Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "opto-electronics", batch: "Batch 61", status: "coming_soon", storagePrefix: "opto", code: "", title: "Opto-Electronics", subtitle: "Coming soon", brand: "Opto-Electronics", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] },
+    { slug: "project-management", batch: "Batch 61", status: "coming_soon", storagePrefix: "pm", code: "", title: "Project Management", subtitle: "Coming soon", brand: "Project Management", cheatSheet: { file: "master-cheat-sheet.html", navLabel: "Cheat Sheet", flashcards: 0, starredFlashcardIds: [] }, lessons: [] }
   ];
 
   var COURSE_TOPOLOGY = COURSES_REGISTRY[0];
@@ -939,10 +941,19 @@
       };
     }
 
+    function classifyDrillType(spec) {
+      var hasRecall = !!(spec && spec.hasRecall);
+      var hasNumeric = !!(spec && spec.hasNumeric);
+      if (hasRecall && hasNumeric) return "Mixed";
+      if (hasRecall) return "Written";
+      return "Calculation";
+    }
+
     return {
       topology: topo,
       findLessonMeta: findLessonMeta,
       gradeNumeric: gradeNumeric,
+      classifyDrillType: classifyDrillType,
       loadLessonState: loadLessonState,
       saveLessonState: saveLessonState,
       computeExamScore: computeExamScore,
@@ -978,16 +989,30 @@
     var registry = coursesRegistry || COURSES_REGISTRY;
     var active = [];
     var comingSoon = [];
+    var batchMap = {};
+    var batchOrder = ["Batch 61", "Batch 62"];
+
+    function getBucket(label) {
+      if (!batchMap[label]) {
+        batchMap[label] = { label: label, active: [], comingSoon: [] };
+        if (batchOrder.indexOf(label) === -1) batchOrder.push(label);
+      }
+      return batchMap[label];
+    }
+
     for (var i = 0; i < registry.length; i++) {
       var c = registry[i];
+      var batchLabel = c.batch || "Batch 61";
+      var bucket = getBucket(batchLabel);
       if (c.status === "active") {
         var eng = createCourseEngine(storageAdapter, c);
         var stats = eng.computeProgressStats();
         var mastered = eng.getMasteredFiles(85);
         var totalMasterable = (c.lessons ? c.lessons.length : 0) + (c.cheatSheet ? 1 : 0);
         var masteredCount = Object.keys(mastered).length;
-        active.push({
+        var activeItem = {
           slug: c.slug,
+          batch: batchLabel,
           code: c.code || "",
           title: c.title || c.slug,
           subtitle: c.subtitle || "",
@@ -996,17 +1021,28 @@
           revisionPct: stats.revisionPct,
           masteredCount: masteredCount,
           totalMasterable: totalMasterable
-        });
+        };
+        active.push(activeItem);
+        bucket.active.push(activeItem);
       } else {
-        comingSoon.push({
+        var comingItem = {
           slug: c.slug,
+          batch: batchLabel,
           code: c.code || "",
           title: c.title || c.slug,
           subtitle: c.subtitle || "Coming soon"
-        });
+        };
+        comingSoon.push(comingItem);
+        bucket.comingSoon.push(comingItem);
       }
     }
-    return { active: active, comingSoon: comingSoon };
+
+    var batches = [];
+    for (var b = 0; b < batchOrder.length; b++) {
+      var bLabel = batchOrder[b];
+      if (batchMap[bLabel]) batches.push(batchMap[bLabel]);
+    }
+    return { active: active, comingSoon: comingSoon, batches: batches };
   }
 
   /* ------------------------------------------------------------------------
@@ -1630,6 +1666,21 @@
       var meta = card.querySelector(".meta-row");
       if (!meta) return;
 
+      if (!meta.querySelector("[data-drill-type]")) {
+        var typeBadge = document.createElement("span");
+        typeBadge.className = "badge p1";
+        typeBadge.setAttribute("data-drill-type", "1");
+        typeBadge.textContent = engine.classifyDrillType({
+          hasRecall: !!card.querySelector("[data-recall]"),
+          hasNumeric: !!card.querySelector("[data-num-check]")
+        });
+        if (meta.firstElementChild) {
+          meta.insertBefore(typeBadge, meta.firstElementChild.nextSibling);
+        } else {
+          meta.appendChild(typeBadge);
+        }
+      }
+
       var id = String(idx);
       var label = document.createElement("label");
       label.className = "solved-toggle";
@@ -2035,8 +2086,8 @@
 
   function renderMainDashboard(container, model) {
     if (!container || !model) return;
-    var activeHtml = (model.active || []).map(function (c) {
-      return '<a class="dash-card" href="' + c.href + '">' +
+    function renderActiveCard(c) {
+      return '<a class="dash-card" data-course="' + c.slug + '" href="' + c.href + '">' +
         '<div class="dash-card-head">' +
           '<span class="dash-card-title">' + c.title + '</span>' +
           (c.code ? '<span class="badge">' + c.code + '</span>' : '') +
@@ -2051,9 +2102,9 @@
           '<div class="prog-fill prog-fill-all-lessons" style="width:' + c.allLessonsPct + '%"></div>' +
         '</div>' +
       '</a>';
-    }).join("");
+    }
 
-    var comingHtml = (model.comingSoon || []).map(function (c) {
+    function renderComingCard(c) {
       return '<div class="dash-card is-coming-soon" aria-disabled="true">' +
         '<div class="dash-card-head">' +
           '<span class="dash-card-title">' + c.title + '</span>' +
@@ -2061,10 +2112,16 @@
         '</div>' +
         '<div class="dash-card-sub">' + c.subtitle + '</div>' +
       '</div>';
-    }).join("");
+    }
 
-    container.innerHTML =
-      '<div class="dash-grid">' + activeHtml + comingHtml + '</div>';
+    var batches = model.batches || [];
+    container.innerHTML = batches.map(function (b) {
+      return '<h2 class="hub-section-title">' + b.label + '</h2>' +
+        '<div class="dash-grid">' +
+          (b.active || []).map(renderActiveCard).join("") +
+          (b.comingSoon || []).map(renderComingCard).join("") +
+        '</div>';
+    }).join("");
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -1,0 +1,68 @@
+{
+  "multipath": {
+    "source": "Lectures/lec.1.pdf",
+    "page": 1,
+    "scaleTo": 2120,
+    "box": [
+      164,
+      448,
+      1144,
+      880
+    ]
+  },
+  "irs": {
+    "source": "Lectures/lec.3.pdf",
+    "page": 1,
+    "scaleTo": 2000,
+    "box": [
+      184,
+      828,
+      1180,
+      552
+    ]
+  },
+  "relay": {
+    "source": "Lectures/lec.4.pdf",
+    "page": 4,
+    "scaleTo": 1720,
+    "box": [
+      120,
+      176,
+      1060,
+      568
+    ]
+  },
+  "neural": {
+    "source": "Lectures/lec.6.pdf",
+    "page": 2,
+    "scaleTo": 1720,
+    "box": [
+      124,
+      180,
+      980,
+      624
+    ]
+  },
+  "interlacing": {
+    "source": "Lectures/Television System_2.pdf",
+    "page": 15,
+    "scaleTo": 2120,
+    "box": [
+      1000,
+      432,
+      1096,
+      844
+    ]
+  },
+  "middleware": {
+    "source": "Sheets and Exams/final B59 1st Term.pdf",
+    "page": 12,
+    "scaleTo": 4240,
+    "box": [
+      936,
+      912,
+      640,
+      608
+    ]
+  }
+}

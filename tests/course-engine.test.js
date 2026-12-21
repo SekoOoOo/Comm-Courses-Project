@@ -951,3 +951,28 @@ test("dark-mode secondary buttons (used in .fc-controls) use theme tokens instea
   assert.equal(secHover.background, "var(--toc-hover)");
   assert.equal(secHover.color, "var(--ink)");
 });
+
+test("buildDashboardModel groups Batch 61 and Batch 62 and classifyDrillType labels cards", () => {
+  const store = createMemoryStorage();
+  const model = buildDashboardModel(store, COURSES_REGISTRY);
+  assert.deepEqual(
+    model.batches.map((b) => b.label),
+    ["Batch 61", "Batch 62"]
+  );
+  assert.deepEqual(
+    model.batches[0].active.map((c) => c.slug),
+    ["telecommunication"]
+  );
+  assert.equal(model.batches[0].comingSoon.length, 5);
+  assert.deepEqual(
+    model.batches[1].active.map((c) => c.slug),
+    ["fields-theory"]
+  );
+  assert.equal(model.batches[1].comingSoon.length, 0);
+
+  const engine = createCourseEngine(store);
+  assert.equal(engine.classifyDrillType({ hasRecall: true, hasNumeric: true }), "Mixed");
+  assert.equal(engine.classifyDrillType({ hasRecall: true, hasNumeric: false }), "Written");
+  assert.equal(engine.classifyDrillType({ hasRecall: false, hasNumeric: true }), "Calculation");
+  assert.equal(engine.classifyDrillType({ hasRecall: false, hasNumeric: false }), "Calculation");
+});

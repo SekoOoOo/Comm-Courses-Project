@@ -82,3 +82,48 @@ test("inspectCourseHtml parses flashcards and flashcard chapter groups", () => {
     { id: "fc-3", isStar: true },
   ]);
 });
+
+const { inspectAnswers } = require("../scripts/lib/course-html-inspector.js");
+
+test("answer inspection flags missing or swapped written answers on mixed pages", () => {
+  const page = inspectCourseHtml('<article class="card"><div class="num-check"></div></article>' +
+    '<article class="card"><div class="written-recall" data-recall="other"></div></article>');
+  const problems = inspectAnswers(page, ["first", "second"], {});
+  assert.ok(problems.some(p => /card #1.*first/.test(p)));
+  assert.ok(problems.some(p => /card #2.*second/.test(p)));
+});
+
+test("written answers require a working renderer, a defined answer and fully masked phrases", () => {
+  const scripts = '<script src="../../../assets/written-recall.js"></script><script src="../recall.js"></script>';
+  const card = '<article class="card"><div class="written-recall" data-recall="radio"></div></article>';
+  const check = (value, src = scripts) => inspectAnswers(inspectCourseHtml(card + src), ["radio"], { radio: value });
+  const valid = [["Term", ["[No. 7] [uses signaling]."]]];
+  assert.deepEqual(check(valid), []);
+  assert.match(check(valid, "").join(), /script/);
+  for (const bad of [undefined, [], [["Term", []]], [["Term", ["[Signal] leak"]]], [["Term", ["[broken"]]]]) {
+    assert.match(check(bad).join(), /radio/);
+  }
+});
+
+test("non-exam drill cards separate lecture/explanation badges from sheet/exam badges", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const combined = [];
+  for (const slug of ["fields-theory", "telecommunication"]) {
+    const dir = path.join(__dirname, "../courses", slug, "lessons");
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".html") && !f.includes("exam")).sort();
+    for (const f of files) {
+      const model = inspectCourseHtml(fs.readFileSync(path.join(dir, f), "utf8"));
+      model.cards.forEach((card, idx) => {
+        for (const b of card.badges || []) {
+          const hasLec = /\b(lecture|explanation|notes)\b/i.test(b.text);
+          const hasSheetExam = /\b(sheet|exam|midterm|mid\b|final)\b/i.test(b.text);
+          if (hasLec && hasSheetExam) {
+            combined.push(`${slug}/${f} card #${idx + 1}: "${b.text}"`);
+          }
+        }
+      });
+    }
+  }
+  assert.deepEqual(combined, []);
+});

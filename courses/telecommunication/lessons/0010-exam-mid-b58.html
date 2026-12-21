@@ -31,20 +31,7 @@
       </div>
       <h3>Frequency Dependent Rejection (FDR) &amp; Adjacent Channel Interference</h3>
       <p>Explain the concept of <strong>Frequency Dependent Rejection (FDR)</strong> in ITU/NTRA spectrum management. Describe how transmitter emission masks and receiver selectivity combine to mitigate <strong>Adjacent Channel Interference (ACI)</strong> and out-of-band radiation.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Definition of FDR):</span>
-          <div class="step-line">Frequency Dependent Rejection (FDR) quantifies the attenuation that a victim receiver provides against an interfering transmitter operating at a frequency offset <span class="math">&Delta;f</span> from the tuned channel center.</div>
-          <div class="step-line">It is expressed in decibels as the ratio of total interfering power entering the receiver front-end to the power that actually passes through the IF selectivity filter after accounting for frequency offset.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Mathematical Formulation):</span>
-          <div class="step-line">FDR integrates the normalized product of the transmitter power spectral density <span class="math">S<sub>T</sub>(f)</span> and the receiver frequency selectivity response <span class="math">|H<sub>R</sub>(f &minus; &Delta;f)|<sup>2</sup></span> over all frequencies.</div>
-          <div class="step-line">Mathematically, <span class="math">FDR(&Delta;f) = 10 log<sub>10</sub> [ &int; S<sub>T</sub>(f) df / &int; S<sub>T</sub>(f)|H<sub>R</sub>(f &minus; &Delta;f)|<sup>2</sup> df ]</span>, combining both emission mask roll-off and filter rejection.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Mitigating ACI &amp; Out-of-Band Radiation):</span>
-          <div class="step-line">Separating adjacent carriers with guard bands shifts the transmitter's out-of-band sidelobes into the steep stopband of the receiver filter, significantly boosting FDR and protecting SINR and BER targets.</div>
-          <div class="step-line">Regulatory bodies such as ITU and NTRA enforce strict spectral emission masks so adjacent operators do not exceed the interference noise floor required for acceptable Quality of Service (QoS).</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="fdr"></div>
     </article>
 
     <!-- Q2 [10 marks] -->
@@ -55,20 +42,7 @@
       </div>
       <h3>In-Band Full Duplex (IBFD) &amp; Self-Interference Cancellation</h3>
       <p>Define <strong>In-Band Full Duplex (IBFD)</strong> wireless transmission. Compare it with conventional TDD/FDD schemes and explain the main challenge of self-interference cancellation along with the practical project design trade-offs.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (IBFD Concept vs TDD/FDD):</span>
-          <div class="step-line">In-Band Full Duplex allows a wireless transceiver to simultaneously transmit and receive on the exact same frequency channel and during the exact same time slot, theoretically doubling spectral efficiency.</div>
-          <div class="step-line">Unlike FDD (separate frequency bands) or TDD (separate time slots), IBFD eliminates orthogonal resource splitting and can also reduce end-to-end latency in relay and access networks.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Self-Interference Challenge):</span>
-          <div class="step-line">Because the local transmitter emits at high power (e.g., +20 to +40 dBm) right next to the receiver antenna, self-interference can be 100 to 120 dB stronger than the desired weak remote signal.</div>
-          <div class="step-line">Without massive cancellation, this local leakage saturates the receiver LNA and ADC, completely burying the desired signal and collapsing the effective SINR below the demodulation threshold.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Multi-Stage Cancellation Architecture):</span>
-          <div class="step-line">Practical IBFD systems combine three stages: passive antenna isolation/RF cancellation, analog active cancellation before the ADC, and digital baseband cancellation of residual multipath echoes.</div>
-          <div class="step-line">Project trade-offs balance hardware complexity, power consumption, and DSP processing delay against the achieved throughput gain over standard half-duplex TDD/FDD deployments.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="duplex"></div>
     </article>
   </section>
 
@@ -83,20 +57,7 @@
       </div>
       <h3>Analog TV Signal Components &amp; Modulation Types</h3>
       <p><strong>(a)</strong> List the main types of information and components carried in an analog composite TV signal [3 marks]. <strong>(b)</strong> State the modulation type used for video and sound carriers, justifying each choice [3 marks].</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (a — Composite TV Information Types):</span>
-          <div class="step-line">An analog television broadcast transmits four essential components: luminance (brightness) information, chrominance (color hue and saturation) information, audio (sound), and synchronization pulses.</div>
-          <div class="step-line">Horizontal and vertical blanking and sync pulses ensure that the receiver electron beam traces each line and field in exact phase lock with the studio camera without visible retrace lines.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (b — Video Modulation: VSB-AM):</span>
-          <div class="step-line">Video uses <strong>Vestigial Sideband Amplitude Modulation (VSB-AM)</strong>, which transmits one full sideband, the carrier, and only a small vestige of the second sideband to conserve RF channel bandwidth.</div>
-          <div class="step-line">Unlike pure SSB, VSB preserves low-frequency and DC video components that carry average scene brightness while allowing a simple, inexpensive envelope detector inside consumer TV receivers.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (b — Audio Modulation: FM):</span>
-          <div class="step-line">Audio uses <strong>Frequency Modulation (FM)</strong> on a separate sound carrier spaced near the upper edge of the channel (e.g., 5.5 MHz above the video carrier in PAL/CCIR 625-line systems).</div>
-          <div class="step-line">FM provides strong immunity to impulse noise and amplitude interference from adjacent video transitions, maintaining clear sound quality without requiring excessive audio RF power.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="analog"></div>
     </article>
 
     <!-- Q4 [4 marks] -->
@@ -138,5 +99,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>

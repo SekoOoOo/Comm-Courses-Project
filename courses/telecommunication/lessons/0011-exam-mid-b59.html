@@ -30,21 +30,8 @@
         <span class="badge">Interference Types (L1)</span>
       </div>
       <h3>Types of Wireless Interference &amp; Mitigation</h3>
-      <p>Classify the major types of interference in wireless communication systems (co-channel, adjacent channel, intermodulation, and out-of-band/spurious emissions). Explain how each affects <strong>SINR</strong> and <strong>BER</strong>.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Co-Channel &amp; Adjacent Channel Interference):</span>
-          <div class="step-line"><strong>Co-Channel Interference (CCI)</strong> occurs when two distant cells reuse the exact same carrier frequency; it is controlled by increasing frequency reuse distance and using directional sector antennas.</div>
-          <div class="step-line"><strong>Adjacent Channel Interference (ACI)</strong> arises from imperfect transmitter filtering and receiver selectivity when energy from neighboring channels spills into the desired passband.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Intermodulation &amp; Out-of-Band Emissions):</span>
-          <div class="step-line"><strong>Intermodulation (IM)</strong> is generated when multiple carriers pass through a nonlinear power amplifier or mixer, creating sum and difference products (e.g., <span class="math">2f<sub>1</sub> &minus; f<sub>2</sub></span>) inside the operating band.</div>
-          <div class="step-line"><strong>Out-of-band and spurious emissions</strong> leak outside the assigned channel mask due to modulation sidelobes and local oscillator harmonics, raising the noise floor for unrelated services.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Impact on SINR, BER &amp; QoS):</span>
-          <div class="step-line">All interference powers sum with thermal noise in the denominator of <span class="math">SINR = S / (N + I)</span>, directly compressing the signal margin against fading and multipath distortion.</div>
-          <div class="step-line">Lower SINR increases symbol decision errors, raising the Bit Error Rate (BER), forcing adaptive modulation to step down to lower-order schemes, and degrading overall user Quality of Service (QoS).</div>
-        </div>
-      </div>
+      <p>Name the four major types of wireless interference and explain how each arises. Explain how each affects <strong>SINR</strong> and <strong>BER</strong>.</p>
+      <div class="written-recall no-print" data-recall="interference"></div>
     </article>
 
     <!-- Q2 [10 marks] -->
@@ -55,20 +42,8 @@
       </div>
       <h3>Last Mile Wireless Access &amp; Radio Relay Links</h3>
       <p>Explain the role of <strong>Last Mile wireless</strong> networks and <strong>microwave Radio Relay</strong> links in modern telecom infrastructure. Discuss key design considerations including LOS clearance, fading margin, and link reliability.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Last Mile Wireless Access):</span>
-          <div class="step-line">The Last Mile connects the end-user subscriber premises directly to the service provider's local aggregation node or base station using fixed wireless access, Wi-Fi, 4G/5G NR, or millimeter-wave links.</div>
-          <div class="step-line">Wireless last-mile deployment avoids costly trenching and fiber installation, making it ideal for rapid rollouts, rural coverage, and temporary enterprise connectivity.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Microwave Radio Relay Backhaul):</span>
-          <div class="step-line">Radio Relay systems use high-gain directional line-of-sight (LOS) microwave dishes between elevated towers to backhaul aggregated traffic across long distances without laying physical cables.</div>
-          <div class="step-line">Multi-hop relays regenerate or amplify the signal at each repeater station, keeping signal-to-noise ratio high and supporting high-capacity backhaul between RAN sites and core exchanges.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (LOS Clearance &amp; Fading Margin):</span>
-          <div class="step-line">Tower heights must clear the first Fresnel zone along the entire path to prevent ground reflection diffraction loss and destructive multipath superposition that causes deep fading.</div>
-          <div class="step-line">Engineers add a link-budget fading margin (typically 20–40 dB) and employ space or frequency diversity so the link meets stringent availability targets (e.g., 99.99%) during rain attenuation.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="access"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/relay.png" alt="Multi-hop radio relay with passive and active repeaters"><figcaption>Multi-hop radio relay with passive and active repeaters · lec.4.pdf, p. 4</figcaption></figure></details>
     </article>
   </section>
 
@@ -118,5 +93,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>
