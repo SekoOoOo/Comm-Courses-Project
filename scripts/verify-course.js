@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { COURSES_REGISTRY, SiteRoutes } = require("../assets/drills.js");
-const { inspectCourseHtml } = require("./lib/course-html-inspector.js");
+const { inspectCourseHtml, inspectAnswers } = require("./lib/course-html-inspector.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const errors = [];
@@ -360,7 +360,15 @@ for (const course of activeCourses) {
   // 6. Detailed solution steps + valid .math-svg (via inspectCourseHtml seam)
   for (const rel of lessonFiles) {
     const parsed = inspectCourseHtml(read(rel));
+    if (slug === "telecommunication") {
+      const expected = require("./lib/telecom-answers.js")[parseInt(path.basename(rel), 10) - 1];
+      const answers = require("../courses/telecommunication/recall.js");
+      for (const issue of inspectAnswers(parsed, expected, answers)) errors.push(`${rel} ${issue}`);
+    }
     parsed.cards.forEach((card, idx) => {
+      if (card.recall && !/data-num-check/.test(card.html)) {
+        return;
+      }
       if (!card.hasStepsContainer) {
         errors.push(`${rel} card #${idx + 1}: missing <div class="steps-container" data-steps>`);
         return;
@@ -415,10 +423,11 @@ for (const course of activeCourses) {
         return;
       }
       const badges = card.badges;
-      const expectedCount = isStarred ? 3 : 2;
-      if (badges.length !== expectedCount) {
+      const sourceStart = isStarred ? 2 : 1;
+      const sourceBadges = badges.slice(sourceStart);
+      if (sourceBadges.length < 1 || sourceBadges.length > 2) {
         errors.push(
-          `${rel} card #${idx + 1}: expected ${expectedCount} badges (${isStarred ? "drill, star, sources" : "drill, sources"}), found ${badges.length}`
+          `${rel} card #${idx + 1}: expected ${sourceStart + 1}–${sourceStart + 2} badges (${isStarred ? "drill, star, source(s)" : "drill, source(s)"}), found ${badges.length}`
         );
         return;
       }
@@ -428,18 +437,17 @@ for (const course of activeCourses) {
           `${rel} card #${idx + 1}: badge #1 must be "${isRefresher ? "Pattern N" : "Drill N"}" without priority text, got "${badges[0].text}"`
         );
       }
-      if (isStarred) {
-        if (!/\bstar\b/.test(badges[1].cls)) {
-          errors.push(`${rel} card #${idx + 1}: starred card badge #2 must have class "badge star", got "${badges[1].cls}"`);
-        }
-        if (/\b(star|loc)\b/.test(badges[2].cls)) {
-          errors.push(`${rel} card #${idx + 1}: badge #3 must be a single plain sources badge, got "${badges[2].cls}"`);
-        }
-      } else {
-        if (/\b(star|loc)\b/.test(badges[1].cls)) {
-          errors.push(`${rel} card #${idx + 1}: badge #2 must be a single plain sources badge, got "${badges[1].cls}"`);
-        }
+      if (isStarred && !/\bstar\b/.test(badges[1].cls)) {
+        errors.push(`${rel} card #${idx + 1}: starred card badge #2 must have class "badge star", got "${badges[1].cls}"`);
       }
+      sourceBadges.forEach((sb, si) => {
+        if (/\b(star)\b/.test(sb.cls)) {
+          errors.push(`${rel} card #${idx + 1}: source badge #${si + 1} must not have class "star", got "${sb.cls}"`);
+        }
+        if (/\b(lecture|explanation|notes)\b/i.test(sb.text) && /\b(sheet|exam|midterm|mid\b|final)\b/i.test(sb.text)) {
+          errors.push(`${rel} card #${idx + 1}: source badge #${si + 1} mixes lecture and sheet/exam sources ("${sb.text}")`);
+        }
+      });
     });
 
     if (/<section id="playbook"/.test(html)) {

@@ -72,6 +72,7 @@ function inspectCourseHtml(html) {
     cards.push({
       tag,
       html: block,
+      recall: getAttr(block, "data-recall"),
       id: getAttr(tag, "id"),
       isStar: getAttr(tag, "data-star") === "true",
       dataQ: getAttr(tag, "data-q"),
@@ -104,6 +105,7 @@ function inspectCourseHtml(html) {
   const hasPlaybook = /\bid="playbook"/.test(src);
 
   return {
+    scripts: Array.from(src.matchAll(/<script\b[^>]*>/gi), m => getAttr(m[0], "src")),
     bodyCourse,
     bodyPage,
     assetHrefs,
@@ -116,4 +118,38 @@ function inspectCourseHtml(html) {
   };
 }
 
-module.exports = { inspectCourseHtml };
+function validRecall(groups) {
+  function masked(line) {
+    if (typeof line !== "string") return false;
+    const rest = line.replace(/\[([^\[\]]+)\]/g, (phrase, text) => text.trim() ? "" : phrase);
+    return rest !== line && !/[\[\]\p{L}\p{N}]/u.test(rest);
+  }
+  return Array.isArray(groups) && groups.length > 0 && groups.every(group =>
+    Array.isArray(group) && typeof group[0] === "string" && group[0].trim() &&
+    Array.isArray(group[1]) && group[1].length > 0 && group[1].every(masked) &&
+    (group[2] === undefined || typeof group[2] === "boolean")
+  );
+}
+
+function inspectAnswers(page, expected, answers) {
+  const issues = [];
+  if (!expected || expected.length !== page.cards.length) return ["unexpected answer count"];
+  if (expected.some(Boolean)) {
+    const renderer = page.scripts.indexOf("../../../assets/written-recall.js");
+    if (renderer < 0 || page.scripts.indexOf("../recall.js") <= renderer) {
+      issues.push("missing or misordered recall scripts");
+    }
+  }
+  page.cards.forEach((card, index) => {
+    const key = expected[index] || null;
+    if (key && !validRecall(answers[key])) {
+      issues.push(`card #${index + 1}: missing or malformed recall answer ${key}`);
+    }
+    if (card.recall !== key) {
+      issues.push(`card #${index + 1}: expected ${key || "no recall"}, found ${card.recall || "none"}`);
+    }
+  });
+  return issues;
+}
+
+module.exports = { inspectCourseHtml, inspectAnswers };

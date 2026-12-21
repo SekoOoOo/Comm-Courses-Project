@@ -173,29 +173,8 @@
         <span class="badge">Lecture 2 &middot; DTV Middleware Architecture</span>
       </div>
       <p>Draw and briefly explain the four stacked software layers of a Digital TV (DTV) set-top-box middleware architecture.</p>
-      <figure class="drill-diagram">
-        <svg viewBox="0 0 360 160" width="360" height="160" role="img" aria-label="DTV Middleware 4-layer stack">
-          <rect x="60" y="14" width="240" height="28" rx="4" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb"/>
-          <text x="180" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Applications (EPG, Interactive TV)</text>
-          <rect x="60" y="48" width="240" height="26" rx="4" fill="#0ea5e9" fill-opacity="0.2" stroke="#0ea5e9"/>
-          <text x="180" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">API (Standard Interface)</text>
-          <rect x="60" y="80" width="240" height="32" rx="4" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b"/>
-          <text x="180" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Middleware / Application Manager</text>
-          <rect x="60" y="118" width="240" height="28" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#10b981"/>
-          <text x="180" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Resources (Tuner, Decoder, OS, HW)</text>
-        </svg>
-      </figure>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Resources Layer):</span>
-          <div class="step-line">Provides the underlying hardware platform—RF tuner, channel demodulator, MPEG/H.264 hardware decoder, memory, and real-time OS (RTOS) device drivers.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Middleware / Application Manager):</span>
-          <div class="step-line">Sits above hardware to decouple software from vendor-specific chipsets, managing application lifecycle, graphics compositing, and broadcast signaling.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (API &amp; Applications Layers):</span>
-          <div class="step-line">Exposes standardized interfaces (e.g., MHP/DVB) so portable interactive applications—such as Electronic Program Guides (EPGs) and teletext—run on any certified receiver.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="middleware"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/middleware.png" alt="Digital television middleware and application manager"><figcaption>Digital television middleware and application manager · final B59 1st Term.pdf, p. 12</figcaption></figure></details>
     </article>
   </section>
 
@@ -205,5 +184,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>

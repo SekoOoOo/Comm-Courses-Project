@@ -49,28 +49,7 @@
           <li><strong>525-line (NTSC):</strong> 30 fps, 60 fields/s, <code>T_H = 63.5 µs</code>, <code>T_active = 52.6 µs</code>.</li>
         </ul>
       </div>
-      <div class="diagram-box">
-        <svg viewBox="0 0 360 155" width="360" height="155" role="img" aria-label="Interlaced scanning odd and even fields">
-          <rect x="30" y="18" width="220" height="118" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-          <g stroke="#2563eb" stroke-width="2">
-            <line x1="36" y1="30" x2="244" y2="38"/>
-            <line x1="36" y1="54" x2="244" y2="62"/>
-            <line x1="36" y1="78" x2="244" y2="86"/>
-            <line x1="36" y1="102" x2="244" y2="110"/>
-          </g>
-          <g stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3">
-            <line x1="36" y1="42" x2="244" y2="50"/>
-            <line x1="36" y1="66" x2="244" y2="74"/>
-            <line x1="36" y1="90" x2="244" y2="98"/>
-            <line x1="36" y1="114" x2="244" y2="122"/>
-          </g>
-          <text x="262" y="45" font-size="11" font-weight="700" fill="#2563eb">Odd Field</text>
-          <text x="262" y="60" font-size="10" fill="currentColor" opacity="0.8">1st half (1/50 s)</text>
-          <text x="262" y="92" font-size="11" font-weight="700" fill="#d97706">Even Field</text>
-          <text x="262" y="107" font-size="10" fill="currentColor" opacity="0.8">2nd half (1/50 s)</text>
-          <text x="140" y="148" text-anchor="middle" font-size="11" fill="currentColor">1 Full Frame = 2 Interlaced Fields (1/25 s)</text>
-        </svg>
-      </div>
+      <figure class="drill-diagram"><img loading="lazy" src="../figures/interlacing.png" alt="Odd and even scanning fields"><figcaption>Odd and even scanning fields · Television System_2.pdf, p. 15</figcaption></figure>
     </div>
   </section>
 
@@ -84,17 +63,7 @@
         <span class="badge">Sheet 1 Q1–Q4 &middot; Scanning, Raster &amp; Sync</span>
       </div>
       <p>Explain (a) why scanning at a high repetition rate is necessary in analog TV, (b) how a camera tube converts a scene to voltage, (c) what forms the raster, and (d) the role of horizontal and vertical sync pulses.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Why Scanning &amp; Fast Rate):</span>
-          <div class="step-line">A 2D scene has thousands of simultaneous brightness values, but a single RF/cable channel carries only one scalar voltage versus time. Scanning converts the 2D image into a 1D serial signal. Repeating the scan rapidly exploits <em>persistence of vision</em> so the eye merges frames into smooth motion without flicker.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Camera Tube &amp; Raster Formation):</span>
-          <div class="step-line">The optical lens projects the scene onto a photosensitive target inside the camera tube, creating a proportional charge pattern. An electron beam sweeps across this target line by line to read out a video voltage waveform. At the receiver CRT, deflection coils sweep the beam in an identical pattern of parallel lines—this unmodulated grid of illuminated lines is the <strong>raster</strong>.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Sync Pulses):</span>
-          <div class="step-line">Horizontal sync (H-sync) pulses trigger the start of each new line; vertical sync (V-sync) pulses trigger the return to the top of the screen for each new field. Without sync pulses, the picture rolls vertically or tears diagonally.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="scanning"></div>
     </article>
 
     <article class="card">
@@ -103,18 +72,7 @@
         <span class="badge">Sheet 1 Q5–Q7 &middot; TV Signal Components &amp; Modulation</span>
       </div>
       <p>List the information components in an analog TV signal, state the modulation used for picture vs. sound, and justify why FM is preferred over AM for TV sound.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Signal Components):</span>
-          <div class="step-line">An analog composite TV signal contains: (1) Luminance (brightness, Y), (2) Chrominance (color, U/V or I/Q on a color subcarrier), (3) Blanking and sync pulses (H-sync, V-sync, color burst), and (4) Accompanying audio.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Modulation Types &amp; Justification):</span>
-          <div class="step-line"><strong>Picture (Video):</strong> Vestigial Sideband AM (<strong>VSB-AM</strong>) saves almost half the bandwidth of DSB-AM while avoiding the severe phase/quadrature distortion that SSB causes on low-frequency video components.</div>
-          <div class="step-line"><strong>Sound (Audio):</strong> Wideband <strong>FM</strong> provides much better immunity to impulse/ignition noise and multipath amplitude fading than AM, and maintains constant envelope power for simpler audio reception.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Exam Grading Tip):</span>
-          <div class="step-line">Contrast AM vs. FM explicitly: video requires a wide bandwidth and low-frequency phase linearity (hence VSB-AM), whereas sound occupies much less bandwidth and benefits directly from FM capture effect and SNR gain.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="analog"></div>
     </article>
 
     <article class="card">
@@ -123,17 +81,7 @@
         <span class="badge">Sheet 1 Q8–Q9 &middot; 4:3 Aspect Ratio &amp; Interlacing</span>
       </div>
       <p>Justify (a) the choice of a 4:3 aspect ratio in classical analog TV and (b) how interlaced scanning suppresses flicker without increasing channel bandwidth.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (4:3 Aspect Ratio):</span>
-          <div class="step-line">Human vision extends wider horizontally than vertically, and most natural motion (walking, vehicles, landscapes) occurs horizontally. A 4:3 width-to-height ratio approximates comfortable eye movement and matched early cinema film formats while minimizing wasted corner area on round CRT tubes.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Interlaced Scanning):</span>
-          <div class="step-line">Each frame is divided into two fields: odd lines are scanned in the first half-frame (1/50 s in PAL) and even lines in the second half-frame (1/50 s). The receiver displays 50 flashes per second—above the flicker threshold—while still transmitting only 25 complete frames per second, cutting the required video bandwidth in half compared to 50 fps progressive scanning.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Key Trade-off):</span>
-          <div class="step-line">The slight downside of interlacing is <em>interline flicker</em> on thin horizontal edges and combing artifacts on fast motion, which is why modern HDTV and UHDTV favor progressive scanning (720p, 1080p, 4K).</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="interlace"></div>
     </article>
 
     <article class="card is-starred" data-star="true">
@@ -178,5 +126,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>

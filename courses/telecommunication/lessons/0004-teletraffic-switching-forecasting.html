@@ -65,7 +65,8 @@
       <div class="meta-row">
         <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Lecture 7 &middot; Final B58 Q4 &amp; Final B59 Q3</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Final B58 Q4 &amp; Final B59 Q3</span>
       </div>
       <p><strong>Erlang-B Blocking Probability:</strong> A small junction group has <span class="math">n = 3</span> trunks and receives an offered traffic of <span class="math">A = 2</span> Erlangs under a blocked-calls-cleared (<span class="math">M/M/k/k</span>) model. Calculate the Grade of Service (blocking probability) <span class="math">B(2, 3)</span> in percent.</p>
 
@@ -93,7 +94,8 @@
       <div class="meta-row">
         <span class="badge p1">Drill 2</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Lecture 8 &middot; Final B59 Q5</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Final B59 Q5</span>
       </div>
       <p><strong>Single-Stage vs. 3-Stage Space Switching (3-SSS):</strong> A strictly non-blocking switch connects <span class="math">N = 1000</span> inlets to <span class="math">N = 1000</span> outlets. Compare the total crosspoints of a single-stage matrix with a 3-stage Clos switch using <span class="math">n = 10</span> lines per input switch (<span class="math">r = 100</span> outer switches per stage).</p>
 
@@ -126,7 +128,8 @@
       <div class="meta-row">
         <span class="badge p1">Drill 3</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Lecture 9 &middot; Final B59 Q2</span>
+        <span class="badge">Lecture 9</span>
+        <span class="badge loc">Final B59 Q2</span>
       </div>
       <p><strong>Telephone Demand Forecasting:</strong> Compute the forecasted demand for each sector:<br>
         (a) <strong>Industrial (linear):</strong> <span class="math">M = 120, b = 15/yr</span> at <span class="math">t = 8</span>.<br>
@@ -170,17 +173,7 @@
         <span class="badge">Lecture 7 &middot; Access Network</span>
       </div>
       <p><strong>Subscriber Distribution Network:</strong> Trace the physical cabling hierarchy from the Local Exchange (LE) MDF to the subscriber telephone.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Exchange to Cabinet):</span>
-          <div class="step-line">Pairs leave the Local Exchange (LE) via the <strong>Main Distribution Frame (MDF)</strong>, then travel underground in high-capacity <strong>Feeder Cables</strong> to a street <strong>Cabinet</strong>.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Cabinet to Pillar):</span>
-          <div class="step-line">From the cabinet, medium-sized <strong>Branch Cables</strong> fan out to local <strong>Pillars</strong> that provide flexibility points for cross-connecting subscriber pairs.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Pillar to Subscriber):</span>
-          <div class="step-line">Smaller <strong>Distribution Cables</strong> terminate at a <strong>Distribution Box (DB)</strong> near buildings, from which an individual <strong>Subscriber Drop Wire</strong> runs to the telephone handset.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="distribution"></div>
     </article>
 
     <!-- DRILL 5 -->
@@ -190,17 +183,7 @@
         <span class="badge">Lecture 8 &middot; SPC &amp; TST</span>
       </div>
       <p><strong>SPC Exchange &amp; TST Switching:</strong> Name the three core software/control blocks of a Stored Program Control (SPC) exchange and explain what TST stands for in digital switching.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (SPC Blocks):</span>
-          <div class="step-line">(1) <strong>Call Store Register</strong> (holds active call states), (2) <strong>Common Control Processing</strong> (executes switching logic), and (3) <strong>Program Control Memory</strong> (stores exchange software instructions).</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (TST Switching):</span>
-          <div class="step-line"><strong>TST</strong> stands for <strong>Time–Space–Time</strong> switching: an input time switch reorders time slots, a central space switch routes between highways, and an output time switch places each sample into its destination time slot.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Advantage of SPC):</span>
-          <div class="step-line">Unlike hardwired electromechanical exchanges, SPC allows new subscriber services, routing rules, and diagnostics to be added by updating software in Program Control Memory without rewiring hardware.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="spc"></div>
     </article>
 
     <!-- DRILL 6 -->
@@ -210,17 +193,7 @@
         <span class="badge">Lecture 7 &middot; GoS &amp; Traffic</span>
       </div>
       <p><strong>Definition of Erlang &amp; Grade of Service (GoS):</strong> Define one Erlang of traffic and state why a lower GoS value (e.g., 1% vs. 3%) requires more junction trunks.</p>
-      <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (Definition of 1 Erlang):</span>
-          <div class="step-line"><strong>1 Erlang</strong> equals one circuit continuously occupied for one full hour. It is a dimensionless ratio <span class="math">A = &lambda;/&mu;</span> of mean arrival rate <span class="math">&lambda;</span> to service rate <span class="math">&mu;</span>.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 2 (Grade of Service):</span>
-          <div class="step-line"><strong>GoS</strong> is the probability that an arriving call is blocked and cleared during the busy hour because all <span class="math">n</span> trunks are busy, computed using Erlang-B <span class="math">B(A, n)</span>.</div>
-        </div>
-        <div class="step-item"><span class="step-label">Step 3 (Trunk Provisioning):</span>
-          <div class="step-line">A lower GoS target (e.g., 1% instead of 3%) demands higher link availability, so the network operator must provision additional reserve trunks to absorb random traffic peaks for the same offered load.</div>
-        </div>
-      </div>
+      <div class="written-recall no-print" data-recall="traffic"></div>
     </article>
   </section>
 
@@ -230,5 +203,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>
