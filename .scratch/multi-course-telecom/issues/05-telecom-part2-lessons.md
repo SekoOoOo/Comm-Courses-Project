@@ -4,10 +4,10 @@
 
 **Blocked by:** 03: Telecommunication course scaffold and verified source/exam map
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every Part II lesson includes Section 1 with `#playbook` (4–6 detailed steps >= 110 chars), Section 2 with properly ordered badges, and clean multi-line step solutions
-- [ ] All Sheet 1–3 problem types are covered without duplication (combined Sources badges)
-- [ ] Numerical problems include `.num-check` with verified answers/tolerances; conceptual problems use clean model-answer steps + Done/Solved checkbox
-- [ ] Part II lessons registered in `COURSES_REGISTRY` for `telecommunication`
-- [ ] `npm test` passes with 0 errors
+- [x] Every Part II lesson includes Section 1 with `#playbook` (4–6 detailed steps >= 110 chars), Section 2 with properly ordered badges, and clean multi-line step solutions
+- [x] All Sheet 1–3 problem types are covered without duplication (combined Sources badges)
+- [x] Numerical problems include `.num-check` with verified answers/tolerances; conceptual problems use clean model-answer steps + Done/Solved checkbox
+- [x] Part II lessons registered in `COURSES_REGISTRY` for `telecommunication`
+- [x] `npm test` passes with 0 errors

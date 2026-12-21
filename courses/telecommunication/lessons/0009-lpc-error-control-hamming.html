@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: LPC Speech &amp; Error Control Coding — Telecommunication Part II</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part II &middot; Speech &amp; Channel Coding &middot; Lectures 5–6 &amp; Sheet 3 Q6–Q7</p>
+    <h1>LPC Speech Coding &amp; Hamming Error Control Coding</h1>
+    <div class="meta-row">
+      <span class="badge p1">1 LPC Drill</span>
+      <span class="badge p1">1 Hamming + QPSK Drill</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="course-progress-panel no-print"></div>
+
+  <section id="concept-1">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Sum every LPC parameter per frame before multiplying by frame rate:</strong> A 20 ms frame means <code>f_frame = 1 / 0.02 = 50 frames/s</code>. Add pitch, voiced/unvoiced (V/UV) flag, gain, and LPC filter coefficients to get bits/frame, then multiply by <code>f_frame</code>.</li>
+        <li><strong>Compare LPC capacity against 64 kbps PCM:</strong> Dividing <code>64,000 bps</code> by the LPC bit rate gives how many simultaneous voice calls fit inside a single standard PCM telephone channel (always floor to an integer number of channels).</li>
+        <li><strong>Scale E_b/N_0 by the code rate R_c = k/n before Q(·):</strong> For a <code>(n, k)</code> linear block code over QPSK/AWGN, the coded symbol energy is <code>E_s/N_0 = (k/n)(E_b/N_0)</code>. Always convert dB to linear ratio first!</li>
+        <li><strong>Apply the single-error-correcting approximation for Hamming codes:</strong> A Hamming code corrects <code>t = 1</code> error per block, so a block fails when 2 or more errors occur. Approximate decoded BER as <code>P_b ≈ (n − 1) p²</code> where <code>p = Q(√(2 E_s/N_0))</code>.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>LPC Speech Bit Rate</h3>
+        <div class="eq-block">
+          <span class="math">R<sub>LPC</sub> = B<sub>frame</sub> / T<sub>frame</sub></span><br>
+          <span class="math">N<sub>ch</sub> = &lfloor; 64,000 / R<sub>LPC</sub> &rfloor;</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Hamming (n, k) over QPSK</h3>
+        <div class="eq-block">
+          <span class="math">p = Q(&radic;(2 &middot; (k/n) &middot; E<sub>b</sub>/N<sub>0</sub>))</span><br>
+          <span class="math">P<sub>b,coded</sub> &approx; (n &minus; 1) p<sup>2</sup></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Sheet 3 Drills (Q6–Q7)</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 3 Q6 &middot; LPC Speech Encoder</span>
+      </div>
+      <p>An LPC speech encoder processes <code>20 ms</code> frames and allocates: pitch = <code>7 bits</code>, voiced/unvoiced (V/UV) = <code>1 bit</code>, gain = <code>5 bits</code>, and LPC filter coefficients = <code>41 bits</code>. Find (a) the output bit rate in kbps, and (b) how many LPC channels fit into one 64 kbps PCM channel.</p>
+      <div class="num-check" data-num-check data-answer="2.7" data-tol="2" data-unit="kbps">
+        <label>(a) LPC bit rate:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">kbps</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="23" data-tol="2" data-unit="channels">
+        <label>(b) LPC channels per PCM:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">channels</span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Bits per Frame &amp; Frame Rate):</span>
+          <div class="step-line">Sum all LPC parameter allocations per frame: <code>B_frame = 7 + 1 + 5 + 41 = <strong>54 bits/frame</strong></code>. For a 20 ms frame period, <code>f_frame = 1 / 0.02 = 50 frames/s</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (LPC Output Bit Rate):</span>
+          <div class="step-line">Multiply bits per frame by the frame rate to find the encoder bit rate: <code>R_LPC = 54 × 50 = 2700 bps = <strong>2.7 kbps</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Multiplexing Gain vs. 64 kbps PCM):</span>
+          <div class="step-line">Divide the standard PCM channel rate by the LPC bit rate: <code>64,000 / 2,700 = 23.70</code>. Always floor to whole channels, so <strong>23 full LPC voice channels</strong> fit in one 64 kbps PCM slot.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Sheet 3 Q7 &middot; (31, 26) Hamming Code over QPSK</span>
+      </div>
+      <p>A QPSK system operates at <code>E_b/N_0 = 10 dB</code> over an AWGN channel using a single-error-correcting <code>(31, 26)</code> Hamming code. Compute (a) the code rate <code>R_c</code>, (b) the raw coded channel bit error probability <code>p</code>, and (c) the approximate decoded BER after correction.</p>
+      <div class="num-check" data-num-check data-answer="0.8387" data-tol="2" data-unit="">
+        <label>(a) Code rate R_c:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="2.10e-5" data-tol="2" data-unit="">
+        <label>(b) Channel BER p:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+      </div>
+      <div class="num-check" data-num-check data-answer="1.32e-8" data-tol="2" data-unit="">
+        <label>(c) Decoded BER:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit"></span>
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Code Rate &amp; Scaled SNR):</span>
+          <div class="step-line"><code>R_c = k / n = 26 / 31 = <strong>0.8387</strong></code>.</div>
+          <div class="step-line">Convert <code>E_b/N_0 = 10 dB = 10</code> (linear), then scale by code rate: <code>E_s/N_0 = 10 × 0.8387 = 8.387</code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Channel Bit Error Probability):</span>
+          <div class="step-line">For QPSK over AWGN, evaluate the Q-function using the coded symbol SNR: <code>p = Q(√(2 × 8.387)) = Q(4.096) ≈ <strong>2.10 × 10⁻⁵</strong></code>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Decoded BER After Correction):</span>
+          <div class="step-line">With <code>t = 1</code> error correction, <code>P_b ≈ (n − 1) p² = 30 × (2.10 × 10⁻⁵)² ≈ <strong>1.32 × 10⁻⁸</strong></code>—over two orders of magnitude better than uncoded QPSK (<code>3.87 × 10⁻⁶</code>).</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Lecture 5.pdf</code>, <code>Lecture 6.pdf</code>, &amp; <code>Sheet 3 2026.pdf</code> (Q6–Q7).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

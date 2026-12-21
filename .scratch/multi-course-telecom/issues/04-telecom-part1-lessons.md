@@ -4,9 +4,9 @@
 
 **Blocked by:** 03: Telecommunication course scaffold and verified source/exam map
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every Part I lesson includes Section 1 with `#playbook` (4–6 detailed steps >= 110 chars), Section 2 with properly ordered badges (`[Drill N]`, optional `[★ Starred (2×)]`, single combined Sources badge), and clean multi-line step solutions
-- [ ] Conceptual drills use clean model-answer steps + Done/Solved checkbox (no fake numeric inputs); numerical drills use `.num-check`
-- [ ] Part I lessons registered in `COURSES_REGISTRY` for `telecommunication`
-- [ ] `npm test` passes with 0 errors
+- [x] Every Part I lesson includes Section 1 with `#playbook` (4–6 detailed steps >= 110 chars), Section 2 with properly ordered badges (`[Drill N]`, optional `[★ Starred (2×)]`, single combined Sources badge), and clean multi-line step solutions
+- [x] Conceptual drills use clean model-answer steps + Done/Solved checkbox (no fake numeric inputs); numerical drills use `.num-check`
+- [x] Part I lessons registered in `COURSES_REGISTRY` for `telecommunication`
+- [x] `npm test` passes with 0 errors

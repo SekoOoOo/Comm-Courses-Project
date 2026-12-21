@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: AI/ML &amp; Channel Estimation — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lectures 5–6 &middot; AI/ML in Wireless Comms</p>
+    <h1>AI/ML &amp; Wireless Channel Estimation</h1>
+    <div class="meta-row">
+      <span class="badge p1">3 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="course-progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Match the ML paradigm to the data structure:</strong> Use <em>Supervised Learning</em> when you have labeled input–output pairs (e.g., pilot inputs and known channel states). Use <em>Unsupervised Learning</em> to find hidden clusters or correlations in unlabeled data. Use <em>Reinforcement Learning</em> for sequential control via agent, state <code>S_t</code>, action, and reward/penalty.</li>
+        <li><strong>Start every channel estimation derivation with the linear model:</strong> Write <code>y = S h + n</code>, where <code>S</code> contains known pilot symbols, <code>h</code> is the unknown wireless channel vector, and <code>n</code> is Additive White Gaussian Noise (AWGN).</li>
+        <li><strong>Formulate the Least-Squares / MSE cost function:</strong> Minimize <code>J(w) = ||Y - S h||²</code> (or mean squared error over training batches) to obtain the optimal channel estimate analytically or iteratively via gradient descent.</li>
+        <li><strong>Understand why DNN/CNN outperforms classical estimators in complex channels:</strong> Classical LS/LMMSE assumes linear, stationary, Gaussian noise models. Deep Neural Networks (DNNs), CNNs, and Autoencoders learn nonlinear interference, hardware impairments, and time-varying correlations directly from data.</li>
+        <li><strong>Separate channel estimation from direct symbol detection:</strong> Traditional receivers estimate <code>h</code> first and then equalize. End-to-end ML receivers can map received pilots and data symbols directly to detected bits/symbols, reducing latency and cascading error.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Three ML Paradigms</h3>
+        <ul>
+          <li><strong>Supervised:</strong> Labeled pairs <span class="math">(x, y)</span>; classification &amp; regression (e.g., channel estimation).</li>
+          <li><strong>Unsupervised:</strong> Unlabeled data; clustering &amp; correlation discovery (e.g., traffic anomaly detection).</li>
+          <li><strong>Reinforcement (RL):</strong> Agent acts in environment (<span class="math">S<sub>t</sub> &rarr; A<sub>t</sub> &rarr; R<sub>t+1</sub></span>) to maximize cumulative reward (e.g., power control, handover).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pilot-Based Channel Model</h3>
+        <ul>
+          <li>Linear model: <span class="math">y = S h + n</span></li>
+          <li>Cost function: <span class="math">J(h) = &Vert;Y &minus; S h&Vert;<sup>2</sup></span></li>
+          <li>Least-Squares estimate: <span class="math">h&#770;<sub>LS</sub> = (S<sup>H</sup>S)<sup>&minus;1</sup> S<sup>H</sup> y</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <!-- DRILL 1 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge">Lecture 5 &middot; Core Concept</span>
+      </div>
+      <p><strong>ML Paradigms in Wireless Communications:</strong> Compare Supervised, Unsupervised, and Reinforcement Learning, and give one concrete wireless communications application for each.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Supervised &amp; Unsupervised):</span>
+          <div class="step-line"><strong>Supervised Learning</strong> trains on labeled input–output pairs (e.g., channel estimation or modulation classification).</div>
+          <div class="step-line"><strong>Unsupervised Learning</strong> finds hidden structure, trends, or clusters without labels (e.g., user grouping or anomaly detection in network traffic).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Reinforcement Learning):</span>
+          <div class="step-line"><strong>Reinforcement Learning (RL)</strong> uses an agent interacting with an environment via state <span class="math">S<sub>t</sub></span>, action <span class="math">A<sub>t</sub></span>, and reward/penalty <span class="math">R<sub>t+1</sub></span> (e.g., dynamic spectrum access, power control, or handover optimization).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Exam Selection Rule):</span>
+          <div class="step-line">Pick the paradigm strictly by feedback type: labeled ground-truth targets imply Supervised, unlabeled feature data implies Unsupervised, and sequential trial-and-error rewards imply Reinforcement Learning.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 2 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 6 &middot; Final B58 Q2</span>
+      </div>
+      <p><strong>Channel Estimation &amp; Least-Squares Derivation:</strong> Given the pilot-based wireless channel model <span class="math">y = S h + n</span>, define the squared-error cost function <span class="math">J(h)</span> and derive the analytic optimal Least-Squares channel estimate.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Cost Function):</span>
+          <div class="step-line">Define the residual error <span class="math">e = y &minus; Sh</span> and the squared-norm cost function <span class="math">J(h) = &Vert;y &minus; Sh&Vert;<sup>2</sup> = (y &minus; Sh)<sup>H</sup>(y &minus; Sh)</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Differentiate &amp; Set to Zero):</span>
+          <div class="step-line">Taking the gradient with respect to <span class="math">h<sup>*</sup></span> gives <span class="math">&nabla;J = &minus;S<sup>H</sup>(y &minus; Sh) = 0</span> &rarr; <span class="math">S<sup>H</sup>S h = S<sup>H</sup> y</span>.</div>
+          <div class="step-line">Solving yields the optimal LS estimate: <span class="math">h&#770;<sub>LS</sub> = (S<sup>H</sup>S)<sup>&minus;1</sup> S<sup>H</sup> y</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Interpret the Result):</span>
+          <div class="step-line">LS requires no prior knowledge of noise variance or channel statistics, making it simple to implement, but it amplifies noise when SNR is low or when the pilot matrix <span class="math">S</span> is poorly conditioned.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 3 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 6 &middot; Final B58 Q2 &amp; Final B59 Q4</span>
+      </div>
+      <p><strong>DNN/CNN Channel Estimation &amp; Autoencoders:</strong> Explain the architecture of a DNN/CNN receiver used for channel estimation and direct symbol detection, and state two advantages over conventional LS estimation.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 380 95" width="380" height="95" role="img" aria-label="DNN/CNN channel estimation block diagram" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 10.5px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 9.5px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+          </style>
+          <rect x="10" y="25" width="76" height="44" rx="4" fill="#3b82f6" opacity="0.2" stroke="#3b82f6" stroke-width="1.5"/>
+          <text class="lbl" x="48" y="45" text-anchor="middle">Pilots y</text>
+          <text class="sub" x="48" y="59" text-anchor="middle">Rx Signal</text>
+          <line x1="86" y1="47" x2="112" y2="47" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="112" y="20" width="108" height="54" rx="4" fill="#f59e0b" opacity="0.2" stroke="#f59e0b" stroke-width="1.5"/>
+          <text class="lbl" x="166" y="43" text-anchor="middle">DNN / CNN</text>
+          <text class="sub" x="166" y="58" text-anchor="middle">Hidden Layers</text>
+          <line x1="220" y1="47" x2="246" y2="47" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="246" y="25" width="124" height="44" rx="4" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+          <text class="lbl" x="308" y="45" text-anchor="middle">Output: h&#770; or x&#770;</text>
+          <text class="sub" x="308" y="59" text-anchor="middle">Est. / Direct Detect</text>
+        </svg>
+        <figcaption>Figure 3.1: Data-driven DNN/CNN pipeline mapping received pilots directly to channel estimates or detected symbols.</figcaption>
+      </figure>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Architecture):</span>
+          <div class="step-line">The input layer takes received pilot/data symbols (real &amp; imaginary parts). Hidden dense or convolutional layers extract nonlinear time-frequency correlations, and the output layer produces either the estimated channel <span class="math">h&#770;</span> or direct detected symbols <span class="math">x&#770;</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Advantages over LS):</span>
+          <div class="step-line">(1) Robust to non-Gaussian interference, hardware nonlinearities, and low-SNR regimes where LS amplifies noise.</div>
+          <div class="step-line">(2) Supports fewer pilot symbols (higher spectral efficiency) and lower runtime complexity once trained offline.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Autoencoder Note):</span>
+          <div class="step-line">An end-to-end autoencoder jointly optimizes transmitter encoding and receiver decoding across the simulated channel, bypassing separate estimation and equalization blocks and avoiding cascading error.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 4 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 6 &middot; Final B59 Q4</span>
+      </div>
+      <p><strong>ML Equalization vs. Classical Equalization:</strong> Why might a neural-network equalizer outperform a linear ZF/MMSE equalizer in a severely distorted wireless channel?</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Limits of Linear Equalizers):</span>
+          <div class="step-line">Linear Zero-Forcing (ZF) equalizers invert the channel response, which causes severe noise enhancement at deep spectral nulls. MMSE reduces noise amplification but still assumes a linear, stationary channel model.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Nonlinear Neural Mapping):</span>
+          <div class="step-line">A neural-network equalizer learns flexible nonlinear decision boundaries directly from received training samples, compensating for both Inter-Symbol Interference (ISI) and RF amplifier/mixer distortion simultaneously.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Practical Consideration):</span>
+          <div class="step-line">The main trade-off is training overhead and generalization: the network must be trained on representative channel conditions or adapted online when Doppler shifts or mobility change the channel statistics.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 5 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 5 &middot; RL Formulation</span>
+      </div>
+      <p><strong>Reinforcement Learning Elements:</strong> Identify the four core components of a Reinforcement Learning loop applied to cellular transmit power control.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Agent &amp; Environment):</span>
+          <div class="step-line">The <strong>Agent</strong> is the base station or radio resource controller making decisions; the <strong>Environment</strong> is the wireless channel, active users, and neighboring interfering cells that respond to those decisions.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (State &amp; Action):</span>
+          <div class="step-line">The <strong>State (<span class="math">S<sub>t</sub></span>)</strong> summarizes current SINR, queue length, and interference level. The <strong>Action (<span class="math">A<sub>t</sub></span>)</strong> is the selected discrete or continuous transmit power level applied in the next time slot.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Reward Function):</span>
+          <div class="step-line">The <strong>Reward (<span class="math">R<sub>t+1</sub></span>)</strong> gives positive feedback for meeting target QoS/throughput and negative penalties for excess transmit power, high interference to neighbors, or dropped calls.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lectures <code>lec.5.pdf</code>–<code>lec.6.pdf</code>, Final B58 Q2, Final B59 Q4.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

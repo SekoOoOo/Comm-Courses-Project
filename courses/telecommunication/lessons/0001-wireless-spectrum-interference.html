@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Wireless Spectrum, Interference &amp; FDR — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lectures 1–2 &middot; Wireless Transmission &amp; Spectrum Management</p>
+    <h1>Wireless Spectrum, Interference &amp; FDR</h1>
+    <div class="meta-row">
+      <span class="badge p1">4 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="course-progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Separate propagation paths before calculating received signal:</strong> In multipath reception, always identify the Line-of-Sight (LOS) path and every scattered/reflected ground path with its delay (&tau;<sub>1</sub>, &tau;<sub>2</sub>, &tau;<sub>3</sub>). Constructive superposition boosts amplitude, while destructive superposition at 180&deg; phase shift causes deep fading.</li>
+        <li><strong>Classify the interference source by frequency relationship:</strong> Co-Channel Interference (CCI) comes from transmitters reusing the exact same carrier frequency. Adjacent Channel Interference (ACI) comes from imperfect transmit masks or receive filters letting out-of-band energy spill into neighboring channels.</li>
+        <li><strong>Anchor every spectrum-management question to ITU &amp; NTRA:</strong> International allocation is governed by ITU, while national licensing, frequency assignment, and interference protection in Egypt are enforced by NTRA (National Telecom Regulatory Authority) to protect BW, BER, QoS, and SINR.</li>
+        <li><strong>Apply Frequency Dependent Rejection (FDR) to filter mismatches:</strong> Remember that FDR measures how much interference power is rejected by the receiver filter when the interferer is offset in frequency (&Delta;f). It combines on-tune rejection (bandwidth mismatch) with off-tune rejection (spectral mask roll-off).</li>
+        <li><strong>Distinguish In-Band Full-Duplex (IBFD) from FDD/TDD:</strong> In-Band Full-Duplex transmits and receives simultaneously on the exact same frequency band, potentially doubling spectral efficiency — but creating severe self-interference (SI) that requires antenna, analog RF, and digital cancellation.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Key Definitions &amp; Relations</h3>
+        <ul>
+          <li><strong>Multipath Superposition:</strong> <span class="math">r(t) = &Sigma; a<sub>i</sub> s(t &minus; &tau;<sub>i</sub>)</span></li>
+          <li><strong>SINR:</strong> <span class="math">SINR = S / (I + N)</span>, governing BER and QoS.</li>
+          <li><strong>On-Tune Rejection (OTR):</strong> Loss due to interferer bandwidth exceeding receiver bandwidth.</li>
+          <li><strong>Off-Tune Rejection (OFTR):</strong> Additional attenuation from frequency separation <span class="math">&Delta;f</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Radio Relay Link Concept</h3>
+        <ul>
+          <li><strong>Multi-hop LOS microwave links</strong> connect remote nodes across terrain where fiber is impractical.</li>
+          <li>Each repeater receives, amplifies/regenerates, and retransmits on a shifted frequency to avoid feedback.</li>
+          <li>Requires clear Fresnel zone and rain-fade margin above 10 GHz.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <!-- DRILL 1 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge">Lecture 1 &middot; Core Concept</span>
+      </div>
+      <p><strong>Multipath Propagation &amp; Deep Fading:</strong> Explain how multipath reception arises in a wireless channel and distinguish between constructive superposition, destructive superposition, and deep fading.</p>
+
+      <figure class="drill-diagram">
+        <svg viewBox="0 0 380 120" width="380" height="120" role="img" aria-label="Multipath propagation showing LOS and reflected paths" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font: 600 11px ui-sans-serif, system-ui, sans-serif; fill: currentColor; }
+            .sub { font: 500 10px ui-serif, Georgia, serif; fill: currentColor; opacity: 0.85; }
+          </style>
+          <rect x="20" y="55" width="28" height="45" rx="3" fill="#3b82f6" opacity="0.85"/>
+          <text class="lbl" x="34" y="47" text-anchor="middle">Tx</text>
+          <rect x="332" y="55" width="28" height="45" rx="3" fill="#10b981" opacity="0.85"/>
+          <text class="lbl" x="346" y="47" text-anchor="middle">Rx</text>
+          <line x1="48" y1="62" x2="332" y2="62" stroke="#3b82f6" stroke-width="2"/>
+          <text class="sub" x="190" y="54" text-anchor="middle">LOS path (&tau;&#8321;)</text>
+          <polyline points="48,72 190,104 332,72" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text class="sub" x="190" y="116" text-anchor="middle">Ground reflection (&tau;&#8322;)</text>
+          <polyline points="48,68 150,24 332,68" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text class="sub" x="150" y="18" text-anchor="middle">Scattered path (&tau;&#8323;)</text>
+        </svg>
+        <figcaption>Figure 1.1: LOS, ground-reflected, and scattered propagation paths arriving with different delays.</figcaption>
+      </figure>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Cause of Multipath):</span>
+          <div class="step-line">Transmitted EM waves encounter buildings, terrain, and scatterers, creating multiple copies that arrive at the receiver via different path lengths and delays (&tau;<sub>1</sub>, &tau;<sub>2</sub>, &tau;<sub>3</sub>).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Superposition Regimes):</span>
+          <div class="step-line">When arriving components are in phase (0&deg; offset), they add <strong>constructively</strong> and strengthen the received envelope.</div>
+          <div class="step-line">When out of phase (near 180&deg;), they add <strong>destructively</strong> and attenuate the signal; near-complete cancellation produces <strong>deep fading</strong>, causing severe BER spikes.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Exam Takeaway &amp; Mitigation):</span>
+          <div class="step-line">Recall the baseband superposition model <span class="math">r(t) = &Sigma; a<sub>i</sub> s(t &minus; &tau;<sub>i</sub>)</span>. Deep fades happen when the path-length difference equals an odd multiple of <span class="math">&lambda;/2</span>, and are mitigated using antenna diversity, OFDM, or equalization.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 2 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Lecture 2 &middot; Midterm B59</span>
+      </div>
+      <p><strong>Types of Interference &amp; Protection:</strong> List the main types of interference in wireless networks and explain the roles of ITU and NTRA in protecting spectrum quality.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Interference Types):</span>
+          <div class="step-line"><strong>Co-Channel Interference (CCI):</strong> Caused by another transmitter reusing the same carrier frequency.</div>
+          <div class="step-line"><strong>Adjacent Channel Interference (ACI):</strong> Out-of-band emission from a neighboring frequency band spilling into the receiver passband due to imperfect filtering.</div>
+          <div class="step-line"><strong>Inter-Symbol Interference (ISI) &amp; Self-Interference:</strong> Delay spread overlapping consecutive symbols (ISI), or a node's own transmitter leaking into its receiver (IBFD).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Regulatory Protection):</span>
+          <div class="step-line"><strong>ITU</strong> coordinates global frequency allocation, band plans, and emission masks.</div>
+          <div class="step-line"><strong>NTRA (Egypt)</strong> enforces national licensing, guard bands, transmit power limits, and interference monitoring to maintain acceptable SINR, BER, and QoS.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Grading Tip):</span>
+          <div class="step-line">Always state how each interference type degrades <span class="math">SINR = S / (I + N)</span> and link the regulatory body to the right scope: ITU for international coordination and emission standards, NTRA for national Egypt licensing and enforcement.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 3 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 2 &middot; Midterm B58 &amp; Final B59</span>
+      </div>
+      <p><strong>Frequency Dependent Rejection (FDR):</strong> Define FDR, write its mathematical interpretation in terms of transmitter emission spectrum and receiver selectivity, and explain how it is used in interference analysis.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Definition):</span>
+          <div class="step-line">FDR is the attenuation (in dB) that a receiver's IF/RF filter provides to an unwanted interfering signal as a function of the frequency offset <span class="math">&Delta;f = f<sub>I</sub> &minus; f<sub>R</sub></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Formula &amp; Components):</span>
+          <div class="step-line"><span class="math">FDR(&Delta;f) = 10 log<sub>10</sub>[ &int; S(f) df / &int; S(f) |H<sub>R</sub>(f + &Delta;f)|<sup>2</sup> df ]</span>, where <span class="math">S(f)</span> is the interferer PSD and <span class="math">H<sub>R</sub>(f)</span> is the receiver filter response.</div>
+          <div class="step-line">It splits into <strong>On-Tune Rejection (OTR)</strong> at <span class="math">&Delta;f = 0</span> (bandwidth mismatch) plus <strong>Off-Tune Rejection (OFTR)</strong> for <span class="math">&Delta;f &ne; 0</span> (mask roll-off).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Link-Budget Usage):</span>
+          <div class="step-line">In interference planning, subtract <span class="math">FDR(&Delta;f)</span> (in dB) from the raw interfering power <span class="math">I<sub>raw</sub></span> entering the receiver front-end to compute effective interference power <span class="math">I<sub>eff</sub> = I<sub>raw</sub> &minus; FDR(&Delta;f)</span> before evaluating SINR.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 4 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 2 &middot; Midterm B58</span>
+      </div>
+      <p><strong>In-Band Full-Duplex (IBFD):</strong> Compare In-Band Full-Duplex with FDD and TDD. What is its main advantage, and what is the primary engineering challenge that must be overcome?</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Comparison &amp; Advantage):</span>
+          <div class="step-line">FDD separates uplink and downlink in frequency; TDD separates them in time. <strong>IBFD</strong> transmits and receives simultaneously in the <em>same frequency band</em>, theoretically doubling spectral efficiency and reducing latency.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Self-Interference Challenge):</span>
+          <div class="step-line">The local transmitter can overpower the weak desired signal by 100+ dB (<strong>self-interference</strong>). Mitigation requires a three-stage cancellation chain: passive antenna isolation, analog RF cancellation, and digital baseband cancellation.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Design Trade-off):</span>
+          <div class="step-line">Even residual self-interference acts as an elevated noise floor that reduces SINR. In exams, mention that IBFD doubles peak spectral efficiency only when total SI cancellation exceeds the power gap between TX and the receiver noise floor.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 5 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 2 &middot; Midterm B59 &amp; Final B58</span>
+      </div>
+      <p><strong>Radio Relay Systems:</strong> Sketch the role of a Radio Relay station in a terrestrial microwave link and state two reasons why repeaters are required over long distances.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Role of Repeater):</span>
+          <div class="step-line">A Radio Relay receives a weak microwave signal, down-converts/regenerates or amplifies it, and retransmits it on a slightly shifted carrier frequency to the next hop.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Why Required):</span>
+          <div class="step-line">(1) <strong>Earth curvature &amp; LOS clearance:</strong> Microwave links require unobstructed line-of-sight and Fresnel zone clearance, typically every 30–50 km.</div>
+          <div class="step-line">(2) <strong>Path loss &amp; fade margin:</strong> Free-space loss and rain attenuation reduce SNR below threshold unless the signal is boosted at intermediate hops.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Frequency Shift Note):</span>
+          <div class="step-line">Retransmitting on a shifted frequency (instead of the incoming carrier) prevents transmit-to-receive feedback oscillation inside the repeater station and avoids co-channel self-interference between adjacent hops.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DRILL 6 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge">Lecture 2 &middot; Spectrum Metrics</span>
+      </div>
+      <p><strong>Out-of-Band vs. In-Band Radiation:</strong> Differentiate between in-band radiation and out-of-band (OOB) emissions, and explain how reducing OOB emissions improves network QoS.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Definitions):</span>
+          <div class="step-line"><strong>In-band radiation</strong> is the desired signal energy contained inside the assigned channel bandwidth.</div>
+          <div class="step-line"><strong>Out-of-band (OOB) radiation</strong> is unwanted spectral splatter just outside the assigned channel caused by modulation nonlinearity or abrupt pulse shaping.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (QoS Impact):</span>
+          <div class="step-line">Suppressing OOB emissions reduces Adjacent Channel Interference (ACI), increases neighboring users' SINR, lowers BER, and allows tighter guard bands (higher spectral efficiency).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Suppression Techniques):</span>
+          <div class="step-line">Engineers control OOB splatter using raised-cosine pulse shaping, linear power amplifiers (or digital pre-distortion), sharp RF transmit filters, and regulatory spectral emission masks enforced by ITU/NTRA.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lectures <code>lec.1.pdf</code>–<code>lec.2.pdf</code>, Midterm B58, Midterm B59, Final B59.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>
