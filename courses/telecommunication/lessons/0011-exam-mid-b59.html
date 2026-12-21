@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midterm Exam B59 (30 Marks) — Telecom Exam Sprint</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Past Midterm Exam &middot; Batch 59 &middot; Total: 30 Marks &middot; Time: 60 Min</p>
+    <h1>Midterm Exam B59: Interference, Relay &amp; DTV</h1>
+    <div class="meta-row">
+      <span class="badge p2">3 Exam problems</span>
+    </div>
+  </header>
+
+  <section id="part-1">
+    <h2>Part (I): Interference, Last Mile &amp; Radio Relay [20 Marks]</h2>
+
+    <!-- Q1 [10 marks] -->
+    <article class="card" id="q1" data-q="Q1" data-marks="10" data-refs="L1">
+      <div class="meta-row">
+        <span class="badge p1">Question #1 &middot; [10 marks]</span>
+        <span class="badge">Interference Types (L1)</span>
+      </div>
+      <h3>Types of Wireless Interference &amp; Mitigation</h3>
+      <p>Classify the major types of interference in wireless communication systems (co-channel, adjacent channel, intermodulation, and out-of-band/spurious emissions). Explain how each affects <strong>SINR</strong> and <strong>BER</strong>.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Co-Channel &amp; Adjacent Channel Interference):</span>
+          <div class="step-line"><strong>Co-Channel Interference (CCI)</strong> occurs when two distant cells reuse the exact same carrier frequency; it is controlled by increasing frequency reuse distance and using directional sector antennas.</div>
+          <div class="step-line"><strong>Adjacent Channel Interference (ACI)</strong> arises from imperfect transmitter filtering and receiver selectivity when energy from neighboring channels spills into the desired passband.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Intermodulation &amp; Out-of-Band Emissions):</span>
+          <div class="step-line"><strong>Intermodulation (IM)</strong> is generated when multiple carriers pass through a nonlinear power amplifier or mixer, creating sum and difference products (e.g., <span class="math">2f<sub>1</sub> &minus; f<sub>2</sub></span>) inside the operating band.</div>
+          <div class="step-line"><strong>Out-of-band and spurious emissions</strong> leak outside the assigned channel mask due to modulation sidelobes and local oscillator harmonics, raising the noise floor for unrelated services.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Impact on SINR, BER &amp; QoS):</span>
+          <div class="step-line">All interference powers sum with thermal noise in the denominator of <span class="math">SINR = S / (N + I)</span>, directly compressing the signal margin against fading and multipath distortion.</div>
+          <div class="step-line">Lower SINR increases symbol decision errors, raising the Bit Error Rate (BER), forcing adaptive modulation to step down to lower-order schemes, and degrading overall user Quality of Service (QoS).</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2 [10 marks] -->
+    <article class="card" id="q2" data-q="Q2" data-marks="10" data-refs="L1,L2">
+      <div class="meta-row">
+        <span class="badge p1">Question #2 &middot; [10 marks]</span>
+        <span class="badge">Last Mile &amp; Radio Relay (L1, L2)</span>
+      </div>
+      <h3>Last Mile Wireless Access &amp; Radio Relay Links</h3>
+      <p>Explain the role of <strong>Last Mile wireless</strong> networks and <strong>microwave Radio Relay</strong> links in modern telecom infrastructure. Discuss key design considerations including LOS clearance, fading margin, and link reliability.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Last Mile Wireless Access):</span>
+          <div class="step-line">The Last Mile connects the end-user subscriber premises directly to the service provider's local aggregation node or base station using fixed wireless access, Wi-Fi, 4G/5G NR, or millimeter-wave links.</div>
+          <div class="step-line">Wireless last-mile deployment avoids costly trenching and fiber installation, making it ideal for rapid rollouts, rural coverage, and temporary enterprise connectivity.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Microwave Radio Relay Backhaul):</span>
+          <div class="step-line">Radio Relay systems use high-gain directional line-of-sight (LOS) microwave dishes between elevated towers to backhaul aggregated traffic across long distances without laying physical cables.</div>
+          <div class="step-line">Multi-hop relays regenerate or amplify the signal at each repeater station, keeping signal-to-noise ratio high and supporting high-capacity backhaul between RAN sites and core exchanges.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (LOS Clearance &amp; Fading Margin):</span>
+          <div class="step-line">Tower heights must clear the first Fresnel zone along the entire path to prevent ground reflection diffraction loss and destructive multipath superposition that causes deep fading.</div>
+          <div class="step-line">Engineers add a link-budget fading margin (typically 20–40 dB) and employ space or frequency diversity so the link meets stringent availability targets (e.g., 99.99%) during rain attenuation.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="part-2">
+    <h2>Part (II): Digital TV Raw Video Bandwidth [10 Marks]</h2>
+
+    <!-- Q3 [10 marks] -->
+    <article class="card" id="q3" data-q="Q3" data-marks="10" data-refs="L6">
+      <div class="meta-row">
+        <span class="badge p2">Question #3 &middot; [10 marks]</span>
+        <span class="badge">SDTV / HDTV / UHDTV Raw Bandwidth (L6)</span>
+      </div>
+      <h3>Raw Uncompressed RGB Bit Rate: SDTV, HDTV &amp; UHDTV</h3>
+      <p>Compute the raw uncompressed RGB bit rate (24 bits/pixel, 30 fps) for: <strong>(a)</strong> SDTV (<span class="math">720 &times; 480</span>) [3 marks], <strong>(b)</strong> Full HDTV (<span class="math">1920 &times; 1080</span>) [3 marks], and <strong>(c)</strong> UHDTV 4K (<span class="math">3840 &times; 2160</span>) [3 marks]. <strong>(d)</strong> Comment on why video compression is mandatory for broadcast [1 mark].</p>
+      <div class="num-check" data-num-check data-answer="248.8" data-tol="2">
+        <label>(a) SDTV raw rate (Mbps):</label>
+        <input type="text" placeholder="Enter value">
+      </div>
+      <div class="num-check" data-num-check data-answer="1493" data-tol="2">
+        <label>(b) HDTV raw rate (Mbps):</label>
+        <input type="text" placeholder="Enter value">
+      </div>
+      <div class="num-check" data-num-check data-answer="5972" data-tol="2">
+        <label>(c) UHDTV 4K raw rate (Mbps):</label>
+        <input type="text" placeholder="Enter value">
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a — SDTV Raw RGB Bit Rate):</span>
+          <div class="step-line">Use the standard uncompressed video formula <span class="math">R = W &times; H &times; b<sub>px</sub> &times; fps</span> with <span class="math">b<sub>px</sub> = 24 bits</span> (8 bits each for R, G, B) and <span class="math">fps = 30</span>.</div>
+          <div class="step-line">For SDTV (<span class="math">720 &times; 480</span>): <span class="math">R<sub>SDTV</sub> = 720 &times; 480 &times; 24 &times; 30 = 248,832,000 bps &approx; <strong>248.83 Mbps</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (b &amp; c — HDTV and UHDTV 4K Raw Rates):</span>
+          <div class="step-line">For Full HDTV (<span class="math">1920 &times; 1080</span>): <span class="math">R<sub>HDTV</sub> = 1920 &times; 1080 &times; 24 &times; 30 = 1,492,992,000 bps &approx; <strong>1.493 Gbps</strong></span> (1,493 Mbps).</div>
+          <div class="step-line">For UHDTV 4K (<span class="math">3840 &times; 2160</span>): <span class="math">R<sub>UHDTV</sub> = 3840 &times; 2160 &times; 24 &times; 30 = 5,971,968,000 bps &approx; <strong>5.972 Gbps</strong></span> (exactly 4&times; HDTV).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (d — Why Compression Is Mandatory):</span>
+          <div class="step-line">Standard terrestrial DVB/ATSC broadcast channels allocate only 6–8 MHz of RF bandwidth, typically supporting 20–40 Mbps using high-order QAM/OFDM modulation.</div>
+          <div class="step-line">Because uncompressed HDTV (~1.5 Gbps) and 4K (~6 Gbps) exceed channel capacity by 50&times; to 300&times;, lossy MPEG-2/H.264/HEVC compression and chroma subsampling (4:2:0) are mandatory.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Sources/Telecommunication/Exams/1st midterm 3rd year b59.pdf</code> (p. 1, Midterm B59).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

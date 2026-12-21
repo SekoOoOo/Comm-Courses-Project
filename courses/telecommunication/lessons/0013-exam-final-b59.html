@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Exam B59 &amp; Older Part II (100 Marks) — Telecom Exam Sprint</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Full Past Exam &middot; Final B59 Part I (2024/25) + Older Final Part II &middot; Total: 100 Marks &middot; Time: 3 Hours</p>
+    <h1>Complete Exam Walkthrough: Telecom Final B59</h1>
+    <div class="meta-row">
+      <span class="badge p2">6 Exam problems</span>
+    </div>
+  </header>
+
+  <section id="part-1">
+    <h2>Part (I): Final B59 — RAN, Signaling, ML &amp; Switching [70 Marks]</h2>
+
+    <!-- Q1 [20 marks] -->
+    <article class="card" id="q1" data-q="Q1" data-marks="20" data-refs="L1,L2">
+      <div class="meta-row">
+        <span class="badge p1">Question #1 &middot; [20 marks]</span>
+        <span class="badge">DTMF, RAN, Interference, FDR &amp; GPS (L1, L2)</span>
+      </div>
+      <h3>RAN Architecture, DTMF, Interference, FDR &amp; GPS</h3>
+      <p>Explain the function and engineering significance of: <strong>(a)</strong> Dual-Tone Multi-Frequency (DTMF) signaling, <strong>(b)</strong> Split RAN (BBU + RRU) vs Basic RAN, <strong>(c)</strong> Interference &amp; Frequency Dependent Rejection (FDR), and <strong>(d)</strong> GPS timing in cellular networks.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a &amp; b — DTMF &amp; Split RAN Architecture):</span>
+          <div class="step-line"><strong>DTMF</strong> encodes each keypad digit as a unique pair of low-group and high-group audio tones so dialed numbers resist accidental voice imitation and travel reliably over standard analog voice channels.</div>
+          <div class="step-line">In a <strong>Split RAN</strong>, the Baseband Unit (BBU) performs digital processing in a centralized pool while the Remote Radio Unit (RRU) handles RF conversion at the antenna top, reducing feeder loss compared to Basic RAN.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (c — Interference &amp; FDR Protection):</span>
+          <div class="step-line">Spectrum regulators mitigate ACI and out-of-band leakage by combining tight transmitter spectral masks with receiver IF filter selectivity, quantified by Frequency Dependent Rejection (FDR) in decibels.</div>
+          <div class="step-line">Higher FDR at a given carrier offset <span class="math">&Delta;f</span> allows tighter channel packing without degrading victim receiver SINR or Bit Error Rate (BER) below QoS thresholds.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (d — GPS Timing Synchronization):</span>
+          <div class="step-line">Distributed cellular base stations lock their internal oscillators to GPS satellite time references to maintain microsecond-level alignment of uplink and downlink frames across the network.</div>
+          <div class="step-line">Accurate synchronization prevents TDD cross-slot interference, enables seamless soft handovers, and supports advanced features such as carrier aggregation and positioning.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2 [20 marks] -->
+    <article class="card" id="q2" data-q="Q2" data-marks="20" data-refs="L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #2 &middot; [20 marks]</span>
+        <span class="badge">SS7, SIGTRAN, GoS &amp; Forecasting (L4)</span>
+      </div>
+      <h3>Signaling, GoS &amp; Sectoral Demand Forecasting Models</h3>
+      <p>Define <strong>SS7</strong>, <strong>SIGTRAN</strong>, <strong>Radio Relay</strong>, and <strong>GoS</strong>. Then state the mathematical demand forecasting models used for <strong>Industrial</strong>, <strong>Business</strong>, and <strong>Residential</strong> telephone sectors.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (SS7, SIGTRAN, Radio Relay &amp; GoS):</span>
+          <div class="step-line">SS7 handles out-of-band core signaling for PSTN/cellular call control, while SIGTRAN transports SS7 over IP networks using SCTP for reliable delivery.</div>
+          <div class="step-line">Radio Relay provides directional microwave LOS backhaul between exchanges, and GoS specifies the maximum acceptable busy-hour call blocking probability <span class="math">B(A, n)</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Industrial &amp; Business Forecasting Models):</span>
+          <div class="step-line">The <strong>Industrial sector</strong> follows a <strong>linear model</strong> <span class="math">Y<sub>t</sub> = M + bt</span>, reflecting steady incremental growth proportional to planned factory and infrastructure expansion.</div>
+          <div class="step-line">The <strong>Business sector</strong> follows an <strong>exponential model</strong> <span class="math">Y<sub>k</sub> = M(1 + b)<sup>k&minus;1</sup> &approx; Me<sup>bt</sup></span>, capturing rapid compounding growth in commercial lines during economic expansion.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Residential Logistic S-Curve Model):</span>
+          <div class="step-line">The <strong>Residential sector</strong> follows a <strong>logistic (S-curve) model</strong> <span class="math">Y<sub>t</sub> = S / [1 + e<sup>&minus;(t &minus; t<sub>0</sub>)</sup>]</span>, which grows slowly initially, accelerates rapidly, and then saturates at ceiling <span class="math">S</span>.</div>
+          <div class="step-line">Saturation <span class="math">S</span> represents the maximum household market penetration in the serving area, preventing unrealistic infinite growth predictions over long planning horizons.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q3 [15 marks] -->
+    <article class="card" id="q3" data-q="Q3" data-marks="15" data-refs="L3,L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #3 &middot; [15 marks]</span>
+        <span class="badge">Erlang GoS 3%, Numbering Plan &amp; ML Equalization (L3, L4)</span>
+      </div>
+      <h3>Erlang GoS = 3%, Numbering Plan &amp; ML Equalization</h3>
+      <p><strong>(a)</strong> Explain how relaxing GoS from 1% to 3% affects trunk count and efficiency in Erlang-B sizing [5 marks]. <strong>(b)</strong> Outline a national telephone numbering plan structure [5 marks]. <strong>(c)</strong> Explain how ML performs channel equalization and symbol detection [5 marks].</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a — GoS 3% vs 1% Trade-off):</span>
+          <div class="step-line">Relaxing the allowed blocking probability from 1% to 3% reduces the required number of trunks <span class="math">n</span> for the same busy-hour offered traffic <span class="math">A</span>, lowering capital equipment cost.</div>
+          <div class="step-line">Because fewer trunks carry nearly the same traffic, average trunk utilization (Erlangs per trunk) increases, trading slightly higher busy-hour call blocking for better infrastructure efficiency.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Telephone Numbering Plan):</span>
+          <div class="step-line">A hierarchical ITU-T E.164 numbering plan partitions digits into Country Code (CC), National Destination / Area Code (NDC), Exchange Prefix, and Subscriber Line Number.</div>
+          <div class="step-line">This tree structure enables core switches to route calls progressively using only the leading digits without storing full flat lookup tables for every subscriber worldwide.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (c — ML Equalization &amp; Detection):</span>
+          <div class="step-line">Supervised ML equalizers train on known pilot sequences to learn an inverse mapping from distorted, noisy received symbols back to the clean transmitted constellation points.</div>
+          <div class="step-line">Unlike linear MMSE equalizers, neural equalizers naturally handle nonlinear hardware impairments (e.g., power amplifier clipping) and severe multipath inter-symbol interference.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q4 [15 marks] -->
+    <article class="card" id="q4" data-q="Q4" data-marks="15" data-refs="L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #4 &middot; [15 marks]</span>
+        <span class="badge">3-SSS &amp; TST Switching (L4)</span>
+      </div>
+      <h3>Single-Stage vs 3-Stage Space Switching (3-SSS) &amp; TST</h3>
+      <p>Compare a single-stage <span class="math">N &times; N</span> space switching matrix with a <strong>3-Stage Space Switch (3-SSS)</strong> in terms of crosspoint count and blocking. Then explain the operating principle of a <strong>Time-Space-Time (TST)</strong> digital exchange switch.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Single-Stage Matrix Limitations):</span>
+          <div class="step-line">A single-stage non-blocking <span class="math">N &times; N</span> crossbar switch requires <span class="math">N<sup>2</sup></span> crosspoints, which grows quadratically and becomes prohibitively expensive and bulky for large exchanges.</div>
+          <div class="step-line">In addition, if one crosspoint fails, the corresponding inlet-outlet pair loses connectivity entirely because there are no alternative internal switching paths through the matrix.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (3-Stage Space Switch — 3-SSS):</span>
+          <div class="step-line">A 3-SSS splits <span class="math">N</span> inlets into <span class="math">r</span> groups of <span class="math">n</span> lines connected through <span class="math">k</span> center switching matrices, reducing total crosspoints to <span class="math">2Nk + k(N/n)<sup>2</sup></span> while improving fault tolerance.</div>
+          <div class="step-line">By Clos's theorem, the 3-stage switch is strictly non-blocking when the number of center stages satisfies <span class="math">k &ge; 2n &minus; 1</span>, providing massive savings for large <span class="math">N</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (TST Digital Exchange Architecture):</span>
+          <div class="step-line">A <strong>Time-Space-Time (TST)</strong> switch combines an inlet Time-Slot Interchanger (TSI), a central Space switch, and an outlet TSI to route PCM voice samples across both time slots and physical trunks.</div>
+          <div class="step-line">The inlet TSI buffers and swaps time slots into a free internal slot, the space matrix connects the inlet highway to the outlet highway, and the outlet TSI places the sample in the target destination slot.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="part-2">
+    <h2>Part (II): Older Final Part II — Quantizers &amp; TV [30 Marks]</h2>
+
+    <!-- Q5 [15 marks] -->
+    <article class="card" id="q5" data-q="Q5" data-marks="15" data-refs="L7">
+      <div class="meta-row">
+        <span class="badge p2">Question #5 &middot; [15 marks]</span>
+        <span class="badge">6-Level Uniform Quantizer &amp; MMSE (L7)</span>
+      </div>
+      <h3>6-Level Uniform Quantizer, KPI &amp; MMSE Optimization</h3>
+      <p>Describe the structure of a <strong>6-level uniform mid-rise quantizer</strong> for a zero-mean symmetric signal bounded in <span class="math">[&minus;x<sub>max</sub>, x<sub>max</sub>]</span>. Define the key performance indicator (SQNR) and contrast it with the MMSE (Lloyd-Max) non-uniform model.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (6-Level Mid-Rise Uniform Geometry):</span>
+          <div class="step-line">With an even number of levels (<span class="math">L = 6</span>), the step size is <span class="math">&Delta; = 2x<sub>max</sub> / 6 = x<sub>max</sub> / 3</span>, and zero acts as a decision threshold rather than a reconstruction level.</div>
+          <div class="step-line">Decision thresholds sit at <span class="math">&minus;2&Delta;, &minus;&Delta;, 0, +&Delta;, +2&Delta;</span> and reconstruction levels sit at the cell midpoints <span class="math">&plusmn;0.5&Delta;, &plusmn;1.5&Delta;, &plusmn;2.5&Delta;</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Quantization Error &amp; SQNR KPI):</span>
+          <div class="step-line">Assuming quantization error is uniformly distributed over <span class="math">[&minus;&Delta;/2, +&Delta;/2]</span>, the mean-squared error power is <span class="math">N<sub>q</sub> = &Delta;<sup>2</sup> / 12</span>.</div>
+          <div class="step-line">The key performance indicator is Signal-to-Quantization-Noise Ratio: <span class="math">SQNR<sub>dB</sub> = 10 log<sub>10</sub>( &sigma;<sub>x</sub><sup>2</sup> / N<sub>q</sub> )</span>, which increases by roughly 6.02 dB for each additional bit per sample.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (MMSE Non-Uniform Improvement):</span>
+          <div class="step-line">Whereas uniform spacing treats all amplitudes equally, MMSE (Lloyd-Max) adapts both thresholds (midpoints) and levels (conditional centroids) to match the input probability density function <span class="math">p(x)</span>.</div>
+          <div class="step-line">Concentrating levels in high-probability regions lowers overall mean-squared distortion and improves SQNR without increasing the required number of bits or transmission bandwidth.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q6 [15 marks] -->
+    <article class="card" id="q6" data-q="Q6" data-marks="15" data-refs="L5,L6">
+      <div class="meta-row">
+        <span class="badge p2">Question #6 &middot; [15 marks]</span>
+        <span class="badge">TV Resolution, Ch#5 P/C/S &amp; Middleware (L5, L6)</span>
+      </div>
+      <h3>40-inch 4:3 vs 16:9 TV Resolution, Ch#5 &amp; Middleware</h3>
+      <p><strong>(a)</strong> Compare screen width <span class="math">W</span> and height <span class="math">H</span> of a 40-inch diagonal 4:3 display against a 40-inch 16:9 HDTV display [7 marks]. <strong>(b)</strong> Summarize analog TV modulation (VSB-AM/FM), Channel #5 P/C/S carriers, and DTV middleware [8 marks].</p>
+      <div class="num-check" data-num-check data-answer="34.86" data-tol="2">
+        <label>(a) 40-in 16:9 width <span class="math">W</span> (in):</label>
+        <input type="text" placeholder="Enter value">
+      </div>
+      <div class="num-check" data-num-check data-answer="19.61" data-tol="2">
+        <label>(a) 40-in 16:9 height <span class="math">H</span> (in):</label>
+        <input type="text" placeholder="Enter value">
+      </div>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a — 40-in 4:3 vs 16:9 Dimensions):</span>
+          <div class="step-line">For a 40-inch <strong>4:3</strong> screen, <span class="math">W = 32.00 in</span> and <span class="math">H = 24.00 in</span>, giving a total viewing area of <span class="math">768 in<sup>2</sup></span>.</div>
+          <div class="step-line">For a 40-inch <strong>16:9</strong> screen, the diagonal ratio is <span class="math">&radic;(16<sup>2</sup> + 9<sup>2</sup>) = 18.358</span>, giving <span class="math">W = 40(16/18.358) = <strong>34.86 in</strong></span>, <span class="math">H = <strong>19.61 in</strong></span>, and area <span class="math">683.6 in<sup>2</sup></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (b — Analog TV Modulation &amp; Ch#5 Carriers):</span>
+          <div class="step-line">Analog TV uses VSB-AM for video (saving RF bandwidth while keeping low-frequency DC brightness) and FM for sound (providing high immunity to impulse noise and video interference).</div>
+          <div class="step-line">Inside 7 MHz VHF Channel #5 (174–181 MHz), the Picture carrier sits at 175.25 MHz, the Color subcarrier at 179.68 MHz (+4.43 MHz), and the Sound carrier at 180.75 MHz (+5.5 MHz).</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — DTV Middleware Layer):</span>
+          <div class="step-line">Digital TV receivers insert a standardized Middleware / Application Manager layer with open APIs between the underlying set-top box hardware resources and interactive broadcast applications.</div>
+          <div class="step-line">This abstraction ensures broadcaster applications (such as EPGs and interactive overlays) run consistently across diverse receiver chipsets and manufacturers.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Sources/Telecommunication/Exams/Telecom - Old Final Exams 2026.pdf</code> (p. 7 Final B59 Part I + p. 5 Older Final Part II).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

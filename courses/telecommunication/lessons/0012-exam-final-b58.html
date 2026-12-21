@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Exam B58 (100 Marks) — Telecom Exam Sprint</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Full Past Exam &middot; Final B58 (2023/24) &middot; Total: 100 Marks &middot; Time: 3 Hours</p>
+    <h1>Complete Exam Walkthrough: Telecom Final B58</h1>
+    <div class="meta-row">
+      <span class="badge p2">6 Exam problems</span>
+    </div>
+  </header>
+
+  <section id="part-1">
+    <h2>Part (I): Wireless Networks, AI/ML &amp; Teletraffic [70 Marks]</h2>
+
+    <!-- Q1 [15 marks] -->
+    <article class="card" id="q1" data-q="Q1" data-marks="15" data-refs="L1,L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #1 &middot; [15 marks]</span>
+        <span class="badge">Network Planning &amp; GPS Timing (L1, L4)</span>
+      </div>
+      <h3>Network Planning &amp; GPS Synchronization in Wireless Systems</h3>
+      <p>Explain the main stages of wireless network planning (coverage, capacity, frequency reuse, and interference management) and justify why accurate <strong>GPS timing synchronization</strong> is critical for TDD/cellular base stations.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Coverage &amp; Capacity Planning):</span>
+          <div class="step-line">Coverage planning computes the link budget from transmit power, antenna gains, path loss, and fading margin to determine the maximum cell radius and required number of base stations.</div>
+          <div class="step-line">Capacity planning converts expected subscriber density and traffic demand (Erlangs) into required spectrum bandwidth, carrier count, and sectorization so GoS targets are satisfied during busy hour.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Frequency Reuse &amp; Interference Control):</span>
+          <div class="step-line">Spectrum is allocated using cell cluster patterns that balance reuse distance against co-channel interference (CCI), while guard bands and emission masks control adjacent channel interference (ACI).</div>
+          <div class="step-line">Drive testing and propagation tools verify that SINR across cell edges remains high enough to prevent dropped calls, excessive handovers, and poor throughput.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Role of GPS Synchronization):</span>
+          <div class="step-line">In TDD and modern cellular networks (LTE/5G), neighboring base stations must align their uplink and downlink frame boundaries precisely to avoid base-station-to-base-station interference.</div>
+          <div class="step-line">GPS receivers provide a common sub-microsecond timing reference across distributed cell sites, enabling reliable handovers, carrier aggregation, and coordinated multipoint transmission.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2 [25 marks] -->
+    <article class="card" id="q2" data-q="Q2" data-marks="25" data-refs="L3">
+      <div class="meta-row">
+        <span class="badge p1">Question #2 &middot; [25 marks]</span>
+        <span class="badge">DNN / CNN Channel Estimation (L3)</span>
+      </div>
+      <h3>DNN &amp; CNN for Wireless Channel Estimation</h3>
+      <p>Given the linear pilot observation model <span class="math">y = Sh + n</span>, formulate the least-squares cost function <span class="math">J(w)</span>, derive the optimal analytic channel estimate <span class="math">&hcirc;</span>, and explain how DNN/CNN models improve channel estimation and direct symbol detection.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Cost Function Formulation):</span>
+          <div class="step-line">With known transmitted pilot matrix <span class="math">S</span>, received vector <span class="math">y</span>, and AWGN vector <span class="math">n</span>, the squared-error cost function is <span class="math">J(h) = &parallel;y &minus; Sh&parallel;<sup>2</sup> = (y &minus; Sh)<sup>H</sup>(y &minus; Sh)</span>.</div>
+          <div class="step-line">Minimizing <span class="math">J(h)</span> seeks the channel vector <span class="math">h</span> whose predicted pilot response best matches the noisy received observation in the Euclidean (L2) norm sense.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Optimal Analytic LS Estimate):</span>
+          <div class="step-line">Setting the gradient <span class="math">&nabla;<sub>h</sub>J(h) = 0</span> yields the normal equations <span class="math">S<sup>H</sup>Sh = S<sup>H</sup>y</span>, giving the classic Least-Squares (LS) estimate <span class="math">h&#770;<sub>LS</sub> = (S<sup>H</sup>S)<sup>&minus;1</sup>S<sup>H</sup>y</span>.</div>
+          <div class="step-line">Although simple and distribution-free, LS estimation suffers from noise enhancement at low SNR because it does not exploit statistical correlation across time, frequency, or antennas.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (DNN / CNN Improvements):</span>
+          <div class="step-line">Deep Neural Networks (DNN) and Convolutional Neural Networks (CNN) treat time-frequency channel grids like 2D images, learning spatial-temporal correlations directly from offline training data.</div>
+          <div class="step-line">Once trained, neural estimators achieve near-MMSE accuracy with low online inference latency, and end-to-end autoencoders can perform direct symbol detection without separate explicit estimation blocks.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q3 [20 marks] -->
+    <article class="card" id="q3" data-q="Q3" data-marks="20" data-refs="L1,L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #3 &middot; [20 marks]</span>
+        <span class="badge">Signaling, Relay &amp; GoS (L1, L4)</span>
+      </div>
+      <h3>SS7, SIGTRAN, Radio Relay, GoS &amp; Channel Reuse</h3>
+      <p>Define and state the engineering role of each term in telecom networks: <strong>(a)</strong> SS7 (SSN-7), <strong>(b)</strong> SIGTRAN, <strong>(c)</strong> Radio Relay, <strong>(d)</strong> Grade of Service (GoS), and <strong>(e)</strong> Channel Reuse (CR).</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Signaling Protocols: SS7 &amp; SIGTRAN):</span>
+          <div class="step-line"><strong>SS7 (Signaling System No. 7)</strong> is the out-of-band common-channel signaling protocol used in PSTN/cellular core networks for call setup, routing, roaming, SMS, and billing messages.</div>
+          <div class="step-line"><strong>SIGTRAN</strong> adapts and transports SS7 signaling messages over IP-based packet networks using SCTP (Stream Control Transmission Protocol) to ensure reliable, ordered, low-latency delivery.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Radio Relay &amp; Channel Reuse):</span>
+          <div class="step-line"><strong>Radio Relay</strong> uses point-to-point directional microwave LOS links between elevated towers to interconnect exchanges and base stations where trenching optical fiber is uneconomical.</div>
+          <div class="step-line"><strong>Channel Reuse (CR)</strong> allocates the same frequency channels to geographically separated cells beyond a minimum reuse distance, dramatically multiplying total system capacity within fixed spectrum.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Grade of Service — GoS):</span>
+          <div class="step-line"><strong>Grade of Service (GoS)</strong> measures the probability that a call attempt is blocked or delayed during the busy hour because all trunks or traffic channels are simultaneously occupied.</div>
+          <div class="step-line">In loss systems modeled by Erlang-B (<span class="math">M/M/k</span>), GoS is the blocking probability <span class="math">B(A, n)</span> used by planners to size junction groups for targets such as 1% or 3% blocking.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q4 [10 marks] -->
+    <article class="card" id="q4" data-q="Q4" data-marks="10" data-refs="L4">
+      <div class="meta-row">
+        <span class="badge p1">Question #4 &middot; [10 marks]</span>
+        <span class="badge">Erlang-B Teletraffic Sizing (L4)</span>
+      </div>
+      <h3>Erlang-B Trunk Sizing at GoS = 1%</h3>
+      <p>A local exchange handles busy-hour offered traffic of <span class="math">A = 5 Erlangs</span> with a target blocking probability <strong>GoS = 1%</strong> (<span class="math">B = 0.01</span>). Using the Erlang-B formula, explain the <span class="math">M/M/k</span> loss model and verify the required number of trunks <span class="math">n</span>.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (M/M/k Loss Model &amp; Erlang-B Formula):</span>
+          <div class="step-line">The <span class="math">M/M/k</span> (blocked calls cleared) model assumes Poisson call arrivals, exponentially distributed holding times, <span class="math">n</span> identical trunks, and zero waiting queue so blocked calls are immediately lost.</div>
+          <div class="step-line">The blocking probability is <span class="math">B(A, n) = (A<sup>n</sup> / n!) / &sum;<sub>i=0</sub><sup>n</sup> (A<sup>i</sup> / i!)</span>, which strictly decreases as more trunks <span class="math">n</span> are provisioned for a fixed offered load <span class="math">A</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Evaluating B(5, n) Near 1%):</span>
+          <div class="step-line">Using the recursive relation <span class="math">B(A, n) = [A &middot; B(A, n&minus;1)] / [n + A &middot; B(A, n&minus;1)]</span> starting from <span class="math">B(5, 0) = 1</span>, at <span class="math">n = 10</span> trunks the blocking probability is approximately <span class="math">0.0184</span> (1.84%).</div>
+          <div class="step-line">Adding one more trunk gives <span class="math">B(5, 11) = (5 &times; 0.0184) / (11 + 5 &times; 0.0184) &approx; <strong>0.0083</strong></span> (0.83%), which satisfies the requirement <span class="math">GoS &le; 1%</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Engineering Conclusion &amp; Carried Traffic):</span>
+          <div class="step-line">The exchange must provision at least <strong>11 trunks</strong> to guarantee <span class="math">GoS &le; 1%</span> at <span class="math">A = 5 Erlangs</span>, because 10 trunks exceed the 1% blocking limit.</div>
+          <div class="step-line">The carried traffic is <span class="math">A<sub>c</sub> = A(1 &minus; B) = 5(1 &minus; 0.0083) &approx; 4.96 Erlangs</span>, giving an average trunk occupancy (efficiency) of <span class="math">4.96 / 11 &approx; 45.1%</span>.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="part-2">
+    <h2>Part (II): TV Channels, Middleware &amp; Quantization [30 Marks]</h2>
+
+    <!-- Q5 [12 marks] -->
+    <article class="card" id="q5" data-q="Q5" data-marks="12" data-refs="L5,L6">
+      <div class="meta-row">
+        <span class="badge p2">Question #5 &middot; [12 marks]</span>
+        <span class="badge">Channel #5 P/C/S &amp; DTV Middleware (L5, L6)</span>
+      </div>
+      <h3>TV Channel #5 Carriers (P, C, S) &amp; DTV Middleware Stack</h3>
+      <p><strong>(a)</strong> Sketch and label the Picture (<span class="math">P</span>), Color (<span class="math">C</span>), and Sound (<span class="math">S</span>) carrier frequencies inside a standard 7 MHz VHF Channel #5 [6 marks]. <strong>(b)</strong> Draw the Digital TV (DTV) middleware layered architecture and explain each layer's role [6 marks].</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (a — Channel #5 P, C, S Carrier Spacing):</span>
+          <div class="step-line">In a standard 7 MHz PAL/CCIR VHF channel (Ch#5: 174–181 MHz), the lower vestigial sideband occupies 0.75 MHz, placing the <strong>Picture carrier (P)</strong> at 1.25 MHz above the lower channel edge (175.25 MHz).</div>
+          <div class="step-line">The <strong>Color subcarrier (C)</strong> sits 4.43 MHz above the picture carrier (179.68 MHz), and the <strong>Sound carrier (S)</strong> sits 5.5 MHz above the picture carrier (180.75 MHz), leaving a 0.25 MHz upper guard band.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (b — DTV Middleware Architecture Layers):</span>
+          <div class="step-line">The DTV receiver software stack consists of four stacked layers from bottom to top: <strong>Hardware &amp; OS Resources</strong>, <strong>Middleware / Application Manager</strong>, <strong>Standardized APIs</strong>, and <strong>Interactive Applications</strong>.</div>
+          <div class="step-line">The Application Manager isolates broadcast applications (EPG, teletext, interactive widgets) from vendor-specific tuners, demultiplexers, and decoders inside the set-top box.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (b — Purpose of Standardization):</span>
+          <div class="step-line">Standardized APIs (such as DVB-MHP or HbbTV) allow a single broadcaster application to execute identically across receivers built by different hardware manufacturers.</div>
+          <div class="step-line">This decoupling simplifies software updates, lowers receiver development cost, and guarantees consistent interactive TV services across the entire consumer market.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q6 [18 marks] -->
+    <article class="card" id="q6" data-q="Q6" data-marks="18" data-refs="L7">
+      <div class="meta-row">
+        <span class="badge p2">Question #6 &middot; [18 marks]</span>
+        <span class="badge">5-Level Uniform &amp; MMSE Quantizer (L7)</span>
+      </div>
+      <h3>5-Level Uniform vs MMSE (Lloyd-Max) Quantizer</h3>
+      <p>Explain the design equations for a <strong>5-level uniform quantizer</strong> and a <strong>5-level MMSE (Lloyd-Max) non-uniform quantizer</strong> for a zero-mean symmetric input pdf <span class="math">p(x)</span>. Compare how decision thresholds and reconstruction levels are determined to maximize SQNR.</p>
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (5-Level Uniform Quantizer Geometry):</span>
+          <div class="step-line">A 5-level uniform mid-tread quantizer uses equal step size <span class="math">&Delta; = 2x<sub>max</sub> / 5</span>, placing one reconstruction level exactly at zero and symmetric levels at <span class="math">&plusmn;&Delta;, &plusmn;2&Delta;</span>.</div>
+          <div class="step-line">Decision thresholds sit halfway between adjacent levels at <span class="math">&plusmn;&Delta;/2</span> and <span class="math">&plusmn;3&Delta;/2</span>, giving simple hardware implementation at the cost of higher distortion for non-uniform pdfs.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (MMSE / Lloyd-Max Optimality Conditions):</span>
+          <div class="step-line">The Lloyd-Max algorithm minimizes Mean Squared Error <span class="math">D = &sum;<sub>i=1</sub><sup>5</sup> &int;<sub>t<sub>i&minus;1</sub></sub><sup>t<sub>i</sub></sup> (x &minus; y<sub>i</sub>)<sup>2</sup> p(x) dx</span> using two coupled necessary conditions iterated until convergence.</div>
+          <div class="step-line">First, each decision threshold is the midpoint of adjacent levels: <span class="math">t<sub>i</sub> = (y<sub>i</sub> + y<sub>i+1</sub>) / 2</span>. Second, each reconstruction level is the conditional centroid: <span class="math">y<sub>i</sub> = E[X | t<sub>i&minus;1</sub> &le; X &lt; t<sub>i</sub>]</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (SQNR &amp; Granular vs Overload Comparison):</span>
+          <div class="step-line">For peaked distributions (such as Gaussian or Laplacian speech/video signals), MMSE places narrower quantization intervals near zero where probability density is highest and wider intervals in the tails.</div>
+          <div class="step-line">This reduces granular noise substantially while keeping overload distortion controlled, yielding a higher SQNR than a 5-level uniform quantizer at the exact same bit rate.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> <code>Sources/Telecommunication/Exams/final B58 1st Term.pdf</code> (pp. 1–2, 100 marks).</p>
+  </footer>
+</main>
+
+<script src="../../../assets/drills.js"></script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 
 **Blocked by:** 04: Telecommunication Part I lessons, 05: Telecommunication Part II lessons
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] One HTML file per distinct Midterm/Final exam under `courses/telecommunication/lessons/`
-- [ ] Every exam card has `id`, `data-q`, `data-marks`, `data-refs` pointing to valid Telecom lesson `navLabel`s, and zero starred cards
-- [ ] All exam lessons registered in `COURSES_REGISTRY` (`isExam: true`)
-- [ ] `npm test` passes with 0 errors
+- [x] One HTML file per distinct Midterm/Final exam under `courses/telecommunication/lessons/`
+- [x] Every exam card has `id`, `data-q`, `data-marks`, `data-refs` pointing to valid Telecom lesson `navLabel`s, and zero starred cards
+- [x] All exam lessons registered in `COURSES_REGISTRY` (`isExam: true`)
+- [x] `npm test` passes with 0 errors
