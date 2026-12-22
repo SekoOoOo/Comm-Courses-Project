@@ -3,10 +3,10 @@
   "private": true,
   "description": "Offline Electromagnetics (Ch. 6-9) before-exam course engine, tests, and verifier",
   "scripts": {
-    "test": "node --check assets/drills.js && node --check assets/firebase-sync.js && node --check assets/written-recall.js && node --check courses/telecommunication/recall.js && node --test tests/*.test.js && node scripts/verify-course.js",
+    "test": "node --check assets/drills.js && node --check assets/firebase-sync.js && node --check assets/written-recall.js && node --check courses/telecommunication/recall.js && node --test tests/course-coverage.test.js tests/course-engine.test.js tests/course-inspector.test.js tests/firebase-sync.test.js tests/format-steps-svg.test.js tests/theme-layout.test.js tests/written-recall.test.js && node scripts/verify-course.js",
     "verify": "node scripts/verify-course.js",
     "format:steps": "node scripts/format-steps-svg.js",
-    "verify:crops": "node scripts/verify-crops.js",
+    "verify:crops": "node --test tests/course-crops.test.js",
     "generate:crops": "node scripts/verify-crops.js --write"
   }
 }
