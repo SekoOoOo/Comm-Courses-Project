@@ -997,3 +997,23 @@ test("getDarkMode treats both '1' and legacy synced 'true' as dark mode", () => 
   assert.equal(createCourseEngine(createMemoryStorage({ em_dark_mode: "false" })).getDarkMode(), false);
   assert.equal(createCourseEngine(createMemoryStorage({})).getDarkMode(), false);
 });
+
+test("hero drill-count badges match registry counts and CSS prevents badge wrapping, dim dark cards, and orphan hub slots", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+
+  const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
+  const l1 = telecom.lessons.find((l) => l.navLabel === "L1");
+  const l1Html = fs.readFileSync(path.resolve(__dirname, "../courses/telecommunication/lessons", l1.file), "utf8");
+  assert.match(l1Html, new RegExp(`>${l1.regular}\\s+Regular drills<`, "i"));
+  assert.match(l1Html, new RegExp(`>${l1.starred}\\s+Starred drills<`, "i"));
+
+  const css = fs.readFileSync(path.resolve(__dirname, "../assets/course.css"), "utf8");
+  assert.equal(resolveDeclarations(css, ".badge")["white-space"], "nowrap");
+  const darkSoon = resolveDeclarations(css, "body.dark-mode .dash-card.is-coming-soon");
+  assert.ok(Number(darkSoon.opacity) >= 0.8, `Expected dark-mode coming-soon opacity >= 0.8, got ${darkSoon.opacity}`);
+  assert.match(resolveDeclarations(css, ".hub-grid")["grid-template-columns"], /auto-fit/);
+
+  const dashHtml = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
+  assert.match(dashHtml, /sign in.*sync/i);
+});

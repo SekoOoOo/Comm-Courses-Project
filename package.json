@@ -6,7 +6,7 @@
     "test": "node --check assets/drills.js && node --check assets/firebase-sync.js && node --check assets/written-recall.js && node --check courses/telecommunication/recall.js && node --test tests/*.test.js && node scripts/verify-course.js",
     "verify": "node scripts/verify-course.js",
     "format:steps": "node scripts/format-steps-svg.js",
-    "verify:crops": "node scripts/telecom-crops.js",
-    "generate:crops": "node scripts/telecom-crops.js --write"
+    "verify:crops": "node scripts/verify-crops.js",
+    "generate:crops": "node scripts/verify-crops.js --write"
   }
 }

@@ -22,6 +22,8 @@
       "learning-records/**",
       "docs",
       "docs/**",
+      "templates",
+      "templates/**",
       "*.md",
       "package.json",
       "package-lock.json"

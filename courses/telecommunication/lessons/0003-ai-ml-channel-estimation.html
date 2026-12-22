@@ -16,8 +16,8 @@
     <p class="kicker">Part I &middot; Lectures 5–6 &middot; AI/ML in Wireless Comms</p>
     <h1>AI/ML &amp; Wireless Channel Estimation</h1>
     <div class="meta-row">
-      <span class="badge p1">3 Regular drills</span>
-      <span class="badge star">2 Starred drills</span>
+      <span class="badge p1">6 Regular drills</span>
+      <span class="badge star">3 Starred drills</span>
     </div>
   </header>
 
@@ -117,6 +117,51 @@
       </div>
       <p><strong>Reinforcement Learning Elements:</strong> Identify the four core components of a Reinforcement Learning loop applied to cellular transmit power control.</p>
       <div class="written-recall no-print" data-recall="power"></div>
+    </article>
+
+    <!-- DRILL 6 -->
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Backpropagation Chain Rule &amp; Sigmoid Derivative:</strong> Given squared-error loss <span class="math">J(w) = &Vert;y&#770; &minus; y&Vert;<sup>2</sup></span> and sigmoid activation <span class="math">y&#770; = 1/(1 + e<sup>&minus;z</sup>)</span>, write the gradient <span class="math">&part;J/&part;w</span> using the chain rule and the SGD weight update rule.</p>
+      <div class="written-recall no-print" data-recall="backprop"></div>
+    </article>
+
+    <!-- DRILL 7 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 7</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Final B58 Q2</span>
+      </div>
+      <p><strong>CNN Feature Extraction &amp; Max Pooling:</strong> Explain how convolutional edge-detection kernels extract features in a CNN and how max pooling (e.g., 4&times;4 &rarr; 2&times;2) reduces spatial dimensions while keeping dominant features.</p>
+      <div class="written-recall no-print" data-recall="cnnPooling"></div>
+    </article>
+
+    <!-- DRILL 8 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 8</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Final B58 Q2</span>
+      </div>
+      <p><strong>Autoencoder Architecture &amp; Latent Space:</strong> Describe the encoder, latent bottleneck <span class="math">Z</span>, and decoder blocks of an autoencoder, and state the reconstruction objective <span class="math">E(G(Z)) = X</span>.</p>
+      <div class="written-recall no-print" data-recall="autoencoder"></div>
+    </article>
+
+    <!-- DRILL 9 -->
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 9</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Adaptive Channel Weight Tracking:</strong> Given an optimal reference channel estimate <span class="math">h<sub>opt</sub></span>, formulate the tracking cost <span class="math">J(w) = &Vert;h<sub>opt</sub> &minus; Wy&Vert;<sup>2</sup></span> and state the updated weight matrix <span class="math">W<sub>new</sub></span>.</p>
+      <div class="written-recall no-print" data-recall="adaptiveTracking"></div>
     </article>
   </section>
 

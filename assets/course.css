@@ -221,6 +221,10 @@ body.dark-mode .dash-card-title {
   color: var(--navy);
 }
 
+body.dark-mode .dash-card.is-coming-soon {
+  opacity: 0.85;
+}
+
 body.dark-mode .dash-card.is-coming-soon .dash-card-title {
   color: var(--ink-muted);
 }
@@ -261,7 +265,7 @@ body.dark-mode .dash-card.is-coming-soon .dash-card-title {
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 0.85rem;
 }
 
@@ -640,6 +644,7 @@ h3 {
   border-radius: 4px;
   background: var(--navy-soft);
   color: var(--navy);
+  white-space: nowrap;
 }
 
 .badge.p1 { background: var(--badge-p1-bg); color: var(--badge-p1-fg); }

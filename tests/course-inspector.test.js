@@ -127,3 +127,30 @@ test("non-exam drill cards separate lecture/explanation badges from sheet/exam b
   }
   assert.deepEqual(combined, []);
 });
+
+test("canonical drill templates satisfy inspector contract and classify cleanly", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { createCourseEngine } = require("../assets/drills.js");
+  const engine = createCourseEngine({ getItem() { return null; }, setItem() {}, removeItem() {} });
+
+  const cases = [
+    ["drill-calculation.html", "Calculation", { recall: false, steps: true, numeric: true }],
+    ["drill-written.html", "Written", { recall: true, steps: false, numeric: false }],
+    ["drill-mixed.html", "Mixed", { recall: true, steps: false, numeric: true }]
+  ];
+
+  for (const [file, expectedType, expectFlags] of cases) {
+    const html = fs.readFileSync(path.join(__dirname, "../templates", file), "utf8");
+    const model = inspectCourseHtml(`<main><section id="drills">${html}</section></main>`);
+    assert.equal(model.cards.length, 1, `${file} should define exactly one card`);
+    const card = model.cards[0];
+    const hasRecall = Boolean(card.recall);
+    const hasNumeric = /data-num-check/.test(card.html);
+    assert.equal(hasRecall, expectFlags.recall, `${file}: recall mismatch`);
+    assert.equal(Boolean(card.hasStepsContainer), expectFlags.steps, `${file}: steps mismatch`);
+    assert.equal(hasNumeric, expectFlags.numeric, `${file}: numeric mismatch`);
+    assert.equal(engine.classifyDrillType({ hasRecall, hasNumeric }), expectedType, `${file}: type mismatch`);
+    assert.ok(card.badges.some((b) => b.cls.split(/\s+/).includes("loc")), `${file}: missing .badge.loc`);
+  }
+});
