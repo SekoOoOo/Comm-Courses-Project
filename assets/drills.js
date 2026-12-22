@@ -909,7 +909,8 @@
 
     function getDarkMode() {
       try {
-        return store.getItem(DARK_STORAGE_KEY) === "1";
+        var val = store.getItem(DARK_STORAGE_KEY);
+        return val === "1" || val === "true";
       } catch (e) {
         return false;
       }
@@ -1174,6 +1175,9 @@
       },
       setItem: function (key, val) {
         try { window.localStorage.setItem(key, val); } catch (e) {}
+        if (window.CourseCloudSync && typeof window.CourseCloudSync.schedulePush === "function") {
+          window.CourseCloudSync.schedulePush(key);
+        }
       }
     };
   }
@@ -1243,6 +1247,12 @@
       dNav.className = "topbar-nav";
       var dActions = document.createElement("div");
       dActions.className = "topbar-actions";
+
+      var authHost = document.createElement("span");
+      authHost.id = "cloud-auth-slot";
+      authHost.className = "topbar-auth-slot";
+      dActions.appendChild(authHost);
+
       dActions.appendChild(createDarkModeButton(engine));
       dNav.appendChild(dActions);
 
@@ -1250,6 +1260,7 @@
       navHost.appendChild(dBrand);
       navHost.appendChild(dNav);
       applyDarkMode(engine.getDarkMode());
+      mountDashboardAuthUI(authHost);
       return;
     }
 
@@ -2148,6 +2159,51 @@
     }).join("");
   }
 
+  function mountDashboardAuthUI(host) {
+    if (!host || !window.CourseCloudSync) return;
+
+    function render(s) {
+      host.innerHTML = "";
+      if (!s || !s.available) {
+        host.hidden = true;
+        return;
+      }
+      host.hidden = false;
+
+      if (!s.user) {
+        var inBtn = document.createElement("button");
+        inBtn.type = "button";
+        inBtn.className = "topbar-auth-btn";
+        inBtn.textContent = s.syncing ? "Syncing…" : "Sign in";
+        inBtn.disabled = !s.ready;
+        inBtn.setAttribute("title", "Sign in with Google to sync progress across devices");
+        inBtn.addEventListener("click", function () {
+          window.CourseCloudSync.signIn();
+        });
+        host.appendChild(inBtn);
+        return;
+      }
+
+      var chip = document.createElement("span");
+      chip.className = "topbar-auth-chip";
+      chip.textContent = s.user.displayName || s.user.email || "Signed in";
+      chip.setAttribute("title", s.user.email || "Synced with Google");
+      host.appendChild(chip);
+
+      var outBtn = document.createElement("button");
+      outBtn.type = "button";
+      outBtn.className = "topbar-auth-btn";
+      outBtn.textContent = "Sign out";
+      outBtn.setAttribute("title", "Sign out and clear local progress on this browser");
+      outBtn.addEventListener("click", function () {
+        window.CourseCloudSync.signOut();
+      });
+      host.appendChild(outBtn);
+    }
+
+    window.CourseCloudSync.onChange(render);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var storage = createBrowserStorageAdapter();
     var isDashboard = document.body && document.body.getAttribute("data-page") === "dashboard";
@@ -2158,8 +2214,15 @@
     mountTopbar(engine, file);
     if (isDashboard) {
       var dashHost = document.querySelector("[data-dashboard]");
-      if (dashHost) {
-        renderMainDashboard(dashHost, buildDashboardModel(storage, COURSES_REGISTRY));
+      function redrawDashboard() {
+        applyDarkMode(engine.getDarkMode());
+        if (dashHost) {
+          renderMainDashboard(dashHost, buildDashboardModel(storage, COURSES_REGISTRY));
+        }
+      }
+      redrawDashboard();
+      if (window.CourseCloudSync && typeof window.CourseCloudSync.setOnDataChanged === "function") {
+        window.CourseCloudSync.setOnDataChanged(redrawDashboard);
       }
       return;
     }

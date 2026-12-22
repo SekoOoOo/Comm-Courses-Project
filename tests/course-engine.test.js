@@ -989,3 +989,11 @@ test("buildThemedFaviconHref sets stroke to active theme color and falls back cl
   const fallbackHref = buildThemedFaviconHref("");
   assert.ok(decodeURIComponent(fallbackHref).includes('stroke="#3b82f6"'));
 });
+
+test("getDarkMode treats both '1' and legacy synced 'true' as dark mode", () => {
+  assert.equal(createCourseEngine(createMemoryStorage({ em_dark_mode: "1" })).getDarkMode(), true);
+  assert.equal(createCourseEngine(createMemoryStorage({ em_dark_mode: "true" })).getDarkMode(), true);
+  assert.equal(createCourseEngine(createMemoryStorage({ em_dark_mode: "0" })).getDarkMode(), false);
+  assert.equal(createCourseEngine(createMemoryStorage({ em_dark_mode: "false" })).getDarkMode(), false);
+  assert.equal(createCourseEngine(createMemoryStorage({})).getDarkMode(), false);
+});
