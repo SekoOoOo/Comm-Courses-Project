@@ -1246,7 +1246,7 @@
     if (isDashboard) {
       var dBrand = document.createElement("span");
       dBrand.className = "topbar-brand";
-      dBrand.textContent = "3rd Year · Before-Exam Courses";
+      dBrand.textContent = "3rd Year · Communication Department";
 
       var dNav = document.createElement("div");
       dNav.className = "topbar-nav";
