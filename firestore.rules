@@ -1,0 +1,102 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID)
+// Purpose: One progress snapshot document per authenticated user.
+// Fields (all optional; no extraneous keys allowed):
+//   - solved: map (optional, size <= 500) - problem/question completion map
+//   - flashcards: map (optional, size <= 200) - flashcard review state map
+//   - darkMode: bool (optional) - UI theme preference
+//   - updatedAt: int | number | timestamp (optional) - client Date.now() ms or server timestamp
+//   - schemaVersion: int (optional, must equal 1) - document schema version
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data is map
+        && request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidOptionalMap(data, field, maxSize) {
+      return !(field in data)
+        || (data[field] is map && data[field].size() <= maxSize);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalUpdatedAt(data) {
+      return !('updatedAt' in data)
+        || data.updatedAt is int
+        || data.updatedAt is number
+        || data.updatedAt is timestamp;
+    }
+
+    function isValidOptionalSchemaVersion(data) {
+      return !('schemaVersion' in data)
+        || (data.schemaVersion is int && data.schemaVersion == 1);
+    }
+
+    // ===============================================================
+    // Domain Validator (used on BOTH create and update)
+    // ===============================================================
+
+    function isValidUserProgress(data) {
+      return hasOnlyAllowedFields([
+          'solved',
+          'flashcards',
+          'darkMode',
+          'updatedAt',
+          'schemaVersion'
+        ])
+        && isValidOptionalMap(data, 'solved', 500)
+        && isValidOptionalMap(data, 'flashcards', 200)
+        && isValidOptionalBool(data, 'darkMode')
+        && isValidOptionalUpdatedAt(data)
+        && isValidOptionalSchemaVersion(data);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      // Only the owning authenticated user can get their own progress snapshot.
+      allow get: if isOwner(uid);
+      // Disallow listing users to prevent cross-user enumeration.
+      allow list: if false;
+
+      // Owner-only create and update, both strictly schema-validated.
+      allow create: if isOwner(uid) && isValidUserProgress(request.resource.data);
+      allow update: if isOwner(uid) && isValidUserProgress(request.resource.data);
+
+      // Owner-only delete.
+      allow delete: if isOwner(uid);
+    }
+
+    // Default deny all other paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

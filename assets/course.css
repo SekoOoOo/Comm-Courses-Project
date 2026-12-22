@@ -1911,3 +1911,48 @@ body.dark-mode .dash-card[data-course="telecommunication"] {
   .source-crop::details-content {content-visibility:visible}
   .written-recall .tile[aria-pressed=false] {color:var(--ink);background:transparent;box-shadow:none}
 }
+
+/* --- Dashboard Cloud Auth UI (hidden on file://) --- */
+.topbar-auth-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.topbar-auth-slot[hidden] {
+  display: none;
+}
+.topbar-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--topbar-border);
+  background: var(--topbar-btn-bg);
+  color: var(--topbar-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.topbar-auth-btn:hover:not(:disabled) {
+  background: var(--topbar-hover);
+}
+.topbar-auth-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.topbar-auth-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--topbar-border);
+  color: var(--topbar-ink-muted);
+  font-size: 0.75rem;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
