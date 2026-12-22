@@ -909,7 +909,8 @@
 
     function getDarkMode() {
       try {
-        return store.getItem(DARK_STORAGE_KEY) === "1";
+        var val = store.getItem(DARK_STORAGE_KEY);
+        return val === "1" || val === "true";
       } catch (e) {
         return false;
       }

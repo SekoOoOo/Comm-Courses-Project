@@ -190,7 +190,7 @@
       }
     }
     if (typeof snap.darkMode === "boolean") {
-      storage.setItem(DARK_STORAGE_KEY, snap.darkMode ? "true" : "false");
+      storage.setItem(DARK_STORAGE_KEY, snap.darkMode ? "1" : "0");
     }
   }
 

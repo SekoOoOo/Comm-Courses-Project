@@ -90,7 +90,7 @@ test("applyProgressSnapshot and clearSyncedStorage preserve timers and unrelated
     flashcards: { "em_cheatsheet_fc_v1": { fc1: "got" } },
     darkMode: true
   });
-  assert.equal(store.getItem("em_dark_mode"), "true");
+  assert.equal(store.getItem("em_dark_mode"), "1");
   assert.deepEqual(JSON.parse(store.getItem("em_solved_v2::0001.html")), { d1: true });
 
   clearSyncedStorage(store);
@@ -99,6 +99,22 @@ test("applyProgressSnapshot and clearSyncedStorage preserve timers and unrelated
   assert.equal(store.getItem("em_cheatsheet_fc_v1"), null);
   assert.equal(store.getItem("em_exam_timer_v1::0009.html"), JSON.stringify({ elapsed: 99 }));
   assert.equal(store.getItem("custom_pref"), "keep");
+});
+
+test("dark mode round-trips cleanly between createCourseEngine and firebase-sync", () => {
+  const { createCourseEngine } = require("../assets/drills.js");
+  const store = createMemoryStorage();
+  const engine = createCourseEngine(store);
+
+  engine.setDarkMode(true);
+  assert.equal(engine.getDarkMode(), true);
+
+  const snap = extractProgressSnapshot(store);
+  assert.equal(snap.darkMode, true);
+
+  applyProgressSnapshot(store, snap);
+  assert.equal(store.getItem("em_dark_mode"), "1");
+  assert.equal(engine.getDarkMode(), true);
 });
 
 test("firebase.json excludes Sources and repo tooling from Hosting", () => {
