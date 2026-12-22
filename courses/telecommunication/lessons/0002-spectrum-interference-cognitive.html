@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2: Spectrum, Interference, FDR &amp; Cognitive Radio — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 2 &middot; Interference, Link Budget &amp; DSA</p>
+    <h1>Spectrum, Interference, FDR &amp; Cognitive Radio</h1>
+    <div class="meta-row">
+      <span class="badge p1">6 Regular drills</span>
+      <span class="badge star">3 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Classify interference by frequency:</strong> CCI reuses the same carrier; ACI leaks from neighboring channels via imperfect masks or selectivity; image channel sits at f<sub>c</sub> + 2f<sub>IF</sub>.</li>
+        <li><strong>Anchor protection to ITU &amp; NTRA:</strong> ITU handles international allocations; NTRA regulates licensing, assignments, and APT in Egypt.</li>
+        <li><strong>Compute FDR for filter mismatches:</strong> Weight interfering power spectrum by shifted receiver selectivity to find rejection in dB.</li>
+        <li><strong>Close the link budget step by step:</strong> Start at P<sub>t</sub>, subtract cable/FSPL/penetration/body losses and margins, add G<sub>t</sub> and G<sub>r</sub>, and compare to receiver sensitivity.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Interference &amp; Rejection</h3>
+        <ul>
+          <li><strong>SINR:</strong> <span class="math">SINR = S / (I + N)</span></li>
+          <li><strong>Image freq:</strong> <span class="math">f<sub>image</sub> = f<sub>c</sub> + 2f<sub>IF</sub></span></li>
+          <li><strong>APT:</strong> Minimum SINR or sensitivity target.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cognitive Radio</h3>
+        <ul>
+          <li><strong>Underlay:</strong> Shared band below interference cap.</li>
+          <li><strong>Overlay:</strong> Uses empty white spectrum holes only.</li>
+          <li><strong>Fusion AP:</strong> Scan, analyze, tabulate, broadcast.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Midterm B59</span>
+      </div>
+      <p><strong>Types of Interference &amp; Protection:</strong> List the main types of interference in wireless networks and explain the roles of ITU and NTRA in protecting spectrum quality.</p>
+      <div class="written-recall no-print" data-recall="protection"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Midterm B58 &amp; Final B59</span>
+      </div>
+      <p><strong>Frequency Dependent Rejection (FDR):</strong> Define FDR, write its mathematical interpretation in terms of transmitter emission spectrum and receiver selectivity, and explain how it is used in interference analysis.</p>
+      <div class="written-recall no-print" data-recall="fdr"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/fdr.png" alt="Adjacent channel spectral overlap and frequency dependent rejection"><figcaption>Adjacent channel spectral overlap (effective BW, Δf) · lec.2.pdf, p. 2</figcaption></figure></details>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Midterm B58</span>
+      </div>
+      <p><strong>In-Band Full-Duplex (IBFD):</strong> Compare In-Band Full-Duplex with FDD and TDD. What is its main advantage, and what is the primary engineering challenge that must be overcome?</p>
+      <div class="written-recall no-print" data-recall="duplex"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Midterm B59 &amp; Final B58</span>
+      </div>
+      <p><strong>Radio Relay Systems:</strong> Sketch the role of a Radio Relay station in a terrestrial microwave link and state two reasons why repeaters are required over long distances.</p>
+      <div class="written-recall no-print" data-recall="relay"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/relay.png" alt="Multi-hop radio relay with passive and active repeaters"><figcaption>Multi-hop radio relay with passive and active repeaters · lec.4.pdf, p. 4</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Out-of-Band vs. In-Band Radiation:</strong> Differentiate between in-band radiation and out-of-band (OOB) emissions, and explain how reducing OOB emissions improves network QoS.</p>
+      <div class="written-recall no-print" data-recall="emissions"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/oob.png" alt="In-band effective bandwidth vs out-of-band radiation spectrum"><figcaption>In-band vs. out-of-band (OOB) radiation · lec.2.pdf, p. 1</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Acceptable Protection Target (APT) &amp; Separation:</strong> Define APT in spectrum management and explain the trade-off between physical distance separation (<em>d</em>) and frequency separation (&Delta;<em>f</em>) in congested vs. rural areas.</p>
+      <div class="written-recall no-print" data-recall="aptSeparation"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 7</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Image Channel in Superheterodyne Receiver:</strong> Explain how the image channel at <span class="math">f<sub>c</sub> + 2f<sub>IF</sub></span> causes co-channel interference after down-conversion, and state how frequency planning avoids it.</p>
+      <div class="written-recall no-print" data-recall="imageChannel"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 8</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Wireless Link / Power Budget Planning:</strong> List the gains, losses, and margins combined in a wireless link budget from transmitter output power to receiver sensitivity.</p>
+      <div class="written-recall no-print" data-recall="linkBudget"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 9</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Final B58 Q3</span>
+      </div>
+      <p><strong>Cognitive Radio &amp; Dynamic Spectrum Access:</strong> Compare underlay and overlay access, distinguish primary vs. secondary users, outline the 4 functions of a Fusion AP, and explain diversity-based spectrum sensing.</p>
+      <div class="written-recall no-print" data-recall="cognitiveRadio"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.2.pdf</code>, Midterm B58, Midterm B59, Final B58, Final B59.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

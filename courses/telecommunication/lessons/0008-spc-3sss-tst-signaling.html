@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: SPC, 3-SSS, TST &amp; SS7/SIGTRAN Signaling — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 8 &middot; Digital Switching &amp; Signaling</p>
+    <h1>SPC, 3-SSS, TST &amp; SS7/SIGTRAN Signaling</h1>
+    <div class="meta-row">
+      <span class="badge p1">3 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Compare single-stage vs. 3-stage Clos crosspoints:</strong> A single-stage N&times;N matrix uses N<sup>2</sup> crosspoints, whereas a 3-stage space switch uses C<sub>3</sub> = 2rnk + kr<sup>2</sup> and is strictly non-blocking when k = 2n &minus; 1 middle switches are provided.</li>
+        <li><strong>Minimize 3-SSS crosspoints using the optimal group size:</strong> Differentiate C<sub>3</sub> with respect to n to find the optimal input switch size n<sub>opt</sub> = &radic;(N/2), which yields the minimum crosspoint count C<sub>min</sub> &approx; 4N(&radic;(2N) &minus; 1).</li>
+        <li><strong>Memorize SPC control blocks and TST digital switching:</strong> SPC exchanges coordinate calls via Call Store Register, Common Control Processing, and Program Control Memory; TST switches reorder input time slots, route in space, and assign output slots.</li>
+        <li><strong>Contrast legacy SS7/TDM with SIGTRAN over IP networks:</strong> Legacy SS7 carries out-of-band signaling over TDM links (MTP-1/2/3), while SIGTRAN transports the same SS7 applications reliably over IP using M3UA/M2UA adaptation and SCTP.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Switching Formulas</h3>
+        <ul>
+          <li><strong>Single-stage:</strong> <span class="math">C<sub>1</sub> = N<sup>2</sup></span></li>
+          <li><strong>3-SSS:</strong> <span class="math">C<sub>3</sub> = 2rnk + kr<sup>2</sup></span></li>
+          <li><strong>Optimal n:</strong> <span class="math">n<sub>opt</sub> = &radic;(N/2)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Signaling &amp; Numbering</h3>
+        <ul>
+          <li><strong>SS7:</strong> Separate out-of-band signaling channel.</li>
+          <li><strong>SIGTRAN:</strong> SS7 messages over SCTP/IP.</li>
+          <li><strong>Digits:</strong> ceil(log<sub>10</sub> N) per hierarchy level.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Final B59 Q5</span>
+      </div>
+      <p><strong>Single-Stage vs. 3-Stage Space Switching (3-SSS):</strong> A strictly non-blocking switch connects <span class="math">N = 1000</span> inlets to <span class="math">N = 1000</span> outlets. Compare the total crosspoints of a single-stage matrix with a 3-stage Clos switch using <span class="math">n = 10</span> lines per input switch (<span class="math">r = 100</span> outer switches per stage).</p>
+
+      <div class="num-check" data-num-check data-answer="1000000" data-tol="2" data-unit="crosspoints">
+        <label>Single-stage crosspoints C&#8321;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">crosspoints</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="228000" data-tol="2" data-unit="crosspoints">
+        <label>3-Stage Clos crosspoints C&#8323;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">crosspoints</span>
+      </div>
+
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/sss.png" alt="Generalized 3-Stage Space Switch architecture"><figcaption>Generalized 3-Stage Space Switch (3-SSS) · lec.8.pdf, p. 4</figcaption></figure></details>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Single-Stage Matrix):</span>
+          <div class="step-line">A direct non-blocking <span class="math">N &times; N</span> crossbar requires one crosspoint per inlet–outlet pair: <span class="math">C<sub>1</sub> = N<sup>2</sup> = 1000<sup>2</sup> = <strong>1,000,000 crosspoints</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Clos Non-Blocking Condition):</span>
+          <div class="step-line">For strictly non-blocking operation in a 3-stage Clos switch, <span class="math">k = 2n &minus; 1 = 2(10) &minus; 1 = 19</span> middle switches are needed.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (3-Stage Total &amp; Savings):</span>
+          <div class="step-line"><span class="math">C<sub>3</sub> = 2rnk + kr<sup>2</sup> = 2(100)(10)(19) + 19(100<sup>2</sup>) = 38,000 + 190,000 = <strong>228,000 crosspoints</strong></span>, giving a 77.2% reduction compared with the single-stage matrix.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>SPC Exchange &amp; TST Switching:</strong> Name the three core software/control blocks of a Stored Program Control (SPC) exchange and explain what TST stands for in digital switching.</p>
+      <div class="written-recall no-print" data-recall="spc"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/spc.png" alt="Stored Program Control exchange block diagram"><figcaption>SPC exchange control blocks · lec.8.pdf, p. 2</figcaption></figure><figure class="drill-diagram"><img loading="lazy" src="../figures/tst.png" alt="Time-Space-Time digital switching architecture"><figcaption>TST (Time-Space-Time) switching · lec.8.pdf, p. 7</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Final B58 Q3 &amp; B59 Q2</span>
+      </div>
+      <p><strong>SS7 &amp; SIGTRAN Protocol Stack:</strong> Define SS7 (SSN-7) network architecture and explain how SIGTRAN transports SS7 signaling messages over IP networks.</p>
+      <div class="written-recall no-print" data-recall="ss7Sigtran"></div>
+      <figure class="drill-diagram"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="SS7 and SIGTRAN protocol stack comparison" style="max-width:600px;height:auto;display:block;margin:0 auto">
+        <rect x="20" y="18" width="260" height="32" rx="6" fill="var(--navy-soft)" stroke="var(--navy)"/>
+        <text x="150" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">ISUP / TCAP / SCCP (SS7 Apps)</text>
+        <rect x="20" y="58" width="260" height="32" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="150" y="79" text-anchor="middle" font-size="13" fill="var(--ink)">MTP-3 (Signaling Network)</text>
+        <rect x="20" y="98" width="260" height="32" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="150" y="119" text-anchor="middle" font-size="13" fill="var(--ink)">MTP-2 / MTP-1 (TDM Link)</text>
+        <text x="150" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-muted)">Legacy SS7 Stack (PSTN / TDM)</text>
+        <text x="320" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="var(--amber)">&#8594;</text>
+        <rect x="360" y="18" width="260" height="32" rx="6" fill="var(--navy-soft)" stroke="var(--navy)"/>
+        <text x="490" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">ISUP / TCAP / SCCP (SS7 Apps)</text>
+        <rect x="360" y="58" width="260" height="32" rx="6" fill="var(--amber-bg)" stroke="var(--amber)"/>
+        <text x="490" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">M3UA / M2UA (Adaptation Layer)</text>
+        <rect x="360" y="98" width="260" height="32" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="490" y="119" text-anchor="middle" font-size="13" fill="var(--ink)">SCTP over IP (Reliable Transport)</text>
+        <text x="490" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-muted)">SIGTRAN Stack (SS7 over IP)</text>
+      </svg><figcaption>SS7 (TDM) vs. SIGTRAN (SCTP/IP) protocol stack</figcaption></figure>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Final B59 Q3b</span>
+      </div>
+      <p><strong>Minimum Numbering Plan:</strong> Given Area X (38,000 users, 20 LEs) and Area Y (12,000 users, 15 LEs), explain the hierarchical numbering structure and how to choose the minimum number of digits per level.</p>
+      <div class="written-recall no-print" data-recall="numberingPlan"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 8</span>
+        <span class="badge loc">Final B59 Q5</span>
+      </div>
+      <p><strong>Optimum 3-Stage Space Switching (3-SSS):</strong> State the optimal input-switch group size <span class="math">n<sub>opt</sub> = &radic;(N/2)</span> and the minimum crosspoint count <span class="math">C<sub>min</sub></span> for a strictly non-blocking 3-stage Clos switch.</p>
+      <div class="written-recall no-print" data-recall="opt3sss"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.8.pdf</code>, Final B58 Q3, Final B59 Q2–Q5.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

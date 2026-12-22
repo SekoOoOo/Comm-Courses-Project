@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Teletraffic, Erlang-B, ERT &amp; Traffic Matrix — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 7 &middot; Loss Systems, Overflow &amp; Matrices</p>
+    <h1>Teletraffic, Erlang-B, ERT &amp; Traffic Matrix</h1>
+    <div class="meta-row">
+      <span class="badge p1">5 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Apply Erlang-B for M/M/k/k loss systems:</strong> B(A, n) = (A<sup>n</sup>/n!) / &Sigma;(A<sup>i</sup>/i!). Lower GoS target requires more trunks.</li>
+        <li><strong>Trace Subscriber Distribution Network:</strong> LE MDF &rarr; Feeder &rarr; Cabinet &rarr; Branch &rarr; Pillar &rarr; Distribution &rarr; DB &rarr; Subscriber.</li>
+        <li><strong>Distinguish tandem vs. parallel/overflow:</strong> Tandem adds blocking; parallel multiplies (B<sub>H</sub>&middot;B<sub>A</sub>). Overflow traffic is non-Poissonian &rarr; use Wilkinson ERT.</li>
+        <li><strong>Update traffic matrices:</strong> Sum rows/columns to compress (merge LEs); split by b and (1&minus;b) to expand (offload LE).</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Erlang-B &amp; GoS</h3>
+        <ul>
+          <li><strong>1 Erlang:</strong> 1 circuit busy continuously.</li>
+          <li><strong>Tandem GoS:</strong> <span class="math">B<sub>t</sub> = 1 &minus; &Pi;(1 &minus; B<sub>i</sub>)</span></li>
+          <li><strong>Parallel GoS:</strong> <span class="math">B<sub>t</sub> = B<sub>H</sub> &middot; B<sub>A</sub></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ERT &amp; Matrices</h3>
+        <ul>
+          <li><strong>ERT params:</strong> Ā, V, A*, n*, q, m*.</li>
+          <li><strong>Compression:</strong> Merge two LEs (N &rarr; N&minus;1).</li>
+          <li><strong>Expansion:</strong> Offload b% with tie line.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Final B58 Q4 &amp; Final B59 Q3</span>
+      </div>
+      <p><strong>Erlang-B Blocking Probability:</strong> A small junction group has <span class="math">n = 3</span> trunks and receives an offered traffic of <span class="math">A = 2</span> Erlangs under a blocked-calls-cleared (<span class="math">M/M/k/k</span>) model. Calculate the Grade of Service (blocking probability) <span class="math">B(2, 3)</span> in percent.</p>
+
+      <div class="num-check" data-num-check data-answer="21.05" data-tol="2" data-unit="%">
+        <label>Blocking probability B(2, 3):</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">%</span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Numerator):</span>
+          <div class="step-line">Compute the top term of the Erlang-B formula for <span class="math">n = 3</span> trunks and <span class="math">A = 2</span> Erlangs: <span class="math">A<sup>n</sup>/n! = 2<sup>3</sup> / 3! = 8 / 6 = 4/3 &approx; 1.3333</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Denominator):</span>
+          <div class="step-line">Sum all states from <span class="math">i = 0</span> to <span class="math">n = 3</span>: <span class="math">1 + A + A<sup>2</sup>/2! + A<sup>3</sup>/3! = 1 + 2 + 2 + 4/3 = 19/3 &approx; 6.3333</span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Ratio &amp; GoS Interpretation):</span>
+          <div class="step-line"><span class="math">B(2, 3) = (4/3) / (19/3) = 4/19 &approx; 0.2105 = <strong>21.05%</strong></span>. Because 21% blocking exceeds typical 1%–3% GoS targets, more junction trunks are required.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Subscriber Distribution Network:</strong> Trace the physical cabling hierarchy from the Local Exchange (LE) MDF to the subscriber telephone.</p>
+      <div class="written-recall no-print" data-recall="distribution"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/distribution.png" alt="Subscriber distribution network from LE MDF through cabinet, pillar, and distribution box"><figcaption>Subscriber distribution network hierarchy · lec.7.pdf, p. 2</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Definition of Erlang &amp; Grade of Service (GoS):</strong> Define one Erlang of traffic and state why a lower GoS value (e.g., 1% vs. 3%) requires more junction trunks.</p>
+      <div class="written-recall no-print" data-recall="traffic"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Final B59 Q1a</span>
+      </div>
+      <p><strong>DTMF Dialing:</strong> Explain how Dual-Tone Multi-Frequency (DTMF) signaling encodes keypad digits using row and column voice-band frequencies.</p>
+      <div class="written-recall no-print" data-recall="dtmf"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Final B59 Q2</span>
+      </div>
+      <p><strong>GoS for Exchanges in Tandem:</strong> State how overall Grade of Service (GoS) is computed when a call traverses multiple exchanges/links in tandem.</p>
+      <div class="written-recall no-print" data-recall="tandemGos"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/tandem.png" alt="Local exchanges connected in tandem and overall GoS"><figcaption>Local exchanges in tandem &amp; overall GoS · lec.7.pdf, p. 3</figcaption></figure></details>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Parallel Exchanges, Overflow &amp; Wilkinson's ERT:</strong> Contrast tandem vs. parallel exchange GoS (<span class="math">B<sub>t</sub> = B<sub>H</sub> B<sub>A</sub></span>), explain why overflow traffic is non-Poissonian, and list the key parameters of Wilkinson's Equivalent Random Theory (ERT).</p>
+      <div class="written-recall no-print" data-recall="ertOverflow"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 7</span>
+        <span class="badge">Lecture 7</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Traffic Matrix Compression &amp; Expansion:</strong> Explain how a Local Exchange traffic matrix is compressed (merging two LEs) and expanded (offloading <em>b</em>% of traffic to a new LE via a tie line).</p>
+      <div class="written-recall no-print" data-recall="trafficMatrix"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.7.pdf</code>, Final B58 Q4, Final B59 Q1–Q3.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

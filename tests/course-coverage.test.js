@@ -77,13 +77,13 @@ const telecomEntry = coveredCourses.find((c) => c.course.slug === "telecommunica
 if (telecomEntry) {
   test("telecommunication: Midterm B59 Q3 numeric checks match the source PDF specs", () => {
     const { loadLesson } = inspectCourseCoverage(telecomEntry.courseDir, telecomEntry.manifest);
-    const l6 = loadLesson("0006-dtv-standards-bandwidth.html");
-    const l6Card = l6.cards.find((c) => c.html.includes("Midterm B59"));
-    assert.ok(l6Card, "Lesson 6 should have the Midterm B59 bandwidth card");
-    const l6Answers = [...l6Card.html.matchAll(/data-answer="([^"]+)"/g)].map((m) => Number(m[1]));
-    assert.deepEqual(l6Answers, [330.75, 3.732, 143.33]);
+    const l11 = loadLesson("0011-dtv-standards-bandwidth.html");
+    const l11Card = l11.cards.find((c) => c.html.includes("Midterm B59"));
+    assert.ok(l11Card, "Lesson 11 should have the Midterm B59 bandwidth card");
+    const l11Answers = [...l11Card.html.matchAll(/data-answer="([^"]+)"/g)].map((m) => Number(m[1]));
+    assert.deepEqual(l11Answers, [330.75, 3.732, 143.33]);
 
-    const exam = loadLesson("0011-exam-mid-b59.html");
+    const exam = loadLesson("0016-exam-mid-b59.html");
     const q3 = exam.cards.find((c) => c.id === "q3");
     assert.ok(q3, "Midterm B59 should have #q3");
     const q3Answers = [...q3.html.matchAll(/data-answer="([^"]+)"/g)].map((m) => Number(m[1]));

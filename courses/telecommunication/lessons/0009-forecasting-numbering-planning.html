@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: Forecasting, Numbering Losses &amp; Planning Costs — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 9 &middot; Demand Models &amp; Network Economics</p>
+    <h1>Forecasting, Numbering Losses &amp; Planning Costs</h1>
+    <div class="meta-row">
+      <span class="badge p1">2 Regular drills</span>
+      <span class="badge star">1 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Match each forecasting equation to its subscriber sector:</strong> Industrial follows linear growth (Y<sub>t</sub> = M + bt), Business follows exponential growth (Y<sub>k</sub> = M(1+b)<sup>k&minus;1</sup>), and Residential follows a logistic S-curve toward saturation S.</li>
+        <li><strong>Calculate numbering capacity and reserved-prefix losses:</strong> Special prefixes such as 0 (trunk), 1 (services), and 9 (mobile) cannot be assigned to subscribers, reducing usable capacity and increasing wasted numbering blocks.</li>
+        <li><strong>Reduce numbering waste with GS/SS hierarchical switching:</strong> Grouping Local Exchanges under Group Switches (GS) and Subswitches (SS) packs areas tightly, cutting numbering losses sharply while register control maps software to hardware numbers.</li>
+        <li><strong>Balance depreciation against annual O&amp;M planning costs:</strong> Installing extra capacity upfront raises initial depreciation cost but reduces frequent upgrades; delaying investment lowers initial depreciation but drives up annual Operation &amp; Maintenance (O&amp;M).</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Forecasting Models</h3>
+        <ul>
+          <li><strong>Industrial:</strong> <span class="math">Y<sub>t</sub> = M + bt</span></li>
+          <li><strong>Business:</strong> <span class="math">Y<sub>k</sub> = M(1 + b)<sup>k&minus;1</sup></span></li>
+          <li><strong>Residential:</strong> <span class="math">Y<sub>t</sub> = S / (1 + e<sup>&minus;(t&minus;t<sub>0</sub>)</sup>)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Numbering &amp; Costs</h3>
+        <ul>
+          <li><strong>Reserved:</strong> 0 (trunk), 1 (services), 9 (mobile).</li>
+          <li><strong>GS/SS:</strong> Reduces numbering losses sharply.</li>
+          <li><strong>Cost balance:</strong> Depreciation vs. annual O&amp;M.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 9</span>
+        <span class="badge loc">Final B59 Q2</span>
+      </div>
+      <p><strong>Telephone Demand Forecasting:</strong> Compute the forecasted demand for each sector:<br>
+        (a) <strong>Industrial (linear):</strong> <span class="math">M = 120, b = 15/yr</span> at <span class="math">t = 8</span>.<br>
+        (b) <strong>Business (exponential):</strong> <span class="math">M = 200, b = 0.10</span> at <span class="math">k = 4</span>.<br>
+        (c) <strong>Residential (logistic):</strong> saturation <span class="math">S = 10000, t<sub>0</sub> = 5</span> at <span class="math">t = 5</span>.
+      </p>
+
+      <div class="num-check" data-num-check data-answer="240" data-tol="2" data-unit="lines">
+        <label>(a) Industrial Y&#8328;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="266.2" data-tol="2" data-unit="lines">
+        <label>(b) Business Y&#8324;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+      <div class="num-check" data-num-check data-answer="5000" data-tol="2" data-unit="lines">
+        <label>(c) Residential Y&#8325;:</label>
+        <input type="text" placeholder="Enter value">
+        <span class="unit">lines</span>
+      </div>
+
+      <div class="steps-container" data-steps>
+        <div class="step-item"><span class="step-label">Step 1 (Industrial — Linear):</span>
+          <div class="step-line">Substitute <span class="math">M = 120, b = 15, t = 8</span> into the linear model <span class="math">Y<sub>t</sub> = M + bt</span> to obtain <span class="math">Y<sub>8</sub> = 120 + 15(8) = <strong>240 lines</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 2 (Business — Exponential):</span>
+          <div class="step-line">Substitute <span class="math">M = 200, b = 0.10, k = 4</span> into <span class="math">Y<sub>k</sub> = M(1 + b)<sup>k&minus;1</sup></span> to obtain <span class="math">Y<sub>4</sub> = 200(1.10)<sup>3</sup> = 200(1.331) = <strong>266.2 lines</strong></span>.</div>
+        </div>
+        <div class="step-item"><span class="step-label">Step 3 (Residential — Logistic):</span>
+          <div class="step-line">At the inflection point <span class="math">t = t<sub>0</sub> = 5</span>, the exponent vanishes (<span class="math">e<sup>0</sup> = 1</span>), so <span class="math">Y<sub>5</sub> = 10000 / (1 + 1) = <strong>5000 lines</strong></span> (exactly half of saturation <span class="math">S</span>).</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Lecture 9</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Numbering Capacity, Losses &amp; GS/SS Optimization:</strong> Explain why reserved prefixes (0, 1, 9) create numbering losses, how Group/Subswitches (GS/SS) reduce losses, and how register-controlled localization maps software to hardware numbers.</p>
+      <div class="written-recall no-print" data-recall="numberingLosses"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 9</span>
+        <span class="badge loc">Final B58 Q1</span>
+      </div>
+      <p><strong>Planning Cost Trade-Off &amp; Optimal Dimensioning:</strong> Explain the trade-off between depreciation and annual O&amp;M costs in network planning, and contrast optimal dimensioning in a service area vs. an overflow network.</p>
+      <div class="written-recall no-print" data-recall="planningCosts"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.9.pdf</code>, Final B58 Q1, Final B59 Q2.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

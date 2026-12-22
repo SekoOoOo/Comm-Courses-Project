@@ -739,12 +739,13 @@ test("SiteRoutes returns exact relative paths for all 4 page kinds", () => {
   assert.equal(SiteRoutes.toAsset("reference", "drills.js"), "../../../assets/drills.js");
 });
 
-test("Telecommunication end-to-end link resolution for 13 lessons, Cheat Sheet, Hub, and Dashboard", () => {
+test("Telecommunication end-to-end link resolution for 18 lessons (14 core + 4 exams), Cheat Sheet, Hub, and Dashboard", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.resolve(__dirname, "..");
   const telecom = COURSES_REGISTRY.find((c) => c.slug === "telecommunication");
-  assert.equal(telecom.lessons.length, 13);
+  assert.equal(telecom.lessons.length, 18);
+  assert.equal(telecom.lessons.filter((l) => !l.isExam).length, 14);
 
   const engine = createCourseEngine(createMemoryStorage(), telecom);
   const checkFromPage = (pageFile, dirRel) => {

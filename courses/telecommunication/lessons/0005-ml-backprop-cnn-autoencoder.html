@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5: ML Fundamentals, Backprop, CNN &amp; Autoencoders — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 5 &middot; AI/ML Paradigms &amp; Deep Learning</p>
+    <h1>ML Fundamentals, Backprop, CNN &amp; Autoencoders</h1>
+    <div class="meta-row">
+      <span class="badge p1">4 Regular drills</span>
+      <span class="badge star">1 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Match each ML paradigm to the available data structure:</strong> Use Supervised learning for labeled input–output pairs, Unsupervised learning for clustering unlabeled data, and Reinforcement Learning for sequential agent–environment reward loops.</li>
+        <li><strong>Apply the chain rule for sigmoid backpropagation:</strong> Start from J(w) = &Vert;y&#770; &minus; y&Vert;<sup>2</sup> and y&#770; = 1/(1+e<sup>&minus;z</sup>); compute &part;J/&part;w = 2(y&#770; &minus; y)&middot;y&#770;(1 &minus; y&#770;)&middot;X, then update W<sub>new</sub> = W<sub>old</sub> &minus; &eta;&part;J/&part;w.</li>
+        <li><strong>Trace CNN feature extraction and dimension reduction:</strong> Slide small 3&times;3 vertical/horizontal edge kernels across the input image to produce feature maps, then apply 2&times;2 max pooling to shrink 4&times;4 maps to 2&times;2 while keeping peak features.</li>
+        <li><strong>Describe autoencoder compression and reconstruction:</strong> An encoder network compresses input X into a compact latent bottleneck Z, and a decoder expands Z back so the network learns unsupervised features satisfying E(G(Z)) &approx; X.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Paradigms &amp; Backprop</h3>
+        <ul>
+          <li><strong>Sigmoid:</strong> <span class="math">f(z) = 1 / (1 + e<sup>&minus;z</sup>)</span></li>
+          <li><strong>Loss:</strong> <span class="math">J(w) = &Vert;y&#770; &minus; y&Vert;<sup>2</sup></span></li>
+          <li><strong>SGD:</strong> <span class="math">W<sub>new</sub> = W<sub>old</sub> &minus; &eta;&part;J/&part;w</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>CNN &amp; Autoencoder</h3>
+        <ul>
+          <li><strong>Convolution:</strong> 3&times;3 vertical/horizontal edge kernels.</li>
+          <li><strong>Max pooling:</strong> Keeps peak value per block.</li>
+          <li><strong>Autoencoder:</strong> Encoder &rarr; latent Z &rarr; decoder.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>ML Paradigms in Wireless Communications:</strong> Compare Supervised, Unsupervised, and Reinforcement Learning, and give one concrete wireless communications application for each.</p>
+      <div class="written-recall no-print" data-recall="learning"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Reinforcement Learning Elements:</strong> Identify the four core components of a Reinforcement Learning loop applied to cellular transmit power control.</p>
+      <div class="written-recall no-print" data-recall="power"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Backpropagation Chain Rule &amp; Sigmoid Derivative:</strong> Given squared-error loss <span class="math">J(w) = &Vert;y&#770; &minus; y&Vert;<sup>2</sup></span> and sigmoid activation <span class="math">y&#770; = 1/(1 + e<sup>&minus;z</sup>)</span>, write the gradient <span class="math">&part;J/&part;w</span> using the chain rule and the SGD weight update rule.</p>
+      <div class="written-recall no-print" data-recall="backprop"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Final B58 Q2</span>
+      </div>
+      <p><strong>CNN Feature Extraction &amp; Max Pooling:</strong> Explain how convolutional edge-detection kernels extract features in a CNN and how max pooling (e.g., 4&times;4 &rarr; 2&times;2) reduces spatial dimensions while keeping dominant features.</p>
+      <div class="written-recall no-print" data-recall="cnnPooling"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Final B58 Q2</span>
+      </div>
+      <p><strong>Autoencoder Architecture &amp; Latent Space:</strong> Describe the encoder, latent bottleneck <span class="math">Z</span>, and decoder blocks of an autoencoder, and state the reconstruction objective <span class="math">E(G(Z)) = X</span>.</p>
+      <div class="written-recall no-print" data-recall="autoencoder"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.5.pdf</code>, Final B58 Q2.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

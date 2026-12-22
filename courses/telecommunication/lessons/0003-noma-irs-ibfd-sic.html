@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: NOMA, IRS &amp; In-Band Full-Duplex SIC — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 3 &middot; Power-Domain NOMA, IRS &amp; IBFD</p>
+    <h1>NOMA, IRS &amp; In-Band Full-Duplex SIC</h1>
+    <div class="meta-row">
+      <span class="badge p1">2 Regular drills</span>
+      <span class="badge star">3 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Distinguish NOMA from OMA by resource sharing:</strong> Power-domain NOMA serves near and far users simultaneously on the exact same frequency and time resource by giving higher transmit power to the weaker far user.</li>
+        <li><strong>Decode received signals using SIC in the right order:</strong> The far user decodes its own signal directly treating the near user as noise; the near user decodes the far signal first, subtracts it via SIC, then decodes its own.</li>
+        <li><strong>Model IRS as a controllable passive reflector:</strong> Always write the total received signal as <code>Y = h<sub>r</sub>P<sub>r</sub> + h<sub>d</sub>P<sub>d</sub> + n</code> and explain how PIN diodes switch element phase shifts for coherent alignment.</li>
+        <li><strong>Layer analog and digital self-interference cancellation:</strong> Combine analog isolation (&lambda;/2 antenna spacing, hybrid transformer, or circulator) with baseband digital residual subtraction so the weak far-end signal survives.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>NOMA &amp; IRS</h3>
+        <ul>
+          <li><strong>Power rule:</strong> <span class="math">P<sub>far</sub> &gt; P<sub>near</sub></span></li>
+          <li><strong>IRS signal:</strong> <span class="math">Y = h<sub>r</sub>P<sub>r</sub> + h<sub>d</sub>P<sub>d</sub> + n</span></li>
+          <li><strong>Spatial mux:</strong> Independent beams boost throughput.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>IBFD Cancellation</h3>
+        <ul>
+          <li><strong>Analog:</strong> &lambda;/2 spacing, hybrid, circulator.</li>
+          <li><strong>Digital:</strong> Subtract known TX copy in baseband.</li>
+          <li><strong>Security:</strong> Jam eavesdropper while receiving.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Power-Domain NOMA &amp; SIC:</strong> Explain how NOMA serves a near user and a far user simultaneously over the same frequency and time resources. Which user gets higher transmit power, and how does SIC recover both signals?</p>
+      <div class="written-recall no-print" data-recall="noma"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/noma.png" alt="Power-domain NOMA superposition of near and far users"><figcaption>Power-domain NOMA superposition · lec.2.pdf, p. 6</figcaption></figure><figure class="drill-diagram"><img loading="lazy" src="../figures/sic.png" alt="Successive interference cancellation receiver block diagram"><figcaption>Successive Interference Cancellation (SIC) receiver · lec.2.pdf, p. 7</figcaption></figure></details>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Intelligent Reflecting Surface (IRS):</strong> Draw a schematic of an IRS-assisted wireless link with a direct path and reflected path. Explain the role of PIN diodes and write the received signal expression.</p>
+
+      <div class="written-recall no-print" data-recall="irs"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/irs.png" alt="Direct and reflected paths through a programmable surface"><figcaption>Direct and reflected paths through a programmable surface · lec.3.pdf, p. 1</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Spatial Multiplexing &amp; Space Diversity:</strong> Differentiate between spatial multiplexing and space diversity in multi-antenna wireless systems.</p>
+      <div class="written-recall no-print" data-recall="spatial"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Self-Interference Cancellation (SIC) for IBFD:</strong> Explain the four self-interference cancellation methods used in In-Band Full-Duplex transceivers: &lambda;/2 antenna spacing, hybrid transformer, circulator, and digital residual SIC.</p>
+      <div class="written-recall no-print" data-recall="ibfdSic"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>IBFD Physical-Layer Security:</strong> Explain how an In-Band Full-Duplex transceiver improves physical-layer security by transmitting useful data and jamming noise simultaneously.</p>
+      <div class="written-recall no-print" data-recall="ibfdSecurity"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.3.pdf</code>.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>

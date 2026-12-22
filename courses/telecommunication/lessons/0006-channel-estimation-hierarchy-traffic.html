@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: Channel Estimation, Hierarchy &amp; Busy Hour — Telecommunication Systems</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/course.css">
+</head>
+<body data-course="telecommunication">
+
+<nav class="topbar no-print" data-topbar></nav>
+
+<main class="page">
+  <header class="hero">
+    <p class="kicker">Part I &middot; Lecture 6 &middot; LS/ML Estimation &amp; Teletraffic Intro</p>
+    <h1>Channel Estimation, Hierarchy &amp; Busy Hour</h1>
+    <div class="meta-row">
+      <span class="badge p1">5 Regular drills</span>
+      <span class="badge star">2 Starred drills</span>
+    </div>
+  </header>
+
+  <div id="course-progress-panel" class="progress-panel no-print"></div>
+
+  <section id="core-concepts">
+    <h2>1. Core Concepts &amp; Formulas</h2>
+
+    <div id="playbook" class="playbook-block">
+      <h3>Problem-Solving Playbook</h3>
+      <ol class="playbook-steps">
+        <li><strong>Start every channel estimation derivation with y = Sh + n:</strong> Define the known pilot matrix S, unknown channel h, and AWGN n; minimize J(h) = &Vert;y &minus; Sh&Vert;<sup>2</sup> to obtain the analytic Least-Squares estimate h&#770;<sub>LS</sub> = (S<sup>H</sup>S)<sup>&minus;1</sup>S<sup>H</sup>y.</li>
+        <li><strong>Track time-varying channels with adaptive weight updates:</strong> Given reference estimate h<sub>opt</sub>, formulate the tracking cost J(w) = &Vert;h<sub>opt</sub> &minus; Wy&Vert;<sup>2</sup> and state the closed-form weight update W<sub>new</sub> &approx; (YY<sup>T</sup>)<sup>&minus;1</sup>h<sub>opt</sub>Y<sup>T</sup>.</li>
+        <li><strong>Order the telecommunication national switching hierarchy:</strong> Trace calls upward from Subscriber &rarr; Local Exchange (LE/BS) &rarr; Primary (PE) &rarr; Secondary (SE) &rarr; Tertiary (TE) &rarr; International Gateway, labeling junction vs. trunk links.</li>
+        <li><strong>Compute Busy Hour traffic under the British Standard:</strong> Identify the peak continuous 1-hour traffic interval for each day, average all 30 daily peaks via A<sub>BH</sub> = (1/30)&Sigma;A<sub>Pi</sub>, and check large-traffic Erlang-B via B &approx; 1 &minus; n/(A+1).</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Channel Estimation</h3>
+        <ul>
+          <li><strong>Linear model:</strong> <span class="math">y = Sh + n</span></li>
+          <li><strong>LS estimate:</strong> <span class="math">h&#770;<sub>LS</sub> = (S<sup>H</sup>S)<sup>&minus;1</sup>S<sup>H</sup>y</span></li>
+          <li><strong>NN equalizer:</strong> Learns nonlinear distortion.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hierarchy &amp; Traffic</h3>
+        <ul>
+          <li><strong>Links:</strong> Junction (local) vs. Trunk (long-distance).</li>
+          <li><strong>Busy hour:</strong> 30-day mean of daily peak hour.</li>
+          <li><strong>Approx Erlang-B:</strong> <span class="math">B &approx; 1 &minus; n/(A+1)</span> for A &gg; 1.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>2. Exam-Focused Drills</h2>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 1</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Final B58 Q2</span>
+      </div>
+      <p><strong>Channel Estimation &amp; Least-Squares Derivation:</strong> Given the pilot-based wireless channel model <span class="math">y = S h + n</span>, define the squared-error cost function <span class="math">J(h)</span> and derive the analytic optimal Least-Squares channel estimate.</p>
+      <div class="written-recall no-print" data-recall="leastSquares"></div>
+    </article>
+
+    <article class="card is-starred" data-star="true">
+      <div class="meta-row">
+        <span class="badge p1">Drill 2</span>
+        <span class="badge star">&#9733; Starred (2&times;)</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Final B58 Q2 &amp; Final B59 Q4</span>
+      </div>
+      <p><strong>DNN/CNN Channel Estimation &amp; Autoencoders:</strong> Explain the architecture of a DNN/CNN receiver used for channel estimation and direct symbol detection, and state two advantages over conventional LS estimation.</p>
+
+      <div class="written-recall no-print" data-recall="neural"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/neural.png" alt="Channel estimate from pilot observations and learned weights"><figcaption>Channel estimate from pilot observations and learned weights · lec.6.pdf, p. 2</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Final B59 Q4</span>
+      </div>
+      <p><strong>ML Equalization vs. Classical Equalization:</strong> Why might a neural-network equalizer outperform a linear ZF/MMSE equalizer in a severely distorted wireless channel?</p>
+      <div class="written-recall no-print" data-recall="equalizer"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 4</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Adaptive Channel Weight Tracking:</strong> Given an optimal reference channel estimate <span class="math">h<sub>opt</sub></span>, formulate the tracking cost <span class="math">J(w) = &Vert;h<sub>opt</sub> &minus; Wy&Vert;<sup>2</sup></span> and state the updated weight matrix <span class="math">W<sub>new</sub></span>.</p>
+      <div class="written-recall no-print" data-recall="adaptiveTracking"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Telecommunication National Hierarchy:</strong> Order the switching hierarchy from subscriber to international gateway (LE/BS, PE, SE, TE, International Gateway) and distinguish junction vs. trunk links.</p>
+      <div class="written-recall no-print" data-recall="nationalHierarchy"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Busy Hour Traffic (British Standard):</strong> Define the Busy Hour under the British Standard rule and write the 30-day average busy-hour traffic formula <span class="math">A<sub>BH</sub></span>.</p>
+      <div class="written-recall no-print" data-recall="busyHour"></div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 7</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Erlang-B Large-Traffic Approximation:</strong> Write the Erlang-B approximation formula for large traffic and state its simplified <span class="math">A &gg; 1</span> limit.</p>
+      <div class="written-recall no-print" data-recall="erlangApprox"></div>
+    </article>
+  </section>
+
+  <footer class="lesson-footer">
+    <p><strong>Primary Source:</strong> Telecommunication Systems (<code>ELC3407</code>) Handwritten Lecture <code>lec.6.pdf</code>, Final B58 Q2, Final B59 Q4.</p>
+  </footer>
+</main>
+
+<script src="../../../assets/firebase-sync.js"></script>
+<script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
+</body>
+</html>
