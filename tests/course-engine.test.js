@@ -8,7 +8,8 @@ const {
   SiteRoutes,
   createCourseEngine,
   createSubbarController,
-  buildDashboardModel
+  buildDashboardModel,
+  buildThemedFaviconHref
 } = require("../assets/drills.js");
 const { resolveDeclarations } = require("../scripts/lib/course-css-inspector.js");
 
@@ -975,4 +976,16 @@ test("buildDashboardModel groups Batch 61 and Batch 62 and classifyDrillType lab
   assert.equal(engine.classifyDrillType({ hasRecall: true, hasNumeric: false }), "Written");
   assert.equal(engine.classifyDrillType({ hasRecall: false, hasNumeric: true }), "Calculation");
   assert.equal(engine.classifyDrillType({ hasRecall: false, hasNumeric: false }), "Calculation");
+});
+
+test("buildThemedFaviconHref sets stroke to active theme color and falls back cleanly", () => {
+  const telecomHref = buildThemedFaviconHref("#4c1d95");
+  assert.ok(telecomHref.startsWith("data:image/svg+xml,"));
+  assert.ok(decodeURIComponent(telecomHref).includes('stroke="#4c1d95"'));
+
+  const dashHref = buildThemedFaviconHref("#3f3f46");
+  assert.ok(decodeURIComponent(dashHref).includes('stroke="#3f3f46"'));
+
+  const fallbackHref = buildThemedFaviconHref("");
+  assert.ok(decodeURIComponent(fallbackHref).includes('stroke="#3b82f6"'));
 });

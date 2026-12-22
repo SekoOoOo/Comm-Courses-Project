@@ -60,7 +60,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 3 Q6 &middot; LPC Speech Encoder</span>
+        <span class="badge loc">Sheet 3 Q6</span>
       </div>
       <p>An LPC speech encoder processes <code>20 ms</code> frames and allocates: pitch = <code>7 bits</code>, voiced/unvoiced (V/UV) = <code>1 bit</code>, gain = <code>5 bits</code>, and LPC filter coefficients = <code>41 bits</code>. Find (a) the output bit rate in kbps, and (b) how many LPC channels fit into one 64 kbps PCM channel.</p>
       <div class="num-check" data-num-check data-answer="2.7" data-tol="2" data-unit="kbps">
@@ -90,7 +90,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 2</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 3 Q7 &middot; (31, 26) Hamming Code over QPSK</span>
+        <span class="badge loc">Sheet 3 Q7</span>
       </div>
       <p>A QPSK system operates at <code>E_b/N_0 = 10 dB</code> over an AWGN channel using a single-error-correcting <code>(31, 26)</code> Hamming code. Compute (a) the code rate <code>R_c</code>, (b) the raw coded channel bit error probability <code>p</code>, and (c) the approximate decoded BER after correction.</p>
       <div class="num-check" data-num-check data-answer="0.8387" data-tol="2" data-unit="">
@@ -121,6 +121,17 @@
         </div>
       </div>
     </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 3</span>
+        <span class="badge">Lecture 6</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>Digital Cliff, RTP/UDP/IP, ARQ vs. FEC &amp; DVB-T Chain:</strong> Explain the digital cliff effect vs. analog snow, RTP/UDP/IP transport of MPEG-2 TS packets, ARQ vs. FEC trade-offs, and the role of interleaving in a DVB-T modulator.</p>
+      <div class="written-recall no-print" data-recall="dvbtChain"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/dvbt-modulator.png" alt="DVB-T modulator block diagram with interleaver and OFDM"><figcaption>DVB-T modulator block diagram · Lecture 6.pdf, p. 18</figcaption></figure></details>
+    </article>
   </section>
 
   <footer class="lesson-footer">
@@ -129,5 +140,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>

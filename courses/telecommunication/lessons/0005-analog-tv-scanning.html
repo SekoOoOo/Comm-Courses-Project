@@ -60,16 +60,17 @@
       <div class="meta-row">
         <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 1 Q1–Q4 &middot; Scanning, Raster &amp; Sync</span>
+        <span class="badge loc">Sheet 1 Q1–Q4</span>
       </div>
       <p>Explain (a) why scanning at a high repetition rate is necessary in analog TV, (b) how a camera tube converts a scene to voltage, (c) what forms the raster, and (d) the role of horizontal and vertical sync pulses.</p>
       <div class="written-recall no-print" data-recall="scanning"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/camera-tube.png" alt="TV camera tube scanning and image conversion"><figcaption>TV camera tube &amp; image scanning · Lec1_Television System.pdf, p. 15</figcaption></figure></details>
     </article>
 
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 2</span>
-        <span class="badge">Sheet 1 Q5–Q7 &middot; TV Signal Components &amp; Modulation</span>
+        <span class="badge loc">Sheet 1 Q5–Q7</span>
       </div>
       <p>List the information components in an analog TV signal, state the modulation used for picture vs. sound, and justify why FM is preferred over AM for TV sound.</p>
       <div class="written-recall no-print" data-recall="analog"></div>
@@ -78,7 +79,7 @@
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 3</span>
-        <span class="badge">Sheet 1 Q8–Q9 &middot; 4:3 Aspect Ratio &amp; Interlacing</span>
+        <span class="badge loc">Sheet 1 Q8–Q9</span>
       </div>
       <p>Justify (a) the choice of a 4:3 aspect ratio in classical analog TV and (b) how interlaced scanning suppresses flicker without increasing channel bandwidth.</p>
       <div class="written-recall no-print" data-recall="interlace"></div>
@@ -88,7 +89,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 4</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 1 Q10–Q11 &middot; 625-Line Active &amp; Blanking Timing</span>
+        <span class="badge loc">Sheet 1 Q10–Q11</span>
       </div>
       <p>For a 625-line, 25 frames/s (50 fields/s) interlaced analog TV system where horizontal blanking takes <code>12 µs</code> and vertical blanking spans <code>25 lines per field</code>, find the total line period, active line period, and active lines per frame.</p>
       <div class="num-check" data-num-check data-answer="64" data-tol="2" data-unit="µs">
@@ -117,6 +118,30 @@
           <div class="step-line">Because each frame has two interlaced fields, vertical retrace removes <code>2 × 25 = 50</code> lines per frame. Active visible lines = <code>625 − 50 = <strong>575 lines</strong></code>.</div>
         </div>
       </div>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 1</span>
+        <span class="badge loc">Final B58 Q5 &amp; B59 Q6</span>
+      </div>
+      <p><strong>Channel #5 P/C/S Carriers &amp; Spectrum:</strong> Specify the frequency band for VHF Channel #5 and locate its Picture (P), Color (C), and Sound (S) carrier frequencies along with their modulation types.</p>
+      <div class="written-recall no-print" data-recall="carriers"></div>
+      <figure class="drill-diagram"><svg viewBox="0 0 640 165" width="100%" role="img" aria-label="VHF Channel 5 spectrum showing Picture, Color, and Sound carriers" style="max-width:600px;height:auto;display:block;margin:0 auto">
+        <line x1="40" y1="120" x2="600" y2="120" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M 55 120 L 85 52 L 420 52 L 450 120" fill="var(--navy-soft)" stroke="var(--navy)" stroke-width="2"/>
+        <line x1="145" y1="30" x2="145" y2="120" stroke="var(--navy)" stroke-width="2.5"/>
+        <text x="145" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="var(--navy)">P = 175.25 MHz</text>
+        <text x="260" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">VSB-AM Video</text>
+        <line x1="490" y1="45" x2="490" y2="120" stroke="var(--amber)" stroke-width="2.5"/>
+        <text x="465" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">C = 179.68</text>
+        <line x1="570" y1="30" x2="570" y2="120" stroke="var(--ink)" stroke-width="2.5"/>
+        <text x="550" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">S = 180.75 (FM)</text>
+        <text x="50" y="142" text-anchor="middle" font-size="12" fill="var(--ink-muted)">174 MHz</text>
+        <text x="320" y="142" text-anchor="middle" font-size="12" fill="var(--ink-muted)">7 MHz VHF Channel #5 Band</text>
+        <text x="590" y="142" text-anchor="middle" font-size="12" fill="var(--ink-muted)">181 MHz</text>
+      </svg><figcaption>VHF Channel #5 (174–181 MHz) carrier assignments: Picture, Color, Sound</figcaption></figure>
     </article>
   </section>
 

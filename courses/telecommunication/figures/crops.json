@@ -64,5 +64,170 @@
       640,
       608
     ]
+  },
+  "fdr": {
+    "source": "Lectures/lec.2.pdf",
+    "page": 2,
+    "scaleTo": 2000,
+    "box": [
+      110,
+      200,
+      1180,
+      400
+    ]
+  },
+  "ran": {
+    "source": "Lectures/lec.4.pdf",
+    "page": 1,
+    "scaleTo": 2000,
+    "box": [
+      80,
+      540,
+      1260,
+      1060
+    ]
+  },
+  "distribution": {
+    "source": "Lectures/lec.7.pdf",
+    "page": 2,
+    "scaleTo": 2000,
+    "box": [
+      90,
+      980,
+      1240,
+      820
+    ]
+  },
+  "spc": {
+    "source": "Lectures/lec.8.pdf",
+    "page": 2,
+    "scaleTo": 2000,
+    "box": [
+      90,
+      400,
+      1240,
+      620
+    ]
+  },
+  "sss": {
+    "source": "Lectures/lec.8.pdf",
+    "page": 4,
+    "scaleTo": 2000,
+    "box": [
+      90,
+      860,
+      1240,
+      790
+    ]
+  },
+  "tst": {
+    "source": "Lectures/lec.8.pdf",
+    "page": 7,
+    "scaleTo": 2000,
+    "box": [
+      90,
+      1000,
+      1240,
+      740
+    ]
+  },
+  "oob": {
+    "source": "Lectures/lec.2.pdf",
+    "page": 1,
+    "scaleTo": 2000,
+    "box": [
+      100,
+      860,
+      1220,
+      460
+    ]
+  },
+  "noma": {
+    "source": "Lectures/lec.2.pdf",
+    "page": 6,
+    "scaleTo": 2000,
+    "box": [
+      100,
+      1000,
+      1220,
+      740
+    ]
+  },
+  "sic": {
+    "source": "Lectures/lec.2.pdf",
+    "page": 7,
+    "scaleTo": 2000,
+    "box": [
+      100,
+      620,
+      1220,
+      740
+    ]
+  },
+  "gps": {
+    "source": "Lectures/lec.4.pdf",
+    "page": 5,
+    "scaleTo": 2000,
+    "box": [
+      100,
+      980,
+      1220,
+      660
+    ]
+  },
+  "tandem": {
+    "source": "Lectures/lec.7.pdf",
+    "page": 3,
+    "scaleTo": 2000,
+    "box": [
+      100,
+      1000,
+      1220,
+      700
+    ]
+  },
+  "camera-tube": {
+    "source": "Lectures/Lec1_Television System.pdf",
+    "page": 15,
+    "scaleTo": 1600,
+    "box": [
+      60,
+      80,
+      1480,
+      1040
+    ]
+  },
+  "jpeg-zigzag": {
+    "source": "Lectures/Lecture 4.pdf",
+    "page": 20,
+    "scaleTo": 1600,
+    "box": [
+      60,
+      160,
+      1480,
+      960
+    ]
+  },
+  "mpeg-encoder": {
+    "source": "Lectures/Lecture 5.pdf",
+    "page": 16,
+    "scaleTo": 1600,
+    "box": [
+      60,
+      180,
+      1480,
+      940
+    ]
+  },
+  "dvbt-modulator": {
+    "source": "Lectures/Lecture 6.pdf",
+    "page": 18,
+    "scaleTo": 1600,
+    "box": [
+      60,
+      160,
+      1480,
+      960
+    ]
   }
 }

@@ -198,6 +198,33 @@ answers.six=[
  ...answers.uniform,...answers.quality,...answers.mmse
 ]
 answers.broadcast=[answers.analog[1],...answers.tv]
+answers.networkPlanning=[answers.planning[0]]
+answers.dtmf=[answers.systems[0]]
+answers.ss7Sigtran=[terms[0],terms[1]]
+answers.numberingPlan=[answers.numbering[1],['Digit sizing',['[Use ceil(log₁₀ N)] [for each hierarchy level].','[Area X: 20 LEs need 2 digits] [and 38,000 users fit in 5 total digits] ([or prefix + subscriber]).','[Area Y: 15 LEs need 2 digits] [and 12,000 users fit in 5 total digits].']]]
+answers.tandemGos=[['Tandem rule',['[For small independent blocking probabilities B₁, B₂, …],','[overall GoS is approximately the sum:] [B_total ≈ B₁ + B₂ + … + B_k].','[Exact non-blocking path probability is] [∏(1 − Bᵢ)], [so B_total = 1 − ∏(1 − Bᵢ)].']]]
+answers.dtvStandards=[
+ ['Major standards',['[DVB] ([Europe and Egypt]), [ATSC] ([North America]), [ISDB] ([Japan]) [and DTMB] ([China]).']],
+ ['Advantages over analog',['[Better noise immunity], [higher spectral efficiency], [nonlinear time-shift features] [and interactive services].']]
+]
+answers.nyquist=[
+ ['Theorem',['[To reconstruct a bandlimited signal] [with maximum frequency f_max], [sample at f_s ≥ 2 f_max].','[Critical sampling uses] [f_s = 2 f_max].']],
+ ['Aliasing & voice',['[Sampling below 2 f_max] [causes spectral copies to overlap] ([aliasing]).','[Human voice up to 3.4 kHz] [uses f_s = 8 kHz] ([above 6.8 kHz Nyquist rate]).']]
+]
+answers.jpeg=[
+ ['Pipeline',['[RGB → YCbCr with chroma subsampling] → [8×8 DCT] → [quantization matrix] → [zigzag scan] → [RLC / Huffman coding].']],
+ ['Why it compresses',['[The eye is less sensitive to color] [and high spatial frequencies], [so quantization zeroes most high-frequency AC terms].']]
+]
+answers.mpegFrames=[
+ ['Spatial vs. temporal',['[Intra-frame removes spatial redundancy] [within one frame using DCT].','[Inter-frame removes temporal redundancy] [using motion estimation and compensation].']],
+ ['Frame types',['[I-frame: intra-coded reference].','[P-frame: forward-predicted from past I or P].','[B-frame: bidirectionally predicted from past and future frames].']]
+]
+answers.dvbtChain=[
+ ['Digital cliff',['[Digital TV looks clean until SNR drops below a threshold], [then the picture cuts out completely] ([unlike gradual analog snow]).']],
+ ['IP transport',['[Encapsulate MPEG-2 TS packets in] [RTP / UDP / IP] [to carry timing and handle packet delivery over IP].']],
+ ['ARQ vs. FEC',['[ARQ adapts via retransmissions] [but adds delay].','[FEC adds redundant bits for broadcast] [without a return channel].']],
+ ['Interleaving',['[Spread consecutive bits across time and frequency] [so burst fading errors become isolated errors] [that FEC can correct].']]
+]
 
 if(typeof module !== 'undefined') module.exports=answers
 else document.querySelectorAll('[data-recall]').forEach(section=>{

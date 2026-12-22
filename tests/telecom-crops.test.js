@@ -19,5 +19,5 @@ test("crop verification checks every source image without modifying the original
   skip: spawnSync("pdftoppm", ["-v"], { stdio: "ignore" }).error?.code === "ENOENT" && "Poppler unavailable"
 }, () => {
   const { checkCrops } = require("../scripts/telecom-crops.js");
-  assert.equal(checkCrops(), 6);
+  assert.equal(checkCrops(), 21);
 });

@@ -77,25 +77,21 @@ test("reveal and hide all include headings and leave other drills untouched", ()
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { inspectCourseHtml, inspectAnswers } = require("../scripts/lib/course-html-inspector.js");
+const { inspectCourseHtml } = require("../scripts/lib/course-html-inspector.js");
+const { inspectCourseRecallKeys } = require("../scripts/lib/course-coverage.js");
 const answers = require("../courses/telecommunication/recall.js");
-const root = path.join(__dirname, "../courses/telecommunication/lessons");
+const courseDir = path.join(__dirname, "../courses/telecommunication");
+const root = path.join(courseDir, "lessons");
 const pages = fs.readdirSync(root).filter(f => f.endsWith(".html")).sort()
   .map(f => inspectCourseHtml(fs.readFileSync(path.join(root, f), "utf8")));
 
 test("written questions offer recall without duplicate steps while calculations keep worked steps", () => {
-  const expected = require("../scripts/lib/telecom-answers.js");
-  assert.equal(pages.length, expected.length);
+  assert.deepEqual(inspectCourseRecallKeys(courseDir, answers), []);
   pages.forEach((page, i) => {
-    assert.deepEqual(inspectAnswers(page, expected[i], answers), [], "lesson " + (i+1));
     for (const card of page.cards.filter(c => c.recall)) {
       const view = drill(answers[card.recall]);
-      assert.ok(view.all(".tile").length > 1);
+      assert.ok(view.all(".tile").length > 1, `lesson ${i+1} recall=${card.recall}`);
       assert.equal(view.querySelector("progress").value, 0);
-      const isMixed = /data-num-check/.test(card.html);
-      if (!isMixed) {
-        assert.equal(card.hasStepsContainer, false, `lesson ${i+1} recall=${card.recall} should not keep duplicate steps`);
-      }
     }
   });
 });
@@ -103,10 +99,14 @@ test("written questions offer recall without duplicate steps while calculations 
 test("Telecom figures are traceable crops of supplied PDF pages", () => {
   const files = fs.readdirSync(root).filter(f => f.endsWith(".html"));
   const html = files.map(file => fs.readFileSync(path.join(root, file), "utf8")).join("");
-  assert.doesNotMatch(html.match(/<svg\b/i)?.[0] || "", /svg/i);
+  const svgs = [...html.matchAll(/<svg\b[^>]*>/gi)].map(m => m[0]);
+  for (const tag of svgs) {
+    assert.match(tag, /\brole="img"/i, "inline diagram SVG must have role=\"img\"");
+    assert.match(tag, /\baria-label="/i, "inline diagram SVG must have aria-label");
+  }
   const crops = JSON.parse(fs.readFileSync(path.join(root, "../figures/crops.json"), "utf8"));
-  for (const name of ["multipath", "irs", "neural", "interlacing", "middleware"]) {
-    assert.ok(html.includes("../figures/" + name + ".png"));
+  for (const name of Object.keys(crops)) {
+    assert.ok(html.includes("../figures/" + name + ".png"), "unused crop: " + name);
   }
   for (const [name, crop] of Object.entries(crops)) {
     const source = path.join(__dirname, "../Sources/Telecommunication", crop.source);

@@ -77,15 +77,15 @@
         ]
       },
       lessons: [
-        { file: "0001-wireless-spectrum-interference.html",   navLabel: "L1", brand: "Telecom Exam Sprint · Lesson 1 of 9", title: "Wireless Spectrum, Interference & FDR",              subtitle: "Multipath fading, ITU/NTRA spectrum management, CCI/ACI, In-Band FDR & radio relay", regular: 4, starred: 2, isExam: false },
-        { file: "0002-noma-irs-ran-access.html",              navLabel: "L2", brand: "Telecom Exam Sprint · Lesson 2 of 9", title: "NOMA, IRS, RAN & Last Mile Networks",                subtitle: "Power-domain NOMA & SIC, spatial multiplexing, IRS with PIN diodes, split RAN & last mile", regular: 3, starred: 2, isExam: false },
+        { file: "0001-wireless-spectrum-interference.html",   navLabel: "L1", brand: "Telecom Exam Sprint · Lesson 1 of 9", title: "Wireless Spectrum, Interference & FDR",              subtitle: "Multipath fading, ITU/NTRA spectrum management, CCI/ACI, In-Band FDR & radio relay", regular: 5, starred: 2, isExam: false },
+        { file: "0002-noma-irs-ran-access.html",              navLabel: "L2", brand: "Telecom Exam Sprint · Lesson 2 of 9", title: "NOMA, IRS, RAN & Last Mile Networks",                subtitle: "Power-domain NOMA & SIC, spatial multiplexing, IRS with PIN diodes, split RAN & last mile", regular: 4, starred: 2, isExam: false },
         { file: "0003-ai-ml-channel-estimation.html",         navLabel: "L3", brand: "Telecom Exam Sprint · Lesson 3 of 9", title: "AI/ML & Wireless Channel Estimation",                subtitle: "Supervised/unsupervised/RL paradigms, LS pilot estimation, DNN/CNN & ML equalization", regular: 3, starred: 2, isExam: false },
-        { file: "0004-teletraffic-switching-forecasting.html",navLabel: "L4", brand: "Telecom Exam Sprint · Lesson 4 of 9", title: "Teletraffic, Switching & Forecasting",               subtitle: "Erlang-B GoS, subscriber distribution, SPC/3-SSS/TST switching & demand forecasting", regular: 3, starred: 3, isExam: false },
-        { file: "0005-analog-tv-scanning.html",               navLabel: "L5", brand: "Telecom Exam Sprint · Lesson 5 of 9", title: "Analog TV Fundamentals, Scanning & Interlacing",     subtitle: "Scanning, raster, sync pulses, 4:3 aspect ratio, VSB-AM/FM & 625-line timing (Sheet 1)", regular: 2, starred: 2, isExam: false },
-        { file: "0006-dtv-standards-bandwidth.html",          navLabel: "L6", brand: "Telecom Exam Sprint · Lesson 6 of 9", title: "DTV Standards, Screen Geometry & Video Bandwidth",   subtitle: "4:3 vs 16:9 resolution, Kell factor, SDTV/HDTV/UHDTV raw rates & middleware (Sheet 2 Q1–Q2)", regular: 2, starred: 2, isExam: false },
-        { file: "0007-sampling-quantization-sqnr.html",       navLabel: "L7", brand: "Telecom Exam Sprint · Lesson 7 of 9", title: "Sampling, Uniform/MMSE/Max-Entropy Quantization & SQNR", subtitle: "Sinusoid & Gaussian SQNR, 4-level uniform quantizer & Lloyd-Max vs max-entropy (Sheet 2 Q3–Q6)", regular: 2, starred: 1, isExam: false },
-        { file: "0008-source-coding-huffman-mpeg.html",       navLabel: "L8", brand: "Telecom Exam Sprint · Lesson 8 of 9", title: "Entropy, Huffman Coding, Audio Compression & MPEG-TS", subtitle: "Huffman trees, efficiency, CD/MP3 compression ratio & 188-byte MPEG-TS BER (Sheet 3 Q2–Q5)", regular: 2, starred: 2, isExam: false },
-        { file: "0009-lpc-error-control-hamming.html",        navLabel: "L9", brand: "Telecom Exam Sprint · Lesson 9 of 9", title: "LPC Speech Coding & Hamming Error Control Coding",   subtitle: "20 ms LPC bit rate vs 64 kbps PCM & (31,26) Hamming code over QPSK/AWGN (Sheet 3 Q6–Q7)", regular: 0, starred: 2, isExam: false },
+        { file: "0004-teletraffic-switching-forecasting.html",navLabel: "L4", brand: "Telecom Exam Sprint · Lesson 4 of 9", title: "Teletraffic, Switching & Forecasting",               subtitle: "Erlang-B GoS, subscriber distribution, SPC/3-SSS/TST switching & demand forecasting", regular: 7, starred: 3, isExam: false },
+        { file: "0005-analog-tv-scanning.html",               navLabel: "L5", brand: "Telecom Exam Sprint · Lesson 5 of 9", title: "Analog TV Fundamentals, Scanning & Interlacing",     subtitle: "Scanning, raster, sync pulses, 4:3 aspect ratio, VSB-AM/FM & 625-line timing (Sheet 1)", regular: 3, starred: 2, isExam: false },
+        { file: "0006-dtv-standards-bandwidth.html",          navLabel: "L6", brand: "Telecom Exam Sprint · Lesson 6 of 9", title: "DTV Standards, Screen Geometry & Video Bandwidth",   subtitle: "4:3 vs 16:9 resolution, Kell factor, SDTV/HDTV/UHDTV raw rates & middleware (Sheet 2 Q1–Q2)", regular: 3, starred: 2, isExam: false },
+        { file: "0007-sampling-quantization-sqnr.html",       navLabel: "L7", brand: "Telecom Exam Sprint · Lesson 7 of 9", title: "Sampling, Uniform/MMSE/Max-Entropy Quantization & SQNR", subtitle: "Sinusoid & Gaussian SQNR, 4-level uniform quantizer & Lloyd-Max vs max-entropy (Sheet 2 Q3–Q6)", regular: 3, starred: 1, isExam: false },
+        { file: "0008-source-coding-huffman-mpeg.html",       navLabel: "L8", brand: "Telecom Exam Sprint · Lesson 8 of 9", title: "Entropy, Huffman Coding, Audio Compression & MPEG-TS", subtitle: "Huffman trees, efficiency, CD/MP3 compression ratio & 188-byte MPEG-TS BER (Sheet 3 Q2–Q5)", regular: 4, starred: 2, isExam: false },
+        { file: "0009-lpc-error-control-hamming.html",        navLabel: "L9", brand: "Telecom Exam Sprint · Lesson 9 of 9", title: "LPC Speech Coding & Hamming Error Control Coding",   subtitle: "20 ms LPC bit rate vs 64 kbps PCM & (31,26) Hamming code over QPSK/AWGN (Sheet 3 Q6–Q7)", regular: 1, starred: 2, isExam: false },
         { file: "0010-exam-mid-b58.html",                    navLabel: "Mid B58",   brand: "Telecom Exam Sprint · Mid B58",   title: "Midterm Exam B58 (Timed)",         subtitle: "30 marks · 60 min · FDR, IBFD & Analog TV",          regular: 4, starred: 0, isExam: true, totalMarks: 30,  durationMinutes: 60 },
         { file: "0011-exam-mid-b59.html",                    navLabel: "Mid B59",   brand: "Telecom Exam Sprint · Mid B59",   title: "Midterm Exam B59 (Timed)",         subtitle: "30 marks · 60 min · Interference, Relay & DTV",      regular: 3, starred: 0, isExam: true, totalMarks: 30,  durationMinutes: 60 },
         { file: "0012-exam-final-b58.html",                  navLabel: "Final B58", brand: "Telecom Exam Sprint · Final B58", title: "Final Exam B58 (Timed)",           subtitle: "100 marks · 180 min · Full Part I & Part II",        regular: 6, starred: 0, isExam: true, totalMarks: 100, durationMinutes: 180 },
@@ -1131,6 +1131,18 @@
   /* ------------------------------------------------------------------------
      Node.js / CommonJS export
      ------------------------------------------------------------------------ */
+  function buildThemedFaviconHref(color) {
+    var stroke = (typeof color === "string" && color.trim()) ? color.trim() : "#3b82f6";
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>' +
+      '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' +
+      '<line x1="8" y1="7" x2="16" y2="7"/>' +
+      '<line x1="8" y1="11" x2="14" y2="11"/>' +
+      '</svg>';
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       COURSES_REGISTRY: COURSES_REGISTRY,
@@ -1138,7 +1150,8 @@
       SiteRoutes: SiteRoutes,
       createCourseEngine: createCourseEngine,
       createSubbarController: createSubbarController,
-      buildDashboardModel: buildDashboardModel
+      buildDashboardModel: buildDashboardModel,
+      buildThemedFaviconHref: buildThemedFaviconHref
     };
   }
 
@@ -1170,9 +1183,20 @@
   var ICON_MOON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
   var ICON_PRINT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
 
+  function syncFaviconColor() {
+    if (typeof document === "undefined" || !document.body || typeof window === "undefined" || !window.getComputedStyle) {
+      return;
+    }
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link) return;
+    var color = window.getComputedStyle(document.body).getPropertyValue("--accent-solid").trim();
+    link.setAttribute("href", buildThemedFaviconHref(color));
+  }
+
   function applyDarkMode(on) {
     if (document.body) {
       document.body.classList.toggle("dark-mode", on);
+      syncFaviconColor();
     }
     var btn = document.getElementById("dark-mode-toggle");
     if (btn) {

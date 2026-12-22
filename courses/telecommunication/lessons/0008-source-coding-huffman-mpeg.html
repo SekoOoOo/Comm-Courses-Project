@@ -61,7 +61,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 3 Q2 &middot; Binary Huffman Code</span>
+        <span class="badge loc">Sheet 3 Q2</span>
       </div>
       <p>Construct a binary Huffman code for a discrete source with probabilities <code>p = (0.3, 0.3, 0.2, 0.1, 0.1)</code>. Find the source entropy <code>H</code>, average codeword length <code>L_avg</code>, and coding efficiency <code>η</code>.</p>
       <div class="num-check" data-num-check data-answer="2.171" data-tol="2" data-unit="bits/sym">
@@ -96,7 +96,7 @@
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 2</span>
-        <span class="badge">Sheet 3 Q3 &middot; Dyadic Probability Huffman</span>
+        <span class="badge loc">Sheet 3 Q3</span>
       </div>
       <p>For the 7-symbol source <code>{3/8, 3/16, 3/16, 1/8, 1/16, 1/32, 1/32}</code>, compute the Huffman codeword lengths and check whether it achieves high efficiency.</p>
       <div class="steps-container" data-steps>
@@ -115,7 +115,7 @@
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 3</span>
-        <span class="badge">Sheet 3 Q4 &middot; Stereo Audio Compression Ratio</span>
+        <span class="badge loc">Sheet 3 Q4</span>
       </div>
       <p>A stereo MP3 player streams audio at <code>128 kbps</code>. Compare this to uncompressed CD-quality stereo audio (44.1 kHz, 16-bit/sample, 2 channels) to find the compression ratio.</p>
       <div class="num-check" data-num-check data-answer="11.025" data-tol="2" data-unit=":1">
@@ -140,7 +140,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 4</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 3 Q5 &middot; MPEG-TS Packets &amp; BER</span>
+        <span class="badge loc">Sheet 3 Q5</span>
       </div>
       <p>An MPEG-2 Transport Stream uses <code>188-byte</code> packets to carry a <code>20 Mbps</code>, 2-hour movie. Find (a) the total number of TS packets (in millions), and (b) the maximum BER to allow at most 1 dropped packet per day (24 h).</p>
       <div class="num-check" data-num-check data-answer="95.74" data-tol="2" data-unit="M packets">
@@ -166,6 +166,28 @@
         </div>
       </div>
     </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 4–5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>JPEG Compression Pipeline:</strong> List the main stages of the JPEG image compression pipeline (color conversion, 8&times;8 DCT, quantization, zigzag scan, and entropy/Huffman coding) and state the purpose of each.</p>
+      <div class="written-recall no-print" data-recall="jpeg"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/jpeg-zigzag.png" alt="JPEG zigzag scan and compression pipeline"><figcaption>JPEG zigzag scan · Lecture 4.pdf, p. 20</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 6</span>
+        <span class="badge">Lecture 5</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>MPEG Intra/Inter-Frame &amp; I/P/B Frames:</strong> Differentiate between intra-frame (spatial) and inter-frame (temporal motion compensation) compression in MPEG, and compare I-frames, P-frames, and B-frames.</p>
+      <div class="written-recall no-print" data-recall="mpegFrames"></div>
+      <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/mpeg-encoder.png" alt="MPEG video encoder block diagram with motion estimation"><figcaption>MPEG encoder block diagram · Lecture 5.pdf, p. 16</figcaption></figure></details>
+    </article>
   </section>
 
   <footer class="lesson-footer">
@@ -174,5 +196,7 @@
 </main>
 
 <script src="../../../assets/drills.js"></script>
+<script src="../../../assets/written-recall.js"></script>
+<script src="../recall.js"></script>
 </body>
 </html>

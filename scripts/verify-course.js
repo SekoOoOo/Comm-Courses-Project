@@ -358,13 +358,15 @@ for (const course of activeCourses) {
   }
 
   // 6. Detailed solution steps + valid .math-svg (via inspectCourseHtml seam)
+  const recallPath = path.join(ROOT, "courses", slug, "recall.js");
+  if (fs.existsSync(recallPath)) {
+    const { inspectCourseRecallKeys } = require("./lib/course-coverage.js");
+    for (const issue of inspectCourseRecallKeys(path.join(ROOT, "courses", slug), require(recallPath))) {
+      errors.push(`${slug}: ${issue}`);
+    }
+  }
   for (const rel of lessonFiles) {
     const parsed = inspectCourseHtml(read(rel));
-    if (slug === "telecommunication") {
-      const expected = require("./lib/telecom-answers.js")[parseInt(path.basename(rel), 10) - 1];
-      const answers = require("../courses/telecommunication/recall.js");
-      for (const issue of inspectAnswers(parsed, expected, answers)) errors.push(`${rel} ${issue}`);
-    }
     parsed.cards.forEach((card, idx) => {
       if (card.recall && !/data-num-check/.test(card.html)) {
         return;

@@ -49,11 +49,11 @@
         </div>
       </div>
       <div class="card">
-        <h3>Standard DTV Formats (30 fps, 24 b/px RGB)</h3>
+        <h3>Midterm B59 DTV Formats (RGB Uncompressed)</h3>
         <ul>
-          <li><strong>SDTV (480p):</strong> 720 &times; 480 &rarr; <strong>248.8 Mbps</strong></li>
-          <li><strong>HDTV (1080p):</strong> 1920 &times; 1080 &rarr; <strong>1.493 Gbps</strong></li>
-          <li><strong>UHDTV (4K):</strong> 3840 &times; 2160 &rarr; <strong>5.972 Gbps</strong></li>
+          <li><strong>SDTV (700&times;525, 30 fps, 10 b/ch):</strong> <strong>330.75 Mbps</strong></li>
+          <li><strong>HDTV (1920&times;1080, 60 fps, 10 b/ch):</strong> <strong>3.732 Gbps</strong></li>
+          <li><strong>UHDTV (7680&times;4320, 120 fps, 12 b/ch):</strong> <strong>143.33 Gbps</strong></li>
         </ul>
       </div>
     </div>
@@ -66,7 +66,7 @@
       <div class="meta-row">
         <span class="badge p1">Drill 1</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Sheet 2 Q1 &middot; 40-in 4:3, 525-Line TV</span>
+        <span class="badge loc">Sheet 2 Q1</span>
       </div>
       <p>A 40-inch diagonal television has a 4:3 aspect ratio and uses a 525-line system with <code>485</code> active lines and Kell factor <code>k = 0.7</code>. Find its width, height, effective vertical resolution, and required pixels per line for equal horizontal and vertical resolution.</p>
       <div class="num-check" data-num-check data-answer="32" data-tol="2" data-unit="in">
@@ -105,7 +105,7 @@
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 2</span>
-        <span class="badge">Sheet 2 Q2 &middot; 40-in 16:9 HDTV Geometry</span>
+        <span class="badge loc">Sheet 2 Q2</span>
       </div>
       <p>Repeat the screen dimension calculation for a 40-inch diagonal 16:9 HDTV display and compare the viewing area to the 40-inch 4:3 screen.</p>
       <div class="num-check" data-num-check data-answer="34.86" data-tol="2" data-unit="in">
@@ -135,34 +135,35 @@
       <div class="meta-row">
         <span class="badge p1">Drill 3</span>
         <span class="badge star">&#9733; Starred (2&times;)</span>
-        <span class="badge">Midterm B59 Part II &middot; SDTV / HDTV / UHDTV Raw Bandwidth</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Midterm B59 Part II</span>
       </div>
-      <p>Calculate the uncompressed raw bit rate (8-bit RGB = 24 bits/pixel, 30 frames/s) for (a) SDTV (720&times;480), (b) HDTV (1920&times;1080), and (c) UHDTV (3840&times;2160). Comment on why compression is mandatory.</p>
-      <div class="num-check" data-num-check data-answer="248.8" data-tol="2" data-unit="Mbps">
+      <p>Calculate the uncompressed raw RGB video bandwidth for: (a) SDTV (700×525, 30 fps, 10 bits/ch RGB), (b) HDTV (1920×1080, 60 fps, 10 bits/ch RGB), and (c) UHDTV (7680×4320, 120 fps, 12 bits/ch RGB). Comment on bandwidth vs. quality requirements.</p>
+      <div class="num-check" data-num-check data-answer="330.75" data-tol="2" data-unit="Mbps">
         <label>(a) SDTV raw rate:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">Mbps</span>
       </div>
-      <div class="num-check" data-num-check data-answer="1.493" data-tol="2" data-unit="Gbps">
+      <div class="num-check" data-num-check data-answer="3.732" data-tol="2" data-unit="Gbps">
         <label>(b) HDTV raw rate:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">Gbps</span>
       </div>
-      <div class="num-check" data-num-check data-answer="5.972" data-tol="2" data-unit="Gbps">
+      <div class="num-check" data-num-check data-answer="143.33" data-tol="2" data-unit="Gbps">
         <label>(c) UHDTV raw rate:</label>
         <input type="text" placeholder="Enter value">
         <span class="unit">Gbps</span>
       </div>
       <div class="steps-container" data-steps>
-        <div class="step-item"><span class="step-label">Step 1 (SDTV &amp; HDTV Raw Bit Rates):</span>
-          <div class="step-line">SDTV: <code>720 × 480 × 30 × 24 = 248,832,000 bps ≈ <strong>248.8 Mbps</strong></code>.</div>
-          <div class="step-line">HDTV: <code>1920 × 1080 × 30 × 24 = 1,492,992,000 bps ≈ <strong>1.493 Gbps</strong></code>.</div>
+        <div class="step-item"><span class="step-label">Step 1 (SDTV Raw Bit Rate):</span>
+          <div class="step-line">10 bits/channel RGB = <code>30 bits/pixel</code>. SDTV: <code>700 × 525 × 30 × 30 = 330,750,000 bps = <strong>330.75 Mbps</strong></code>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Step 2 (UHDTV / 4K Raw Bit Rate):</span>
-          <div class="step-line">UHDTV doubles both horizontal and vertical pixel counts relative to HDTV, so the bit rate quadruples: <code>3840 × 2160 × 30 × 24 = <strong>5.972 Gbps</strong></code>.</div>
+        <div class="step-item"><span class="step-label">Step 2 (HDTV &amp; UHDTV Raw Bit Rates):</span>
+          <div class="step-line">HDTV (10 bits/ch = 30 b/px): <code>1920 × 1080 × 60 × 30 = 3,732,480,000 bps ≈ <strong>3.732 Gbps</strong></code>.</div>
+          <div class="step-line">UHDTV (12 bits/ch = 36 b/px): <code>7680 × 4320 × 120 × 36 = 143,327,232,000 bps ≈ <strong>143.33 Gbps</strong></code>.</div>
         </div>
-        <div class="step-item"><span class="step-label">Step 3 (Why Compression Is Mandatory):</span>
-          <div class="step-line">A standard 6–8 MHz broadcast RF channel supports roughly 20–30 Mbps. Uncompressed video exceeds channel capacity by 10&times; to 200&times;, so MPEG-2/H.264/HEVC compression and chroma subsampling (4:2:0) are essential.</div>
+        <div class="step-item"><span class="step-label">Step 3 (Bandwidth vs. Quality Trade-Off):</span>
+          <div class="step-line">Moving from SDTV to UHDTV raises the raw bit rate by over 430&times; because resolution, frame rate, and bit depth all increase together. Because a 6–8 MHz broadcast RF channel carries ~20–40 Mbps, MPEG-2/H.264/HEVC compression and chroma subsampling (4:2:0) are mandatory.</div>
         </div>
       </div>
     </article>
@@ -170,11 +171,22 @@
     <article class="card">
       <div class="meta-row">
         <span class="badge p1">Drill 4</span>
-        <span class="badge">Lecture 2 &middot; DTV Middleware Architecture</span>
+        <span class="badge">Lecture 2</span>
+        <span class="badge loc">Predicted drill</span>
       </div>
       <p>Draw and briefly explain the four stacked software layers of a Digital TV (DTV) set-top-box middleware architecture.</p>
       <div class="written-recall no-print" data-recall="middleware"></div>
       <details class="source-crop"><summary>Check diagram</summary><figure class="drill-diagram"><img loading="lazy" src="../figures/middleware.png" alt="Digital television middleware and application manager"><figcaption>Digital television middleware and application manager · final B59 1st Term.pdf, p. 12</figcaption></figure></details>
+    </article>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="badge p1">Drill 5</span>
+        <span class="badge">Lecture 3</span>
+        <span class="badge loc">Predicted drill</span>
+      </div>
+      <p><strong>DTV Standards &amp; Advantages:</strong> Name the four major Digital TV (DTV) standards (DVB, ATSC, ISDB, DTMB), their primary regions, and the key advantages of Digital TV over Analog TV.</p>
+      <div class="written-recall no-print" data-recall="dtvStandards"></div>
     </article>
   </section>
 
